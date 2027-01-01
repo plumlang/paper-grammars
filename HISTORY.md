@@ -50,10 +50,57 @@ branding#8), and the replay dates each fault and names its fix.
   from the gaps between tokens, `-DNO_COMMENTS`).
 - Runtime: 26 s for 12 versions, both views.
 
+## Tree-sitter (`harness/replay.py treesitter`)
+
+Nine versions (every commit that changed `src/parser.c`, `src/scanner.c` or
+`queries/highlights.scm`), each parser compiled from its committed `parser.c` and loaded through
+ctypes. 21 s. Full tables: `results/replay-treesitter.md`.
+
+| version | date | A agreement | B agreement | B tokens (files) |
+|---|---|---|---|---|
+| 24bd199 | 11-23 | 99.61% | 99.95% | 15 (264) |
+| 88533d3 | 11-23 | 99.59% | 99.95% | 15 (269) |
+| 6b30064 | 11-24 | 99.59% | 99.81% | 49 (290) |
+| 5ffec10 | 11-24 | 99.61% | 99.97% | 15 (323) |
+| 7846444 | 12-13 | 99.61% | 99.62% | 191 (349) |
+| 9042331 | 12-13 | 99.97% | 99.95% | 22 (358) |
+| 88e5aa9 | 12-13 | 99.98% | 99.96% | 24 (391) |
+| c244377 | 12-13 | 99.99% | 99.97% | 31 (561) |
+| 7a39b71 | 12-15 | 99.99% | 99.98% | 20 (562) |
+
+Faults recovered:
+
+- **Block comments `#[ ]#`** (1.0.0, 6b30064): parsed as code, so comment text became keywords,
+  strings and names. Fixed the same day (5ffec10, plumlang#161), as in TextMate.
+- **Language lag with an error cascade** (7846444): plumlang 2.4 added raw strings and nested
+  format widths hours before the grammar. One unparseable raw string broke the highlighting of
+  the code *after* it: numbers, comments, `match`, `tree`, `=` and `plant` lost their colour
+  (191 tokens, against 0 for TextMate at the same time). Regex highlighters fail locally; a
+  parser-based highlighter fails from the error onwards. This is worth quantifying (tokens
+  affected per unknown construct).
+- **Raw string containing `{2,3}` and `#`** (`r"^\d+(\.\d*)?{2,3} # not a comment"`): part of it lost
+  its string colour from 7846444 until 7a39b71 (12-13 to 12-15, **2 days**).
+- **Tuple index `pair.0`**: the `.` coloured as part of a number (88e5aa9), fixed by the tuples
+  commit (c244377).
+- **`throw` as an expression**: not a keyword until 88e5aa9.
+- **Open today**: only in files that do not parse (error tests, the keyword list): keywords outside
+  a grammatical context go uncoloured. Same finding as the spike.
+
+## TextMate and Tree-sitter compared
+
+- Both had the same block-comment gap on 11-24 and both fixed it the same day: the shared sample
+  (plumlang#117, added that day) drove both fixes.
+- TextMate's worst period (ee17223: no interpolation, missing keywords) predates the shared sample;
+  Tree-sitter was written after the syntax settled and never had those faults.
+- Language changes reach both grammars within hours (same maintainers, coordinated releases).
+  That keeps B agreement high, and it is untypical of languages whose grammars are maintained by
+  different communities: the external-language study matters for generalising.
+- Failure shape differs: TextMate fails at the construct, Tree-sitter from the construct onward.
+
 ## Next
 
 1. Key faults by construct (minimise each disagreement to a small program; dedupe).
-2. Replay Tree-sitter (15 commits; build each parser from its committed `src/parser.c`), then
-   Pygments, highlight.js, Sublime, Zed and Emacs.
+2. Measure the error cascade: for each unknown construct, how many following tokens lose their class.
+3. Replay Pygments, highlight.js, Sublime, Zed and Emacs.
 3. Compare with the repos' own tests: at each version, did the grammar's test suite pass while
    the harness showed faults? That is RQ3.

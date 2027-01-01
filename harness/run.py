@@ -147,6 +147,17 @@ def pygments_classes(data):
 
 _TS = None
 
+def ts_load(lib_path, highlights_path):
+    """A parser and highlight query from a compiled grammar library (for past versions)."""
+    import ctypes
+    from tree_sitter import Language, Parser, Query, QueryCursor
+    lib = ctypes.cdll.LoadLibrary(lib_path)
+    lib.tree_sitter_plum.restype = ctypes.c_void_p
+    lang = Language(lib.tree_sitter_plum())
+    q = Query(lang, open(highlights_path).read())
+    return (Parser(lang), q, QueryCursor), lib
+
+
 def ts_setup():
     global _TS
     if _TS is None:
@@ -172,8 +183,8 @@ def ts_class(name):
     return "plain"
 
 
-def treesitter_classes(data):
-    parser, query, QueryCursor = ts_setup()
+def treesitter_classes(data, ts=None):
+    parser, query, QueryCursor = ts or ts_setup()
     tree = parser.parse(data)
     spans = []
     for pattern, caps in QueryCursor(query).matches(tree.root_node):

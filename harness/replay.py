@@ -23,9 +23,43 @@ WORK = os.path.join(ROOT, "build", "replay")
 PLUMLANG = os.path.join(ORG, "plumlang")
 
 HIGHLIGHTERS = {
-    # name: (repo, grammar paths over time)
-    "textmate": ("branding", ["vscode/syntaxes/plum.tmLanguage.json", "syntaxes/plum.tmLanguage.json"]),
+    # name: (repo, paths whose changes make a new version; the first is followed across renames)
+    "textmate": ("branding", ["vscode/syntaxes/plum.tmLanguage.json"]),
+    "treesitter": ("tree-sitter-plum", ["src/parser.c", "src/scanner.c", "queries/highlights.scm"]),
 }
+
+
+def make_backend(name, repo, v):
+    """A function from a list of files to {file: classes} for grammar version `v`, or raise."""
+    d = os.path.join(WORK, name, v["commit"][:12])
+    os.makedirs(d, exist_ok=True)
+    if name == "textmate":
+        gpath = os.path.join(d, "grammar.json")
+        with open(gpath, "w") as f:
+            f.write(git(repo, "show", f"{v['commit']}:{v['path']}"))
+        return lambda files: run.textmate_all(files, gpath)
+    if name == "treesitter":
+        lib = os.path.join(d, "plum.so")
+        if not os.path.exists(lib):
+            arc = subprocess.run(["git", "-C", repo, "archive", v["commit"], "src", "queries"],
+                                 capture_output=True, check=True).stdout
+            subprocess.run(["tar", "-x", "-C", d], input=arc, check=True)
+            srcs = [os.path.join(d, "src", f) for f in ("parser.c", "scanner.c")
+                    if os.path.exists(os.path.join(d, "src", f))]
+            subprocess.run(["cc", "-shared", "-fPIC", "-O1", f"-I{d}/src", *srcs, "-o", lib],
+                           check=True, capture_output=True)
+        hl = os.path.join(d, "queries", "highlights.scm")
+        if not os.path.exists(hl):
+            raise RuntimeError("no highlights.scm at this version")
+        ts, _lib = run.ts_load(lib, hl)
+
+        def got(files):
+            out = {}
+            for p in files:
+                out[p], _ = run.treesitter_classes(open(p, "rb").read(), ts)
+            return out
+        return got
+    raise KeyError(name)
 
 
 def git(repo, *args):
@@ -33,10 +67,15 @@ def git(repo, *args):
 
 
 def versions(repo, paths):
-    out = git(repo, "log", "--format=%H %cI %s", "--follow", "--name-only", "--", paths[0]).strip()
+    if len(paths) == 1:  # one file, followed across renames
+        out = git(repo, "log", "--format=%H %cI %s", "--follow", "--name-only", "--", paths[0]).strip()
+        lines = [l for l in out.splitlines() if l.strip()]
+        pairs = zip(lines[0::2], lines[1::2])
+    else:
+        out = git(repo, "log", "--format=%H %cI %s", "--", *paths).strip()
+        pairs = ((l, None) for l in out.splitlines() if l.strip())
     vs = []
-    lines = [l for l in out.splitlines() if l.strip()]
-    for head, path in zip(lines[0::2], lines[1::2]):
+    for head, path in pairs:
         h, date, subject = head.split(" ", 2)
         vs.append({"commit": h, "date": date, "subject": subject, "path": path})
     return list(reversed(vs))
@@ -122,16 +161,14 @@ def main():
     results = []
     for idx, v in enumerate(vs):
         end = vs[idx + 1]["date"] if idx + 1 < len(vs) else None
-        gpath = os.path.join(WORK, name, f"{v['commit'][:12]}.json")
-        with open(gpath, "w") as f:
-            f.write(git(repo, "show", f"{v['commit']}:{v['path']}"))
         row = {k: v[k] for k in ("commit", "date", "subject")}
         try:
-            got = run.textmate_all(list(current_refs), gpath)
-        except subprocess.CalledProcessError as e:
-            row["error"] = e.stderr[-300:]
+            backend = make_backend(name, repo, v)
+            got = backend(list(current_refs))
+        except Exception as e:  # noqa: BLE001 - a version that can't load is reported, not fatal
+            row["error"] = str(getattr(e, "stderr", "") or e)[-300:]
             results.append(row)
-            print(f"  {v['commit'][:8]} {v['date'][:10]}: grammar failed to load", file=sys.stderr)
+            print(f"  {v['commit'][:8]} {v['date'][:10]}: failed to load: {row['error'][:120]}", file=sys.stderr)
             continue
         a = compare(current_refs, got, ORG)
         row["A"] = summarise(a)
@@ -140,7 +177,7 @@ def main():
             then = None  # the version predates the plumlang repository: no contemporary language
         if then:
             refs = reference(then["files"], then["oracle"])
-            b = compare(refs, run.textmate_all(list(refs), gpath), then["root"])
+            b = compare(refs, backend(list(refs)), then["root"])
             row["B"] = summarise(b)
             row["B"]["plumlang"] = then["commit"][:12]
             row["B"]["files"] = len(refs)
