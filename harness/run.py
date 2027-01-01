@@ -171,15 +171,19 @@ def ts_setup():
 
 
 def ts_class(name):
+    if name == "comment.unused":  # Helix: an unused binding such as `_`, not a comment
+        return "plain"
     if name.startswith("comment"):
         return "comment"
     if name.startswith("string"):
         return "string"
     if name == "punctuation.special":
         return IGNORE
-    if name.startswith("number"):
+    if name.startswith(("number", "constant.numeric")):  # nvim/Zed names, Helix names
         return "number"
-    if name.startswith("keyword") or name in ("boolean", "constant.builtin"):
+    if name.startswith("constant.character.escape"):
+        return "string"
+    if name.startswith(("keyword", "constant.builtin")) or name == "boolean":
         return "keyword"
     return "plain"
 
