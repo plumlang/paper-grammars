@@ -11,6 +11,8 @@ Highlighter & Kind & Fault & Found by & Agreement & Status \\
 \midrule
 Emacs & grammar & code inside \texttt{\{...\}} coloured as string (about 8,600 tokens) & RQ1 & 98.19\,$\to$\,99.9975\% & fixed \\
 Emacs & grammar & an unclosed string runs on across lines (median 84 tokens) & RQ3 & -- & fixed \\
+Emacs & grammar & code in a string nested in an interpolation coloured as string & RQ4 & 99.9975\,$\to$\,99.9987\% & open PR \\
+Emacs & grammar & a backslash outside a string hides the next quote from the parser (up to 1,595 tokens) & RQ3 & -- & open PR \\
 highlight.js & grammar & an unclosed string runs on across lines (median 39 tokens) & RQ3 & -- & fixed \\
 Zed extension & pin & grammar before \plum~2.5: \texttt{while plant}, \texttt{foreign}; raw string with \texttt{\{2,3\}} & RQ2 & 31\,$\to$\,20 tokens & fixed \\
 Zed registry & pin & extension revision before the grammar fix above & RQ2 & as above & open PR \\

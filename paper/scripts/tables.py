@@ -219,7 +219,7 @@ def faults_table():
         openc = sum(1 for c in cl if c["open"])
         lost = sum(1 for c in cl if not c["present"])
         cases = sum(x["cases"] for x in f["faults"])
-        total[h] = (cases, len(f["faults"]), len(cl))
+        total[h] = (cases, len(f["faults"]), len(cl), fixed, openc, lost)
         rows.append(f"{NAME[h]} & {cases} & {len(f['faults'])} & {len(cl)} & {fixed} & {openc} & {lost} \\\\")
     write("faults.tex", r"""\begin{table}[t]
 \centering
@@ -240,7 +240,61 @@ Highlighter & Cases & Progr. & Classes & Fixed & Open & Lost \\
     return total
 
 
-def numbers(cur, summ, before):
+def lifetime_figure(rep):
+    """Fault classes as bars from their first version to the version that fixes them."""
+    import datetime
+    day0 = datetime.date(2026, 11, 15)
+    end = (datetime.date(2027, 1, 1) - day0).days
+    day = lambda iso: (datetime.date.fromisoformat(iso[:10]) - day0).days
+    W, BAR, PAD = 6.2, 0.19, 0.16           # cm: plot width, bar pitch, lane padding
+    x = lambda d: f"{W * d / end:.3f}"
+    L, y = [], 0.0
+    for h in REPLAYED:
+        f = load(f"faults-{h}.json")
+        if not f:
+            continue
+        date = {v["commit"][:8]: v["date"] for v in rep[h]["versions"]}
+        spans = {}
+        for c in f.get("clusters") or clusters(f["faults"]):
+            if not c["present"]:
+                continue
+            s = min(day(date[v[:8]]) for v in c["present"])
+            e = day(date[c["fixed_by"][:8]]) if c["fixed_by"] else None
+            spans[(s, e)] = spans.get((s, e), 0) + c.get("faults", 1)
+        order = sorted(spans.items(), key=lambda t: (t[0][0], t[0][1] if t[0][1] is not None else 999))
+        top = y
+        for k, ((s, e), n) in enumerate(order):
+            yy = top - PAD - k * BAR
+            if e is None:
+                L.append(f"\\draw[openbar, -{{Stealth[length=3pt]}}] ({x(s)},{yy:.3f}) -- ({W + 0.12:.3f},{yy:.3f});")
+                L.append(f"\\node[lbl] at ({W + 0.14:.3f},{yy:.3f}) {{{n}}};")
+            else:
+                e2 = max(e, s + 0.35)      # same-day fixes still get a visible mark
+                L.append(f"\\draw[fixedbar] ({x(s)},{yy:.3f}) -- ({x(e2)},{yy:.3f});")
+                L.append(f"\\node[lbl] at ({x(e2)},{yy:.3f}) {{{n}}};")
+        y = top - 2 * PAD - (len(order) - 1) * BAR
+        L.append(f"\\node[anchor=east, font=\\scriptsize] at (-0.08,{(top + y) / 2:.3f}) {{{NAME[h]}}};")
+        L.append(f"\\draw[gray!35] (0,{y:.3f}) -- ({W},{y:.3f});")
+    ticks = [("11-15", 0), ("11-24", 9), ("12-01", 16), ("12-13", 28), ("01-01", end)]
+    for lab, d in ticks:
+        L.append(f"\\draw[gray!45, densely dotted] ({x(d)},0.05) -- ({x(d)},{y:.3f});")
+        L.append(f"\\node[font=\\scriptsize, anchor=north] at ({x(d)},{y - 0.02:.3f}) {{{lab}}};")
+    write("lifetimes.tex", r"""\begin{figure}[t]
+\centering
+\begin{tikzpicture}[fixedbar/.style={line width=3pt, black!65}, openbar/.style={line width=3pt, red!70!black},
+  lbl/.style={font=\tiny, anchor=west, inner sep=1.2pt}]
+""" + "\n".join(L) + r"""
+\end{tikzpicture}
+\caption{Fault lifetimes in view B (dates of 2026--27). Each bar is a set of fault classes with the
+same lifetime, from the first version that shows it to the version that fixes it; the number is the
+count of reduced programs. Red arrows are still open on 1 January 2027. Several grammar versions
+often share a day, so same-day lifetimes are drawn as short marks.}
+\label{fig:lifetimes}
+\end{figure}
+""")
+
+
+def numbers(cur, summ, before, mins=None):
     c = summ["corpus"]
     macros = {
         "CorpusFiles": f"{c['files']:,}", "CorpusAll": f"{c['files'] + c['lex_errors']:,}",
@@ -250,6 +304,10 @@ def numbers(cur, summ, before):
         "CascadeMutants": f"{before['mutants']:,}",
         "VersionsTotal": str(sum(len(load(f"replay-{h}.json")["versions"]) for h in REPLAYED)),
     }
+    if mins:
+        for k, v in zip(("MinCases", "MinPrograms", "MinClasses", "MinFixed", "MinOpen", "MinLost"),
+                        map(sum, zip(*mins.values()))):
+            macros[k] = f"{v:,}"
     write("numbers.tex", "".join(f"\\newcommand{{\\{k}}}{{{v}\\xspace}}\n" for k, v in macros.items()))
 
 
@@ -265,8 +323,9 @@ def main():
     replay_table(rep)
     textmate_plot(rep)
     cascade_table(before, after)
-    faults_table()
-    numbers(cur, summ, before)
+    mins = faults_table()
+    lifetime_figure(rep)
+    numbers(cur, summ, before, mins)
     print("tables written to", TAB)
 
 

@@ -1,0 +1,38 @@
+% Hand-written: overview of the harness (Section III).
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3.5mm and 4mm,
+  box/.style={draw, rounded corners=1.5pt, align=center, font=\scriptsize, inner sep=2.5pt,
+              minimum height=6.5mm, fill=white},
+  src/.style={box, fill=gray!10},
+  res/.style={box, fill=gray!22, font=\scriptsize\bfseries},
+  ar/.style={-{Stealth[length=3pt]}, semithick}]
+\node[src] (corpus) {corpus\\\CorpusFiles{} files};
+\node[box, above right=1mm and 5mm of corpus] (lexer) {compiler lexer\\(oracle)};
+\node[box, below right=1mm and 5mm of corpus] (hl) {highlighter $H$\\(native output)};
+\node[box, right=of lexer] (ref) {reference\\class $r(b)$};
+\node[box, right=of hl] (norm) {normalised\\class $c_H(b)$};
+\node[box, below right=1mm and 4mm of ref] (cmp) {compare\\per byte\\+ policy};
+\draw[ar] (corpus) |- (lexer);
+\draw[ar] (corpus) |- (hl);
+\draw[ar] (lexer) -- (ref);
+\draw[ar] (hl) -- (norm);
+\draw[ar] (ref) -| (cmp);
+\draw[ar] (norm) -| (cmp);
+% the three experiments
+\node[res, below=9mm of corpus, xshift=9mm] (rq2) {replay\\(RQ2)};
+\node[res, right=3mm of rq2] (rq3) {mutate\\(RQ3)};
+\node[res, right=3mm of rq3] (rq4) {minimise\\(RQ4)};
+\node[src, left=3mm of rq2, font=\scriptsize] (git) {git\\history};
+\draw[ar] (git) -- (rq2);
+\draw[ar, dashed] (rq2.north) -- (rq2.north |- hl.south);
+\draw[ar, dashed] (rq3.north) -- (rq3.north |- hl.south);
+\draw[ar] (cmp.east) -- ++(2.5mm,0) |- (rq4.east) node[pos=0.2, right, font=\tiny, align=left] {disagree-\\ments};
+\end{tikzpicture}
+\caption{The harness. The oracle and each highlighter see the same bytes; their classes are
+compared byte by byte under the style policy. The replay swaps in a grammar version together with
+the lexer and corpus of its time, the cascade swaps in mutated files, and the minimiser reduces every
+disagreement to a dated fault class.}
+\label{fig:pipeline}
+\end{figure}

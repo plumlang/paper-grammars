@@ -3800,6 +3800,175 @@
     "plumlang": "9a690f3d54d6",
     "files": 562
    }
+  },
+  {
+   "commit": "30207c7a149719098884d2989fb4c3822553b5ea",
+   "date": "2027-01-01T15:15:41+05:30",
+   "subject": "Interpolations are code, and an unclosed string ends with its line (#4)",
+   "A": {
+    "agreement": 0.99997,
+    "bytes": 1340096,
+    "tokens": 12,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "plumlang/tests/lang/lexer/strings.plum:8: \"sum: {a + b:>5} map: {m[\"key\"]} nested: {\"inner {x}\"}\"",
+       "plumlang/tests/lang/parser/literals.plum:13: \"outer {\"inner {deep}\"} done\""
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/websocket/client_errors.plum:50: out = \"NetError: {e.message.replace(\"{l.port()}\", \"PORT\")}\""
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/websocket/client_errors.plum:50: out = \"NetError: {e.message.replace(\"{l.port()}\", \"PORT\")}\""
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/websocket/client_errors.plum:50: out = \"NetError: {e.message.replace(\"{l.port()}\", \"PORT\")}\""
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.99994,
+    "bytes": 533581,
+    "tokens": 12,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/lexer/strings.plum:8: \"sum: {a + b:>5} map: {m[\"key\"]} nested: {\"inner {x}\"}\"",
+       "tests/lang/parser/literals.plum:13: \"outer {\"inner {deep}\"} done\""
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/websocket/client_errors.plum:50: out = \"NetError: {e.message.replace(\"{l.port()}\", \"PORT\")}\""
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/websocket/client_errors.plum:50: out = \"NetError: {e.message.replace(\"{l.port()}\", \"PORT\")}\""
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/websocket/client_errors.plum:50: out = \"NetError: {e.message.replace(\"{l.port()}\", \"PORT\")}\""
+      ]
+     }
+    ],
+    "plumlang": "9a690f3d54d6",
+    "files": 562
+   }
   }
  ],
  "lifetimes_B": {
@@ -3808,7 +3977,7 @@
    "first_date": "2026-12-13",
    "example": "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
    "max_tokens": 1848,
-   "last": "cee7bd0a",
+   "last": "30207c7a",
    "fixed_by": null
   },
   "DOT plain->string": {
@@ -3816,7 +3985,7 @@
    "first_date": "2026-12-13",
    "example": "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
    "max_tokens": 499,
-   "last": "cee7bd0a",
+   "last": "30207c7a",
    "fixed_by": null
   },
   "LPAREN plain->string": {
@@ -3824,7 +3993,7 @@
    "first_date": "2026-12-13",
    "example": "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
    "max_tokens": 304,
-   "last": "cee7bd0a",
+   "last": "30207c7a",
    "fixed_by": null
   },
   "RPAREN plain->string": {
@@ -3832,7 +4001,7 @@
    "first_date": "2026-12-13",
    "example": "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
    "max_tokens": 304,
-   "last": "cee7bd0a",
+   "last": "30207c7a",
    "fixed_by": null
   },
   "SELF keyword->string": {
@@ -3841,7 +4010,7 @@
    "example": "examples/bank.plum:22: throw InsufficientFunds(\"{self.owner} is short\", amount - self.balance)",
    "max_tokens": 115,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "INT number->string": {
    "first": "19294fdc",
@@ -3849,7 +4018,7 @@
    "example": "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
    "max_tokens": 186,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "LBRACKET plain->string": {
    "first": "19294fdc",
@@ -3857,7 +4026,7 @@
    "example": "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
    "max_tokens": 62,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "RBRACKET plain->string": {
    "first": "19294fdc",
@@ -3865,7 +4034,7 @@
    "example": "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
    "max_tokens": 62,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "QUESTION_QUESTION plain->string": {
    "first": "19294fdc",
@@ -3873,7 +4042,7 @@
    "example": "examples/echo.plum:12: conn.write(\"{(line ?? \"\").upper()}\\n\")",
    "max_tokens": 22,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "PERCENT plain->string": {
    "first": "19294fdc",
@@ -3881,7 +4050,7 @@
    "example": "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
    "max_tokens": 23,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "LBRACE plain->string": {
    "first": "19294fdc",
@@ -3889,7 +4058,7 @@
    "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
    "max_tokens": 17,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "RBRACE plain->string": {
    "first": "19294fdc",
@@ -3897,7 +4066,7 @@
    "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
    "max_tokens": 17,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "FLOAT number->string": {
    "first": "19294fdc",
@@ -3905,7 +4074,7 @@
    "example": "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
    "max_tokens": 41,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "STAR plain->string": {
    "first": "19294fdc",
@@ -3913,7 +4082,7 @@
    "example": "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
    "max_tokens": 13,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "COMMA plain->string": {
    "first": "19294fdc",
@@ -3921,7 +4090,7 @@
    "example": "examples/http/rest_api.plum:21: plant store = Store(fs.temp_dir() + \"/plum-notes-{math.random_int(0, 1000000000)}.json\")",
    "max_tokens": 45,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "PLUS plain->string": {
    "first": "19294fdc",
@@ -3929,7 +4098,7 @@
    "example": "tests/highlight/sample.plum:29: plant greeting = \"Hello, {name}! 2 + 2 = {2 + 2}\"",
    "max_tokens": 21,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "MINUS plain->string": {
    "first": "19294fdc",
@@ -3937,7 +4106,7 @@
    "example": "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
    "max_tokens": 21,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "EQ_EQ plain->string": {
    "first": "19294fdc",
@@ -3945,7 +4114,7 @@
    "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
    "max_tokens": 13,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "IF keyword->string": {
    "first": "19294fdc",
@@ -3953,7 +4122,7 @@
    "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
    "max_tokens": 5,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "ELSE keyword->string": {
    "first": "19294fdc",
@@ -3961,7 +4130,7 @@
    "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
    "max_tokens": 5,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "COLON plain->string": {
    "first": "19294fdc",
@@ -3969,7 +4138,7 @@
    "example": "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
    "max_tokens": 15,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "SLASH plain->string": {
    "first": "19294fdc",
@@ -3977,7 +4146,7 @@
    "example": "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
    "max_tokens": 4,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "GREATER plain->string": {
    "first": "19294fdc",
@@ -3985,7 +4154,7 @@
    "example": "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
    "max_tokens": 1,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "DOT_DOT plain->string": {
    "first": "19294fdc",
@@ -3993,7 +4162,7 @@
    "example": "src/stdlib/plum/plum_orchard.plum:103: branch index_path(name: str) -> str => \"index/{name[0..2]}/{name}.json\"",
    "max_tokens": 4,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "FAT_ARROW plain->string": {
    "first": "19294fdc",
@@ -4001,14 +4170,14 @@
    "example": "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
    "max_tokens": 2,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "ROOT keyword->plain": {
    "first": "19294fdc",
    "first_date": "2026-12-13",
    "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
    "max_tokens": 1,
-   "last": "cee7bd0a",
+   "last": "30207c7a",
    "fixed_by": null
   },
   "TREE keyword->plain": {
@@ -4016,7 +4185,7 @@
    "first_date": "2026-12-13",
    "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
    "max_tokens": 1,
-   "last": "cee7bd0a",
+   "last": "30207c7a",
    "fixed_by": null
   },
   "TRAIT keyword->plain": {
@@ -4024,7 +4193,7 @@
    "first_date": "2026-12-13",
    "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
    "max_tokens": 1,
-   "last": "cee7bd0a",
+   "last": "30207c7a",
    "fixed_by": null
   },
   "SEED keyword->plain": {
@@ -4032,7 +4201,7 @@
    "first_date": "2026-12-13",
    "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
    "max_tokens": 1,
-   "last": "cee7bd0a",
+   "last": "30207c7a",
    "fixed_by": null
   },
   "BAD keyword->string": {
@@ -4041,7 +4210,7 @@
    "example": "tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")",
    "max_tokens": 1,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "GOOD keyword->string": {
    "first": "19294fdc",
@@ -4049,7 +4218,7 @@
    "example": "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
    "max_tokens": 1,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "NONE keyword->string": {
    "first": "19294fdc",
@@ -4057,7 +4226,7 @@
    "example": "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
    "max_tokens": 2,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "SLASH_SLASH plain->string": {
    "first": "19294fdc",
@@ -4065,7 +4234,7 @@
    "example": "tests/lang/trees/operators.plum:48: branch to_str() -> str => \"${self.cents // 100}.{self.cents % 100:02}\"",
    "max_tokens": 7,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   },
   "STRING string->plain": {
    "first": "4cede324",
@@ -4113,7 +4282,7 @@
    "example": "tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")",
    "max_tokens": 3,
    "last": "cee7bd0a",
-   "fixed_by": null
+   "fixed_by": "30207c7a 2027-01-01 Interpolations are code, and an unclosed string ends with it"
   }
  }
 }

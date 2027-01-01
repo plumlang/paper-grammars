@@ -30,15 +30,6 @@ the commit that fixed it. And the grammars are already unusually well kept: a sh
 keyword list (\cref{sec:background}) drive their tests. If differential testing finds faults here,
 it will find more where grammars are maintained by different communities.
 
-\paragraph*{Research questions}
-\begin{itemize}
-\item[\RQ1] How closely do the highlighters as shipped agree with the reference lexer on real code?
-\item[\RQ2] Which faults did past versions have, how long did they live, and what fixed them?
-\item[\RQ3] When the code is half-typed, how far does the damage spread in each formalism?
-\item[\RQ4] What constructs do the disagreements reduce to?
-\item[\RQ5] Does the harness find faults that the grammars' own tests miss?
-\end{itemize}
-
 \paragraph*{Contributions}
 \begin{itemize}
 \item A harness that compares nine highlighters in six formalisms with a compiler's lexer, through
@@ -49,8 +40,20 @@ it will find more where grammars are maintained by different communities.
   parser-based highlighters.
 \item A lockstep minimiser that reduces all disagreements of all versions together and groups the
   reduced programs by class pair and lifetime.
-\item Seven faults in released or submitted highlighters, found by the harness and missed by their
-  tests; four are fixed and three are in open pull requests (\cref{sec:rq5}).
+\item Nine faults in released or submitted highlighters, found by the harness and missed by their
+  tests; four are fixed and five are in pull requests (\cref{sec:rq5}).
 \end{itemize}
-The harness, the pinned corpus and the scripts that regenerate every table are published with this
-preprint.
+
+\paragraph*{Research questions}
+We organise the study around five questions, answered in turn in \cref{sec:results}.
+\begin{itemize}
+\item[\RQ1] How closely do the highlighters as shipped agree with the reference lexer on real code?
+\item[\RQ2] Which faults did past versions have, how long did they live, and what fixed them?
+\item[\RQ3] When the code is half-typed, how far does the damage spread in each formalism?
+\item[\RQ4] What constructs do the disagreements reduce to?
+\item[\RQ5] Does the harness find faults that the grammars' own tests miss?
+\end{itemize}
+
+The harness, the pinned corpus, the raw results and the scripts that regenerate every table and
+figure in this paper are public~\cite{artifact}.
+

@@ -1,0 +1,1998 @@
+{
+ "versions": [
+  "6785c406",
+  "967261ef",
+  "6177bdeb",
+  "8206c863",
+  "f36916c7",
+  "eab05a38"
+ ],
+ "faults": [
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 #[ after the code,\n]# 0",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 2,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant b = 2 #[ after the code,\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)",
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(x)",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 2,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(doc)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)",
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(x)",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 2,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(doc)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)",
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(x.0.0)",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "number",
+   "cases": 2,
+   "program": "drop(nested.0.1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/cd85ccff6a8f/tests/lang/tuples/basics.plum (version 8206c863)",
+    "paper-grammars/build/replay/plumlang/cd85ccff6a8f/tests/lang/tuples/basics.plum (version 8206c863)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef",
+    "6177bdeb",
+    "8206c863"
+   ],
+   "first": "6785c406",
+   "fixed_by": "f36916c7",
+   "open": false
+  },
+  {
+   "signature": "#[ A block comment spans lines,\n and \"strings\", plant and # mean nothing in it ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "keyword",
+   "cases": 1,
+   "program": "#[ A block comment spans lines,\n   and \"strings\", plant and # mean nothing in it ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/highlight/sample.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ A block comment spans lines,\n and \"strings\", plant and # mean nothing in it ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ A block comment spans lines,\n   and \"strings\", plant and # mean nothing in it ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/highlight/sample.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ A block comment spans lines,\n and \"strings\", plant and # mean nothing in it ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "#[ A block comment spans lines,\n   and \"strings\", plant and # mean nothing in it ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/highlight/sample.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[\ndrop(\"commented out\")\n]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "#[\ndrop(\"commented out\")\n]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[\ndrop(\"commented out\")\n]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[\ndrop(\"commented out\")\n]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "COMMA",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[\n exactly as written.\n]#\nbranch x() -> x {\n}\nplant x = 0 #[ trailing,\nover two lines ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "keyword",
+   "cases": 1,
+   "program": "#[\n  exactly   as written.\n]#\nbranch first() -> int {\n}\nplant b = 2 #[ trailing,\nover two lines ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/fmt/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "branch x() -> x {\n #[ indented\n differently ]#\n}",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "branch first() -> int {\n        #[ indented\n      differently ]#\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/fmt/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "branch x() -> x {\n #[ indented\n differently ]#\n}\nplant x = 0 #[ trailing,\nover two lines ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "branch first() -> int {\n        #[ indented\n      differently ]#\n}\nplant b = 2 #[ trailing,\nover two lines ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/fmt/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "branch x() -> x {\n #[ indented\n differently ]#\n}\nplant x = #[ inside ]# 0",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "comment",
+   "cases": 1,
+   "program": "branch first() -> int {\n        #[ indented\n      differently ]#\n}\nplant d = #[ inside ]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/fmt/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "keyword",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = #[ in the middle ]# 0",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant a = #[ in the middle ]# 1\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = #[ in the middle ]# 0",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant a = #[ in the middle ]# 1\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = #[ in the middle ]# 0",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant a = #[ in the middle ]# 1\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = #[ in the middle ]# 0",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant a = #[ in the middle ]# 1\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = #[ in the middle ]# 0",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant a = #[ in the middle ]# 1\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 #[ after the code,\n]# 0",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant b = 2 #[ after the code,\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 #[ after the code,\n]# 0",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant b = 2 #[ after the code,\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 #[ after the code,\n]# 0",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant b = 2 #[ after the code,\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 #[ after the code,\n]# 0",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant b = 2 #[ after the code,\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 + #[\n]# 0",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 + #[\n]# 0",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 + #[\n]# 0",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 + #[\n]# 0",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 + #[\n]# 0",
+   "ref_kind": "PLUS",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = 0 + #[\n]# 0",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = \"#[ not a comment ]#\"",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant s = \"#[ not a comment ]#\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = \"#[ not a comment ]#\"",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant s = \"#[ not a comment ]#\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = \"#[ not a comment ]#\"",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant s = \"#[ not a comment ]#\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant x = \"#[ not a comment ]#\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "comment",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant s = \"#[ not a comment ]#\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 6785c406)"
+   ],
+   "versions_present": [
+    "6785c406"
+   ],
+   "first": "6785c406",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "signature": "plant x = \"{x:<{x}}|{x:>{x}.{x + 0}f}|{x:{x * 0}}\"\nkind x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"\nkind Shape {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = \"{x:<{x}}|{x:>{x}.{x + 0}f}|{x:{x * 0}}\"\nkind x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STAR",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"\nkind Shape {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = \"{x:<{x}}|{x:>{x}.{x + 0}f}|{x:{x * 0}}\"\nkind x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"\nkind Shape {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"\nkind x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"\nkind Shape {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"\nkind x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "number",
+   "cases": 1,
+   "program": "plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"\nkind Shape {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"C:\\plum\\\"\nkind x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant folder = r\"C:\\plum\\\"\nkind Shape {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"C:\\plum\\\"\nplant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n return match x {\n }\n}",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant folder = r\"C:\\plum\\\"\nplant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"C:\\plum\\\"\nplant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n return match x {\n }\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant folder = r\"C:\\plum\\\"\nplant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"C:\\plum\\\"\nplant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n return match x {\n }\n}",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant folder = r\"C:\\plum\\\"\nplant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\nkind x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\nkind Shape {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"\n \"\"\"\ntrait x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant raw_block = r\"\"\"\n    \"\"\"\ntrait Named {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/highlight/sample.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = match x {\n}\nplant x = r\"raw \\d {x}\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant c = match x {\n}\nplant d = r\"raw \\d {x}\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/fmt/match_one_line.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = match x {\n}\nplant x = \"{x:<{x + 0}.{x}}\"",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant c = match x {\n}\nplant e = \"{x:<{x + 1}.{x}}\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/fmt/match_one_line.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = match x {\n}\nplant x = \"{x:<{x + 0}.{x}}\"",
+   "ref_kind": "PLUS",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant c = match x {\n}\nplant e = \"{x:<{x + 1}.{x}}\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/fmt/match_one_line.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "plant x = match x {\n}\nplant x = \"{x:<{x + 0}.{x}}\"",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "plant c = match x {\n}\nplant e = \"{x:<{x + 1}.{x}}\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/fmt/match_one_line.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "r\"plain \\n {x} \\u{41}\"\nr\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "r\"plain \\n {x} \\u{41}\"\nr\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/lexer/raw_strings.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "r\"\"\"quotes \" and \"\" inside\"\"\"\nr\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "r\"\"\"quotes \" and \"\" inside\"\"\"\nr\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/lexer/raw_strings.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/lexer/raw_strings.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "r\"\"\"\n \"\"\"\nr\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "r\"\"\"\n    \"\"\"\nr\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/lexer/raw_strings.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"{0:{x}<5}\")",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(\"{1:{fill}<5}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/error_format_nested.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"{0:5.2{x}}\")",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(\"{1:5.2{w}}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/error_format_nested.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"{0:{x}{x}}\")",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(\"{1:{w}{w}}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/error_format_nested.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"{0:.{x}}\")",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(\"{3.5:.{digits}}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/error_format_precision.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"{0:{x}}\")",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(\"{1:{w}}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/error_format_type.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"{0:.{0}}\")",
+   "ref_kind": "FLOAT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(\"{1.5:.{2.0}}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/error_format_type.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"[{\"plum\":<{x}}]\")",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(\"[{\"plum\":<{width}}]\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/error_format_width.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"|{x:<{x}}|{x:>{x + 0}}|{x:^{x}}|\")\nfor x in 0..0 {\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "    drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")\nfor digits in 0..4 {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/format_sized.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"|{x:<{x}}|{x:>{x + 0}}|{x:^{x}}|\")\nfor x in 0..0 {\n}",
+   "ref_kind": "PLUS",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "    drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")\nfor digits in 0..4 {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/format_sized.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(\"|{x:<{x}}|{x:>{x + 0}}|{x:^{x}}|\")\nfor x in 0..0 {\n}",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "    drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")\nfor digits in 0..4 {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/format_sized.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "for x in 0..0 {\n x(\"{x:.{x}} {x:>{x}.{x}f} {x:*<{0 * x}.{x}}\")\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "for digits in 0..4 {\n    drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/format_sized.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "for x in 0..0 {\n x(\"{x:.{x}} {x:>{x}.{x}f} {x:*<{0 * x}.{x}}\")\n}",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "for digits in 0..4 {\n    drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/format_sized.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "for x in 0..0 {\n x(\"{x:.{x}} {x:>{x}.{x}f} {x:*<{0 * x}.{x}}\")\n}",
+   "ref_kind": "STAR",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "for digits in 0..4 {\n    drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/format_sized.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "for x in 0..0 {\n}\nx(\"{\"text\":.{0}}|\")",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "for digits in 0..4 {\n}\ndrop(\"{\"text\":.{2}}|\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/format_sized.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "for x in 0..0 {\n}\nx(\"{0:{x}x}|{0:0>{x}b}|\")",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "for digits in 0..4 {\n}\ndrop(\"{255:{width}x}|{255:0>{width}b}|\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/format_sized.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"\\d+\\.\\d*{2,3}\")",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"\\d+\\.\\d*{2,3}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"\\d+\\.\\d*{2,3}\")",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"\\d+\\.\\d*{2,3}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"\\d+\\.\\d*{2,3}\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "number",
+   "cases": 1,
+   "program": "drop(r\"\\d+\\.\\d*{2,3}\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"\\d+\\.\\d*{2,3}\")",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"\\d+\\.\\d*{2,3}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"{name} stays {name}\")",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"{name} stays {name}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"{name} stays {name}\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "drop(r\"{name} stays {name}\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"{name} stays {name}\")",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"{name} stays {name}\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nplant x = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\nplant doc = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nplant x = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\nplant doc = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(x(r\"\\n\"), x(\"\\n\"))",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(len(r\"\\n\"), len(\"\\n\"))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(x(r\"\\n\"), x(\"\\n\"))",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(len(r\"\\n\"), len(\"\\n\"))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(x(r\"\\n\"), x(\"\\n\"))",
+   "ref_kind": "COMMA",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(len(r\"\\n\"), len(\"\\n\"))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"\" == \"\")",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"\" == \"\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"\" == \"\")",
+   "ref_kind": "EQ_EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"\" == \"\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"\" == \"\")",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"\" == \"\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"a\" + \"\\t\" + r\"\\t\")",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"a\" + \"\\t\" + r\"\\t\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"a\" + \"\\t\" + r\"\\t\")",
+   "ref_kind": "PLUS",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"a\" + \"\\t\" + r\"\\t\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nx(r\"a\" + \"\\t\" + r\"\\t\")",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\ndrop(r\"a\" + \"\\t\" + r\"\\t\")\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/4fdc969f6331/tests/lang/strings/raw.plum (version 967261ef)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "first": "6785c406",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "signature": "x(x.0, x?.0, x.0.0)",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "number",
+   "cases": 1,
+   "program": "drop(pair.0, pair?.1, nested.0.1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/cd85ccff6a8f/tests/lang/parser/tuples.plum (version 8206c863)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef",
+    "6177bdeb",
+    "8206c863"
+   ],
+   "first": "6785c406",
+   "fixed_by": "f36916c7",
+   "open": false
+  },
+  {
+   "signature": "x(x.0.0[0])",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "number",
+   "cases": 1,
+   "program": "drop(nested.1.1[0])\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/cd85ccff6a8f/tests/lang/tuples/basics.plum (version 8206c863)"
+   ],
+   "versions_present": [
+    "6785c406",
+    "967261ef",
+    "6177bdeb",
+    "8206c863"
+   ],
+   "first": "6785c406",
+   "fixed_by": "f36916c7",
+   "open": false
+  }
+ ],
+ "clusters": [
+  {
+   "present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "ref": "plain",
+   "got": "string",
+   "faults": 35,
+   "cases": 37,
+   "tokens": [
+    "COMMA",
+    "EQ",
+    "EQ_EQ",
+    "IDENT",
+    "LPAREN",
+    "PLUS",
+    "RPAREN",
+    "STAR"
+   ],
+   "example": "drop(\"{1:{w}}\")\n",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "ref": "string",
+   "got": "plain",
+   "faults": 12,
+   "cases": 12,
+   "tokens": [
+    "STRING"
+   ],
+   "example": "r\"\"\"\n    \"\"\"\n",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "plain",
+   "got": "string",
+   "faults": 9,
+   "cases": 9,
+   "tokens": [
+    "EQ",
+    "IDENT",
+    "PLUS"
+   ],
+   "example": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "comment",
+   "got": "string",
+   "faults": 6,
+   "cases": 6,
+   "tokens": [
+    "BLOCK_COMMENT"
+   ],
+   "example": "#[\ndrop(\"commented out\")\n]#\n",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "ref": "number",
+   "got": "string",
+   "faults": 6,
+   "cases": 6,
+   "tokens": [
+    "FLOAT",
+    "INT"
+   ],
+   "example": "drop(\"{1.5:.{2.0}}\")\n",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "comment",
+   "got": "plain",
+   "faults": 5,
+   "cases": 5,
+   "tokens": [
+    "BLOCK_COMMENT"
+   ],
+   "example": "#[\ndrop(\"commented out\")\n]#\n",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "plain",
+   "got": "comment",
+   "faults": 5,
+   "cases": 5,
+   "tokens": [
+    "COMMA",
+    "DOT",
+    "IDENT",
+    "LPAREN",
+    "RPAREN"
+   ],
+   "example": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "number",
+   "got": "string",
+   "faults": 3,
+   "cases": 4,
+   "tokens": [
+    "INT"
+   ],
+   "example": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406",
+    "967261ef",
+    "6177bdeb",
+    "8206c863"
+   ],
+   "ref": "plain",
+   "got": "number",
+   "faults": 3,
+   "cases": 4,
+   "tokens": [
+    "DOT"
+   ],
+   "example": "drop(nested.0.1)\n",
+   "fixed_by": "f36916c7",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "keyword",
+   "got": "string",
+   "faults": 4,
+   "cases": 4,
+   "tokens": [
+    "PLANT"
+   ],
+   "example": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant c = 3 + #[\n]# 4\n",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "comment",
+   "got": "keyword",
+   "faults": 3,
+   "cases": 3,
+   "tokens": [
+    "BLOCK_COMMENT"
+   ],
+   "example": "#[ A block comment spans lines,\n   and \"strings\", plant and # mean nothing in it ]#\n",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "ref": "keyword",
+   "got": "string",
+   "faults": 3,
+   "cases": 3,
+   "tokens": [
+    "PLANT"
+   ],
+   "example": "drop(r\"C:\\Users\\plum\\\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406",
+    "967261ef"
+   ],
+   "ref": "string",
+   "got": "number",
+   "faults": 2,
+   "cases": 2,
+   "tokens": [
+    "STRING"
+   ],
+   "example": "drop(r\"\\d+\\.\\d*{2,3}\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "fixed_by": "6177bdeb",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "number",
+   "got": "comment",
+   "faults": 1,
+   "cases": 1,
+   "tokens": [
+    "INT"
+   ],
+   "example": "branch first() -> int {\n        #[ indented\n      differently ]#\n}\nplant d = #[ inside ]# 4\n",
+   "fixed_by": "967261ef",
+   "open": false
+  },
+  {
+   "present": [
+    "6785c406"
+   ],
+   "ref": "string",
+   "got": "comment",
+   "faults": 1,
+   "cases": 1,
+   "tokens": [
+    "STRING"
+   ],
+   "example": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\nplant s = \"#[ not a comment ]#\"\n",
+   "fixed_by": "967261ef",
+   "open": false
+  }
+ ]
+}

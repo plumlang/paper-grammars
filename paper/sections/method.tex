@@ -1,6 +1,12 @@
 \section{Method}
 \label{sec:method}
 
+\input{figures/pipeline}
+
+\Cref{fig:pipeline} shows the harness: an oracle and a highlighter classify the same bytes, a
+comparison under a stated style policy reports where they differ, and three experiments vary what is
+compared.
+
 \subsection{The oracle}
 
 The oracle is the compiler's lexer, linked into an 84-line C driver that prints the offset, length
@@ -38,6 +44,17 @@ word operators (\texttt{and}, \texttt{or}, \texttt{not}, \texttt{in}, \texttt{is
 and constant-like faces (Emacs' \texttt{font-lock-constant-face}) as \cls{keyword} or \cls{plain}.
 The policy also covers the oracle's known blind spots: \texttt{step} and \texttt{foreign} may be
 \cls{keyword}. \Cref{tab:current} reports agreement with and without the policy.
+
+Formally, let $B$ be the compared bytes of a corpus (whitespace and ignored bytes removed), $r(b)$
+the reference class of byte $b$, $c_H(b)$ the class that highlighter $H$ gives it, and
+$P(b) \supseteq \{r(b)\}$ the classes the policy accepts for the token that contains $b$. Then
+\begin{equation}
+\mathrm{agr}(H) = 1 - \frac{\bigl|\{\, b \in B : c_H(b) \notin P(b) \,\}\bigr|}{|B|},
+\label{eq:agreement}
+\end{equation}
+raw agreement is the same with $P(b) = \{r(b)\}$, and a \emph{disagreeing token} is a token with at
+least one byte in the numerator. We report both bytes and tokens: a byte rate weighs a long string
+more than a keyword, a token count does not.
 
 \emph{Validating the mapping.} A fault reported by the harness is a claim about a grammar, so every
 reported class pair was checked by hand against the highlighter's native output before we counted
@@ -85,8 +102,16 @@ Editors highlight code while it is being typed. We imitate three half-typed stat
 deleting the closing quote of a one-line string, and inserting a stray \texttt{\$}. Each highlighter
 is compared with \emph{itself}, on the mutant against the original, with the bytes after the edit
 shifted. A token is \emph{damaged} if any of its bytes changed class; the edited token does not
-count. The \emph{reach} of an edit is the distance in lines from the edit to the farthest damaged
-token. No oracle is involved: this measures stability, not correctness.
+count. For a mutant $m$ of a file $f$ whose edit at offset $o$ changes the length by $\delta$, let
+$s(b) = b$ for $b < o$ and $s(b) = b + \delta$ otherwise; the damage is
+\begin{equation}
+D_H(m) = \bigl|\{\, t \in T(f) \setminus \{t_e\} : \exists\, b \in t.\;
+  c_H^{f}(b) \neq c_H^{m}(s(b)) \,\}\bigr|,
+\label{eq:damage}
+\end{equation}
+where $T(f)$ are the tokens of $f$, $t_e$ is the edited token and $c_H^{f}$, $c_H^{m}$ are $H$'s
+classes on the original and on the mutant. The \emph{reach} of an edit is the distance in lines from
+the edit to the farthest damaged token. No oracle is involved: this measures stability, not correctness.
 
 \subsection{Minimisation and fault classes}
 
@@ -97,6 +122,14 @@ removed. All cases of all versions of a highlighter are reduced in lockstep, so 
 costs one highlighter invocation per version rather than one per candidate. A reduced program is
 normalised into a \emph{signature} (identifiers become \texttt{x}, numbers \texttt{0}, runs of blanks
 one space). Each signature's program is then run through every version of its highlighter, which
-gives the set of versions in which it fails. Signatures with the same class pair and the same set of
-versions form a \emph{fault class}. The set of versions dates the fault exactly, where the class
-pair alone (\texttt{INT number$\to$plain}) would merge unrelated faults that happen to share it.
+gives the set of versions in which it fails. For a reduced program $p$ whose token has reference
+class $\rho$ and gets class $\gamma$, let $V(p) \subseteq V_H$ be the versions of $H$ on which it
+still fails. Programs $p$ and $q$ are in the same \emph{fault class} when
+\begin{equation}
+(\rho_p, \gamma_p, V(p)) = (\rho_q, \gamma_q, V(q)),
+\label{eq:class}
+\end{equation}
+and the class's \emph{lifetime} runs from the first version in $V(p)$ to the version after the last
+one; it is \emph{open} if the last one is the newest. The set of versions dates the fault exactly,
+where the class pair alone (\texttt{INT number$\to$plain}) would merge unrelated faults that happen
+to share it. A class whose programs no longer fail in any version once reduced is \emph{lost}.

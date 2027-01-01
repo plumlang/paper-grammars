@@ -17,7 +17,9 @@ pattern in an error test. The twenty Tree-sitter tokens (and Zed's and the porte
 which share the parser) are all in the six files that do not parse: a parser-based highlighter leaves
 keywords uncoloured when they stand outside any grammatical context, as in the keyword-list test.
 Pygments' six are the oracle's blind spot (\texttt{plant} as a path component in
-\texttt{seed ./models/plant}) and the same keyword list. The two outliers are the JetBrains plugin
+\texttt{seed ./models/plant}) and the same keyword list. Emacs' twelve are the keyword list and
+one fault: in a string nested inside an interpolation, \texttt{"a \{"b \{x\}"\} c"}, the code of the
+inner interpolation is coloured as string (\cref{sec:rq4}). The two outliers are the JetBrains plugin
 (387 tokens in 23 files) and Helix as first submitted (650 tokens in 49 files); both are copies or
 pins of older grammars, and we return to them in \cref{sec:rq5}.
 
@@ -57,8 +59,8 @@ fault to the version that fixes it:
   \texttt{while} did not parse, so \texttt{plant} after \texttt{while} was uncoloured. The Tree-sitter
   grammar fixed it with \plum~2.5; the Zed extension, which pins a grammar revision, kept the fault
   for another 17 days (\cref{sec:rq5}).
-\item \emph{Tuple fields} \texttt{pair.0} colour the dot as part of a number (Tree-sitter, Sublime,
-  Pygments, highlight.js, Zed), and \emph{\texttt{throw} as an expression} is not a keyword, until
+\item \emph{Tuple fields}: in \texttt{pair.0.1} every grammar read \texttt{0.1} as a float and
+  coloured the dot between the two indices as a number, and \emph{\texttt{throw} as an expression} is not a keyword, until
   the commits that added tuples and throw-expressions to each grammar.
 \end{itemize}
 
@@ -89,8 +91,13 @@ highlight.js and Emacs grammars as released let the string run on until the next
 which turns the rest of the file into alternating string and code: a median of 39 and 84 damaged
 tokens, over 9 and 12 lines, and up to 925 and 3,093 tokens. After the fixes of \cref{sec:rq5} both
 have the median of the other regex highlighters (two tokens), and highlight.js damages other lines
-in 1.5\% of edits instead of 88\%. \todo{Emacs after the fix still has one mutant with 1,595 damaged
-tokens (mean 15.4): find the construct before submission.} The Tree-sitter highlighters sit in
+in 1.5\% of edits instead of 88\%. Emacs' mean stays high (15.4) because of two mutants, with
+1,595 and 1,268 damaged tokens. Both delete the last quote of a string that holds an escaped quote,
+\texttt{"\textbackslash""}, and leave a backslash outside any string. The lexer reports the
+backslash and starts a string at the quote after it; Emacs' syntax parser took the backslash for an
+escape, ignored the string fence on that quote, and swapped string and code for the rest of the
+file. With that fixed too (\cref{sec:rq5}) the largest damage is 50 tokens, all on the edited line,
+as for TextMate and Sublime. The Tree-sitter highlighters sit in
 between: the parser usually recovers at the end of the line, but damages other lines in 37\% of
 edits.
 
@@ -103,12 +110,49 @@ recovery is not local.
 \label{sec:rq4}
 
 \input{tables/faults}
+\input{tables/lifetimes}
 
-\Cref{tab:faults} shows what minimisation does to the disagreements of view B. Grouping the reduced
-programs by class pair and lifetime separates faults that share a class pair: Tree-sitter's \texttt{keyword$\to$plain} into \texttt{while plant} (eight versions,
-fixed by the 2.5 grammar), the raw-string cascade (five versions) and keywords outside any
-grammatical context (all nine versions, open). \todo{Final counts, the largest classes per
-highlighter and two reduced programs as listings, from the minimiser rerun with the byte-offset fix.}
+\Cref{tab:faults} shows what minimisation does to the disagreements of view B. The \MinCases{}
+disagreeing tokens of the \VersionsTotal{} versions reduce to \MinPrograms{} distinct programs in
+\MinClasses{} fault classes, and none is lost: every reduced program still fails in the versions it
+came from. The shortest program of a class has a median of two lines; 92 of the 113 have at most
+three, and 33 fit on one line. \MinFixed{} classes are fixed by a later version and \MinOpen{} are
+still open; \cref{fig:lifetimes} shows their lifetimes.
+
+The class counts need two readings. First, a class is not a fault. One fault makes several classes
+when it gives different token kinds different wrong classes: the Emacs interpolation fault is three
+classes with one lifetime, for the identifiers and operators (290 programs), keywords (32) and
+numbers (27) inside \texttt{\{...\}} that it coloured as string. The other way round, grouping by
+lifetime separates faults that share a class pair: Tree-sitter's \cls{keyword}$\to$\cls{plain}
+splits into \texttt{while plant} (eight versions, fixed by the 2.5 grammar), the raw-string cascade
+(five versions) and keywords outside any grammatical context (all nine, open).
+
+Second, a program is often not specific to one highlighter. The \MinPrograms{} programs are 486
+distinct signatures, and 203 of them fail in at least two highlighters; most are the raw strings
+and format widths of \plum~2.4, which every grammar lacked for a few hours. \Cref{lst:tuple} fails
+in all seven, each until the commit that taught it tuple fields.
+
+\begin{lstlisting}[language={},caption={A reduced program that failed in all seven replayed
+highlighters: the second dot was coloured as part of the number \texttt{0.1}.},label=lst:tuple]
+drop(nested.0.1)
+\end{lstlisting}
+
+Of the \MinOpen{} open classes, one is a fault in valid code (\cref{lst:nested}): Emacs colours the
+code in the interpolation of a string that is itself inside an interpolation as string. Its fix is
+in a pull request (\cref{sec:rq5}). The other seven are in files that are not ordinary programs: the
+lexer's keyword list and parser-error tests, where a keyword stands outside any construct that a
+parser or a context-sensitive rule recognises (Tree-sitter, Zed, Emacs, Pygments), and an invalid
+destructuring pattern in an error test (TextMate).
+
+\begin{lstlisting}[language={},caption={Open in the Emacs mode at 30207c7: \texttt{deep} is coloured
+as string.},label=lst:nested]
+"outer {"inner {deep}"} done"
+\end{lstlisting}
+
+\emph{Answer to RQ4.} Disagreements reduce to short programs, with a median of two lines per class,
+and to few faults: the largest classes are the interpolation and keyword faults of RQ2, one fault
+often spans several class pairs, and a program that fails in every highlighter at once marks a
+language change rather than a grammar fault. Of the classes still open, one is a fault in valid code.
 
 \subsection{RQ5: faults found}
 \label{sec:rq5}
@@ -116,16 +160,17 @@ highlighter and two reduced programs as listings, from the minimiser rerun with 
 \input{tables/found}
 
 \Cref{tab:found} lists the faults in released or submitted highlighters that the harness found while
-we prepared this paper. Each was checked by hand and fixed in the highlighter's repository, or, for
-the two editor repositories that are not ours, on the branch of our pending submission. None was
-caught by the highlighter's own tests, for three reasons:
+we prepared this paper. Each was checked by hand and fixed, in the highlighter's repository or, for
+the two editor repositories that are not ours, on the branch of our pending submission; five of the
+fixes are still in review. None was caught by the highlighter's own tests, for three reasons:
 \begin{itemize}
 \item \emph{The tests cover valid code only.} An unclosed string is not a valid program, so neither
   the shared sample nor any snapshot test contains one. The mutations of RQ3 found both
-  unclosed-string faults.
+  unclosed-string faults and the escaped quote that Emacs' parser mistook.
 \item \emph{The tests check what their authors looked at.} The Emacs mode's tests checked the faces
   of keywords, strings and comments, but not of code inside an interpolation, where about 8,600
-  tokens on the corpus were coloured as string.
+  tokens on the corpus were coloured as string; once that was fixed, a string nested in an
+  interpolation still was.
 \item \emph{The tests test the source, not the artefact.} The JetBrains plugin vendors a copy of the
   TextMate grammar; the Zed extension, Zed's extension registry and the Helix submission each pin a
   revision. Every repository's tests passed while its shipped artefact lagged behind the grammar.
@@ -134,5 +179,5 @@ caught by the highlighter's own tests, for three reasons:
   because doc and block comments lose their colour. Porting the queries gives 99.99\%.
 \end{itemize}
 
-\emph{Answer to RQ5.} Yes: seven faults, of three kinds the projects' tests could not catch. Four
-are fixed; three are in open pull requests.
+\emph{Answer to RQ5.} Yes: nine faults, of three kinds the projects' tests could not catch. Four
+are fixed; five are in pull requests.

@@ -1,0 +1,2697 @@
+{
+ "versions": [
+  "e5579e1c",
+  "71ed5413",
+  "7a1c8923",
+  "e22c5f10",
+  "8a91063f",
+  "bc55fc67"
+ ],
+ "faults": [
+  {
+   "signature": "seed ./x/plant as x\nfor x in x.x {\n}",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "plain",
+   "cases": 6,
+   "program": "seed ./models/plant as plants\nfor p in bed.plants {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/04978fe518b6/examples/garden/main.plum (version e5579e1c)",
+    "paper-grammars/build/replay/plumlang/a5266e262926/examples/garden/main.plum (version 71ed5413)",
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/examples/garden/main.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f",
+    "bc55fc67"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": null,
+   "open": true
+  },
+  {
+   "signature": "seed ./plant { x, x }\ntree x {\n branch x() -> x? {\n if x(self.x) == 0 {\n }\n }\n}",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "plain",
+   "cases": 6,
+   "program": "seed ./plant { Plant, Season }\ntree Bed {\n    branch tallest() -> Plant? {\n        if len(self.plants) == 0 {\n        }\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/04978fe518b6/examples/garden/models/bed.plum (version e5579e1c)",
+    "paper-grammars/build/replay/plumlang/a5266e262926/examples/garden/models/bed.plum (version 71ed5413)",
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/examples/garden/models/bed.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f",
+    "bc55fc67"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": null,
+   "open": true
+  },
+  {
+   "signature": "plant root branch tree trait kind seed",
+   "ref_kind": "ROOT",
+   "ref": "keyword",
+   "got": "plain",
+   "cases": 6,
+   "program": "plant root branch tree trait kind seed\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/04978fe518b6/tests/lang/lexer/keywords.plum (version e5579e1c)",
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/keywords.plum (version 71ed5413)",
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/lexer/keywords.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f",
+    "bc55fc67"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": null,
+   "open": true
+  },
+  {
+   "signature": "plant root branch tree trait kind seed",
+   "ref_kind": "TREE",
+   "ref": "keyword",
+   "got": "plain",
+   "cases": 6,
+   "program": "plant root branch tree trait kind seed\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/04978fe518b6/tests/lang/lexer/keywords.plum (version e5579e1c)",
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/keywords.plum (version 71ed5413)",
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/lexer/keywords.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f",
+    "bc55fc67"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": null,
+   "open": true
+  },
+  {
+   "signature": "plant root branch tree trait kind seed",
+   "ref_kind": "KIND",
+   "ref": "keyword",
+   "got": "plain",
+   "cases": 6,
+   "program": "plant root branch tree trait kind seed\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/04978fe518b6/tests/lang/lexer/keywords.plum (version e5579e1c)",
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/keywords.plum (version 71ed5413)",
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/lexer/keywords.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f",
+    "bc55fc67"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": null,
+   "open": true
+  },
+  {
+   "signature": "seed ./x/plant { x, x, x }\nbranch x() {\n}\nbranch x() {\n}",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "plain",
+   "cases": 5,
+   "program": "seed ./models/plant { Plant, Season, season_name }\nbranch test_season_names() {\n}\nbranch test_an_empty_bed_has_no_first_plant() {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/examples/garden/garden_test.plum (version 71ed5413)",
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/examples/garden/garden_test.plum (version 7a1c8923)",
+    "paper-grammars/build/replay/plumlang/0f2e0ac368be/examples/garden/garden_test.plum (version e22c5f10)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f",
+    "bc55fc67"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": null,
+   "open": true
+  },
+  {
+   "signature": "x(x.0.0)",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "number",
+   "cases": 2,
+   "program": "drop(nested.0.1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/cd85ccff6a8f/tests/lang/tuples/basics.plum (version 8a91063f)",
+    "paper-grammars/build/replay/plumlang/cd85ccff6a8f/tests/lang/tuples/basics.plum (version 8a91063f)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "bc55fc67",
+   "open": false
+  },
+  {
+   "signature": "#[ A block comment spans lines,\n and \"strings\", plant and # mean nothing in it ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "keyword",
+   "cases": 1,
+   "program": "#[ A block comment spans lines,\n   and \"strings\", plant and # mean nothing in it ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/highlight/sample.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "#[ A block comment spans lines,\n and \"strings\", plant and # mean nothing in it ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ A block comment spans lines,\n   and \"strings\", plant and # mean nothing in it ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/highlight/sample.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "#[ A block comment spans lines,\n and \"strings\", plant and # mean nothing in it ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "#[ A block comment spans lines,\n   and \"strings\", plant and # mean nothing in it ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/highlight/sample.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "#[\ndrop(\"commented out\")\n]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "#[\ndrop(\"commented out\")\n]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "#[\ndrop(\"commented out\")\n]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[\ndrop(\"commented out\")\n]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "kind x {\n}\nx(x(0).x(), #[ an argument ]# x(x.x), x(x.x))",
+   "ref_kind": "COMMA",
+   "ref": "plain",
+   "got": "comment",
+   "cases": 1,
+   "program": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/basics/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "#[\n exactly as written.\n]#\nbranch x() -> x {\n}\nplant x = 0 #[ trailing,\nover two lines ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "keyword",
+   "cases": 1,
+   "program": "#[\n  exactly   as written.\n]#\nbranch first() -> int {\n}\nplant b = 2 #[ trailing,\nover two lines ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/fmt/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "branch x() -> x {\n #[ indented\n differently ]#\n}",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "branch first() -> int {\n        #[ indented\n      differently ]#\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/fmt/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "branch x() -> x {\n #[ indented\n differently ]#\n}\nplant x = 0 #[ trailing,\nover two lines ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "branch first() -> int {\n        #[ indented\n      differently ]#\n}\nplant b = 2 #[ trailing,\nover two lines ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/fmt/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "branch x() -> x {\n #[ indented\n differently ]#\n}\nplant x = #[ inside ]# 0",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "comment",
+   "cases": 1,
+   "program": "branch first() -> int {\n        #[ indented\n      differently ]#\n}\nplant d = #[ inside ]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/fmt/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "#[ several\n lines #[ nested\n #[ twice ]# ]#\n \"strings\" mean nothing in one: this closes it, quote and all: \"]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "keyword",
+   "cases": 1,
+   "program": "#[ several\n   lines #[ nested\n   #[ twice ]# ]#\n   \"strings\" mean nothing in one: this closes it, quote and all: \"]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "plant x = #[ in the middle ]# 0",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "comment",
+   "cases": 1,
+   "program": "plant a = #[ in the middle ]# 1\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "plant x = 0 #[ after the code,\n onto the next line ]#",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant b = 2 #[ after the code,\n   onto the next line ]#\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "plant x = 0 + #[\n]# 0",
+   "ref_kind": "BLOCK_COMMENT",
+   "ref": "comment",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant c = 3 + #[\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "plant x = 0 + #[\n]# 0",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "comment",
+   "cases": 1,
+   "program": "plant c = 3 + #[\n]# 4\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/a5266e262926/tests/lang/lexer/block_comments.plum (version 71ed5413)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"\nkind x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"\nkind Shape {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"\nkind x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "number",
+   "cases": 1,
+   "program": "plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"\nkind Shape {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"C:\\plum\\\"\nkind x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant folder = r\"C:\\plum\\\"\nkind Shape {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\nkind x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\nkind Shape {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"\n \"\"\"\ntrait x {\n return match x {\n }\n}",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant raw_block = r\"\"\"\n    \"\"\"\ntrait Named {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\ntree x : x {\n return match x {\n }\n}",
+   "ref_kind": "TREE",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\ntree Leaf : Node {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\ntree x : x {\n return match x {\n }\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\ntree Leaf : Node {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\ntree x : x {\n return match x {\n }\n}",
+   "ref_kind": "COLON",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\ntree Leaf : Node {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\n### Three hashes: an ordinary comment.\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\n### Three hashes: an ordinary comment.\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "BRANCH",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "COLON",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n}\nbranch x(x: x) -> x {\n return match x {\n }\n}",
+   "ref_kind": "ARROW",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n}\nbranch area(s: Shape) -> float {\n    return match s {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\n# Control flow",
+   "ref_kind": "COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\n# Control flow\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nfor x in 0..0 {\n if x == 0 {\n }\n}",
+   "ref_kind": "FOR",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nfor i in 0..3 {\n    if i == 1 {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nfor x in 0..0 {\n if x == 0 {\n }\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nfor i in 0..3 {\n    if i == 1 {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nfor x in 0..0 {\n if x == 0 {\n }\n}",
+   "ref_kind": "IN",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nfor i in 0..3 {\n    if i == 1 {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nfor x in 0..0 {\n if x == 0 {\n }\n}",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nfor i in 0..3 {\n    if i == 1 {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nfor x in 0..0 {\n if x == 0 {\n }\n}",
+   "ref_kind": "DOT_DOT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nfor i in 0..3 {\n    if i == 1 {\n    }\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nwhile x > 0 {\n}",
+   "ref_kind": "WHILE",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nwhile count > 100 {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nwhile x > 0 {\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nwhile count > 100 {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nwhile x > 0 {\n}",
+   "ref_kind": "GREATER",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nwhile count > 100 {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nwhile x > 0 {\n}",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nwhile count > 100 {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = match x {\n}",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant label = match count {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = match x {\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant label = match count {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = match x {\n}",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant label = match count {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = match x {\n}",
+   "ref_kind": "MATCH",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant label = match count {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = match x { 0 => \"none\", 0, 0 => \"few\", else => \"many\" }",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant short = match count { 0 => \"none\", 1, 2 => \"few\", else => \"many\" }\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = match x { 0 => \"none\", 0, 0 => \"few\", else => \"many\" }",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant short = match count { 0 => \"none\", 1, 2 => \"few\", else => \"many\" }\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = match x { 0 => \"none\", 0, 0 => \"few\", else => \"many\" }",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant short = match count { 0 => \"none\", 1, 2 => \"few\", else => \"many\" }\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = match x { 0 => \"none\", 0, 0 => \"few\", else => \"many\" }",
+   "ref_kind": "MATCH",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant short = match count { 0 => \"none\", 1, 2 => \"few\", else => \"many\" }\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\n# Errors",
+   "ref_kind": "COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\n# Errors\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\ntry {\n}",
+   "ref_kind": "TRY",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ntry {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\ntry {\n} catch x: x {\n}",
+   "ref_kind": "CATCH",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ntry {\n} catch e: ValueError {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\ntry {\n} catch x: x {\n}",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ntry {\n} catch e: ValueError {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\ntry {\n} catch x: x {\n}",
+   "ref_kind": "COLON",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ntry {\n} catch e: ValueError {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n return match x {\n }\n}\ntry {\n} catch x: x {\n} finally {\n}",
+   "ref_kind": "FINALLY",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n    return match s {\n    }\n}\ntry {\n} catch e: ValueError {\n} finally {\n}\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\n# Types and conversions",
+   "ref_kind": "COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\n# Types and conversions\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x(0)",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant node = Leaf(1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x(0)",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant node = Leaf(1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x(0)",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant node = Leaf(1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x(0)",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant node = Leaf(1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x(0)",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant node = Leaf(1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x(0)",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant node = Leaf(1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x is x, x(\"42\"), x(0), x(good), x as x)",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(node is Named, int(\"42\"), float(3), str(good), count as float)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x is x, x(\"42\"), x(0), x(good), x as x)",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(node is Named, int(\"42\"), float(3), str(good), count as float)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x is x, x(\"42\"), x(0), x(good), x as x)",
+   "ref_kind": "IS",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(node is Named, int(\"42\"), float(3), str(good), count as float)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x is x, x(\"42\"), x(0), x(good), x as x)",
+   "ref_kind": "COMMA",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(node is Named, int(\"42\"), float(3), str(good), count as float)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x is x, x(\"42\"), x(0), x(good), x as x)",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(node is Named, int(\"42\"), float(3), str(good), count as float)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x is x, x(\"42\"), x(0), x(good), x as x)",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(node is Named, int(\"42\"), float(3), str(good), count as float)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x is x, x(\"42\"), x(0), x(good), x as x)",
+   "ref_kind": "GOOD",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(node is Named, int(\"42\"), float(3), str(good), count as float)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x is x, x(\"42\"), x(0), x(good), x as x)",
+   "ref_kind": "AS",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(node is Named, int(\"42\"), float(3), str(good), count as float)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x.x?.x() ?? \"orphan\"",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant parent_name = node.parent?.name() ?? \"orphan\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x.x?.x() ?? \"orphan\"",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant parent_name = node.parent?.name() ?? \"orphan\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x.x?.x() ?? \"orphan\"",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant parent_name = node.parent?.name() ?? \"orphan\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x.x?.x() ?? \"orphan\"",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant parent_name = node.parent?.name() ?? \"orphan\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x.x?.x() ?? \"orphan\"",
+   "ref_kind": "QUESTION_DOT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant parent_name = node.parent?.name() ?? \"orphan\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x.x?.x() ?? \"orphan\"",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant parent_name = node.parent?.name() ?? \"orphan\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x.x?.x() ?? \"orphan\"",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant parent_name = node.parent?.name() ?? \"orphan\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = x.x?.x() ?? \"orphan\"",
+   "ref_kind": "QUESTION_QUESTION",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant parent_name = node.parent?.name() ?? \"orphan\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\n# Tasks",
+   "ref_kind": "COMMENT",
+   "ref": "comment",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\n# Tasks\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "PLANT",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "EQ",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "SPAWN",
+   "ref": "keyword",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "COLON",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "FAT_ARROW",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "STAR",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nplant x = spawn ((x: x) => x * 0)(0)",
+   "ref_kind": "INT",
+   "ref": "number",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant job = spawn ((n: int) => n * 2)(21)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x.x(), x.x(\"1\"))",
+   "ref_kind": "IDENT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(job.wait(), j.parse(\"1\"))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x.x(), x.x(\"1\"))",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(job.wait(), j.parse(\"1\"))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x.x(), x.x(\"1\"))",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(job.wait(), j.parse(\"1\"))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x.x(), x.x(\"1\"))",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(job.wait(), j.parse(\"1\"))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x.x(), x.x(\"1\"))",
+   "ref_kind": "COMMA",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(job.wait(), j.parse(\"1\"))\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x, x, x, x, x, x, x)",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(scores, numbers, floats, flags, escapes, greeting, formats, nested, hash, block, poem)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x, x, x, x, x, x, x)",
+   "ref_kind": "COMMA",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(scores, numbers, floats, flags, escapes, greeting, formats, nested, hash, block, poem)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x, x, x, x, x, x, x)",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(scores, numbers, floats, flags, escapes, greeting, formats, nested, hash, block, poem)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x)",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(sized, pattern, folder, doc, raw_block)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x)",
+   "ref_kind": "COMMA",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(sized, pattern, folder, doc, raw_block)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x)",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(sized, pattern, folder, doc, raw_block)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x, x, x)",
+   "ref_kind": "LPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(math_ops, bits, tests, safe, label, short, parent_name)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x, x, x)",
+   "ref_kind": "COMMA",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(math_ops, bits, tests, safe, label, short, parent_name)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait x {\n}\ntree x : x {\n return match x {\n }\n}\nx(x, x, x, x, x, x, x)",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ndrop(math_ops, bits, tests, safe, label, short, parent_name)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/highlight/sample.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "plant x = match x {\n}\nplant x = r\"raw \\d {x}\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "plant c = match x {\n}\nplant d = r\"raw \\d {x}\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/fmt/match_one_line.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "r\"plain \\n {x} \\u{41}\"\nr\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "r\"plain \\n {x} \\u{41}\"\nr\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/lexer/raw_strings.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "r\"\"\"quotes \" and \"\" inside\"\"\"\nr\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "r\"\"\"quotes \" and \"\" inside\"\"\"\nr\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/lexer/raw_strings.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/lexer/raw_strings.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "r\"\"\"\n \"\"\"\nr\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "r\"\"\"\n    \"\"\"\nr\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/lexer/raw_strings.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/strings/raw.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "x(r\"C:\\Users\\plum\\\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "RPAREN",
+   "ref": "plain",
+   "got": "string",
+   "cases": 1,
+   "program": "drop(r\"C:\\Users\\plum\\\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/strings/raw.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "x(r\"\\d+\\.\\d*{2,3}\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "drop(r\"\\d+\\.\\d*{2,3}\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/strings/raw.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "x(r\"\\d+\\.\\d*{2,3}\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "number",
+   "cases": 1,
+   "program": "drop(r\"\\d+\\.\\d*{2,3}\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/strings/raw.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "x(r\"{name} stays {name}\")\nplant x = r\"\"\"\n \"\"\"",
+   "ref_kind": "STRING",
+   "ref": "string",
+   "got": "plain",
+   "cases": 1,
+   "program": "drop(r\"{name} stays {name}\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/eff6902e2ce7/tests/lang/strings/raw.plum (version 7a1c8923)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "signature": "x(x.0, x?.0, x.0.0)",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "number",
+   "cases": 1,
+   "program": "drop(pair.0, pair?.1, nested.0.1)\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/cd85ccff6a8f/tests/lang/parser/tuples.plum (version 8a91063f)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "bc55fc67",
+   "open": false
+  },
+  {
+   "signature": "x(x.0.0[0])",
+   "ref_kind": "DOT",
+   "ref": "plain",
+   "got": "number",
+   "cases": 1,
+   "program": "drop(nested.1.1[0])\n",
+   "sources": [
+    "paper-grammars/build/replay/plumlang/cd85ccff6a8f/tests/lang/tuples/basics.plum (version 8a91063f)"
+   ],
+   "versions_present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f"
+   ],
+   "first": "e5579e1c",
+   "fixed_by": "bc55fc67",
+   "open": false
+  }
+ ],
+ "clusters": [
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "ref": "plain",
+   "got": "string",
+   "faults": 54,
+   "cases": 54,
+   "tokens": [
+    "ARROW",
+    "COLON",
+    "COMMA",
+    "DOT",
+    "DOT_DOT",
+    "EQ",
+    "FAT_ARROW",
+    "GREATER",
+    "IDENT",
+    "LPAREN",
+    "QUESTION_DOT",
+    "QUESTION_QUESTION",
+    "RPAREN",
+    "STAR"
+   ],
+   "example": "drop(r\"C:\\Users\\plum\\\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f",
+    "bc55fc67"
+   ],
+   "ref": "keyword",
+   "got": "plain",
+   "faults": 6,
+   "cases": 35,
+   "tokens": [
+    "KIND",
+    "PLANT",
+    "ROOT",
+    "TREE"
+   ],
+   "example": "plant root branch tree trait kind seed\n",
+   "fixed_by": null,
+   "open": true
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "ref": "keyword",
+   "got": "string",
+   "faults": 19,
+   "cases": 19,
+   "tokens": [
+    "AS",
+    "BRANCH",
+    "CATCH",
+    "FINALLY",
+    "FOR",
+    "GOOD",
+    "IN",
+    "IS",
+    "MATCH",
+    "PLANT",
+    "SPAWN",
+    "TREE",
+    "TRY",
+    "WHILE"
+   ],
+   "example": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\ntry {\n}\n",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "ref": "string",
+   "got": "plain",
+   "faults": 12,
+   "cases": 12,
+   "tokens": [
+    "STRING"
+   ],
+   "example": "r\"\"\"\n    \"\"\"\n",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "ref": "comment",
+   "got": "plain",
+   "faults": 7,
+   "cases": 7,
+   "tokens": [
+    "BLOCK_COMMENT"
+   ],
+   "example": "plant c = 3 + #[\n]# 4\n",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "ref": "plain",
+   "got": "comment",
+   "faults": 5,
+   "cases": 5,
+   "tokens": [
+    "COMMA",
+    "DOT",
+    "IDENT",
+    "LPAREN",
+    "RPAREN"
+   ],
+   "example": "kind Weather {\n}\ndrop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))\n",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "ref": "comment",
+   "got": "string",
+   "faults": 5,
+   "cases": 5,
+   "tokens": [
+    "COMMENT"
+   ],
+   "example": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\n# Tasks\n",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "ref": "number",
+   "got": "string",
+   "faults": 5,
+   "cases": 5,
+   "tokens": [
+    "INT"
+   ],
+   "example": "plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"\ntrait Named {\n}\ntree Node : Named {\n    return match s {\n    }\n}\nplant node = Leaf(1)\n",
+   "fixed_by": "e22c5f10",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923",
+    "e22c5f10",
+    "8a91063f"
+   ],
+   "ref": "plain",
+   "got": "number",
+   "faults": 3,
+   "cases": 4,
+   "tokens": [
+    "DOT"
+   ],
+   "example": "drop(nested.0.1)\n",
+   "fixed_by": "bc55fc67",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "ref": "comment",
+   "got": "keyword",
+   "faults": 3,
+   "cases": 3,
+   "tokens": [
+    "BLOCK_COMMENT"
+   ],
+   "example": "#[ A block comment spans lines,\n   and \"strings\", plant and # mean nothing in it ]#\n",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "ref": "comment",
+   "got": "string",
+   "faults": 3,
+   "cases": 3,
+   "tokens": [
+    "BLOCK_COMMENT"
+   ],
+   "example": "#[\ndrop(\"commented out\")\n]#\n",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413"
+   ],
+   "ref": "number",
+   "got": "comment",
+   "faults": 3,
+   "cases": 3,
+   "tokens": [
+    "INT"
+   ],
+   "example": "plant c = 3 + #[\n]# 4\n",
+   "fixed_by": "7a1c8923",
+   "open": false
+  },
+  {
+   "present": [
+    "e5579e1c",
+    "71ed5413",
+    "7a1c8923"
+   ],
+   "ref": "string",
+   "got": "number",
+   "faults": 2,
+   "cases": 2,
+   "tokens": [
+    "STRING"
+   ],
+   "example": "drop(r\"\\d+\\.\\d*{2,3}\")\nplant block = r\"\"\"\n    \"\"\"\n",
+   "fixed_by": "e22c5f10",
+   "open": false
+  }
+ ]
+}

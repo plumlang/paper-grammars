@@ -7,10 +7,11 @@ oracle, with a stated style policy, confirmed that well-maintained grammars agre
 almost perfectly on valid code. Its value showed elsewhere: in the history, where it dated every
 fault and its fix; in half-typed code, where a single missing quote damaged dozens of lines in
 two highlighters; and in copies and pins, where shipped artefacts had fallen a month behind grammars
-that were themselves correct. Seven faults found this way were missed by the grammars' own tests.
+that were themselves correct. Nine faults found this way were missed by the grammars' own tests.
 
 The harness is small: a driver for the lexer, one normaliser per formalism, and scripts that
-replay history, mutate files and minimise. We plan to run it on a language whose grammars are
+replay history, mutate files and minimise; it is public with the corpus and every result in
+this paper~\cite{artifact}. We plan to run it on a language whose grammars are
 maintained by different communities, to add generated programs for constructs the corpus rarely
 uses, and to run it in continuous integration, so that a grammar, a copy or a pin that falls
 behind the language fails a check on the day it does.
