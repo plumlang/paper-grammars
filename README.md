@@ -69,3 +69,9 @@ Each script writes to `out/`; copy the files to `results/` and run `make tables 
 - [Plumlang](https://github.com/plumlang/plumlang), the language and its compiler.
 - [Static Types, Fast Bytecode](https://github.com/plumlang/paper-static-types), our first paper
   ([arXiv:2612.35530](https://arxiv.org/abs/2612.35530)).
+
+## Licence
+
+The harness, the oracle driver and the scripts are Apache-2.0 ([LICENSE](LICENSE)), as Plumlang is.
+The raw results and generated tables are CC BY 4.0 ([LICENSE-DATA](LICENSE-DATA)). The paper's text
+and figures are © 2027 the authors, distributed on arXiv under its non-exclusive licence.

@@ -1,0 +1,10 @@
+The harness results in results/ and the generated tables and figures in paper/tables/ are
+licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright 2027 Ayushman Bhattacharya and Anwesha Chakraborty.
+
+The paper's text and hand-made figures (paper/sections/, paper/figures/) are (c) 2027 the
+authors, distributed on arXiv under its non-exclusive licence. Everything else in this
+repository (the harness, the oracle driver and the scripts) is under the Apache License 2.0
+in LICENSE.
