@@ -89,7 +89,8 @@ def current_table(cur):
 \centering
 \caption{RQ1: agreement with the lexer of the highlighters as shipped, on """ + str(cur["files"]) + r""" files.
 Raw counts every class difference; policy applies the style policy. Tokens and files disagree under
-the policy. Helix is measured at the ported queries and as first submitted.}
+the policy. Helix is measured at the ported queries and as first submitted. JetBrains and Emacs include
+fixes made during this study (\cref{tab:found}).}
 \label{tab:current}
 \small
 \begin{tabular}{@{}lrrrr@{}}

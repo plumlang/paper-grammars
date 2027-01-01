@@ -17,7 +17,7 @@
 | pygments | regex | quote | 276 | 2.0 | 4.41 | 50 | 8.3% | 0.0 |
 | pygments | regex | stray | 399 | 0 | 0.0 | 1 | 0.0% | 0 |
 | emacs | regex | close | 381 | 0 | 0.02 | 8 | 0.0% | 0 |
-| emacs | regex | quote | 276 | 2.0 | 15.42 | 1595 | 8.7% | 0.0 |
+| emacs | regex | quote | 276 | 2.0 | 4.71 | 50 | 7.6% | 0.0 |
 | emacs | regex | stray | 399 | 0 | 0.03 | 4 | 0.0% | 0 |
 | treesitter | parser | close | 381 | 0 | 0.52 | 28 | 23.6% | 0 |
 | treesitter | parser | quote | 276 | 1.0 | 3.21 | 134 | 37.0% | 0.0 |

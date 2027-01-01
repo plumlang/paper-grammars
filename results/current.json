@@ -57,21 +57,21 @@
   },
   {
    "highlighter": "emacs",
-   "commit": "30207c7a",
+   "commit": "9e1335ec",
    "bytes": 1340096,
-   "raw_agreement": 0.976529,
-   "agreement": 0.999975,
-   "tokens": 12,
-   "files": 5
+   "raw_agreement": 0.976541,
+   "agreement": 0.999987,
+   "tokens": 4,
+   "files": 1
   },
   {
    "highlighter": "jetbrains",
-   "commit": "da07bcf",
-   "bytes": 1339811,
-   "raw_agreement": 0.983242,
-   "agreement": 0.997823,
-   "tokens": 387,
-   "files": 23
+   "commit": "446b473",
+   "bytes": 1340276,
+   "raw_agreement": 0.985334,
+   "agreement": 0.999999,
+   "tokens": 1,
+   "files": 1
   },
   {
    "highlighter": "helix (submitted)",

@@ -9,19 +9,21 @@
 \Cref{tab:current} shows every highlighter as shipped on 1 January 2027. Raw agreement is
 96.7--98.9\%: a few percent of bytes differ, almost all in the groups the style policy names (word
 operators coloured as operators, \texttt{self} and built-in types as variables or types, module
-paths as strings). With the policy, eight of the nine (Helix with its ported queries) disagree
-with the lexer on at most twenty tokens in the \CorpusFiles{} files.
+paths as strings). With the policy, all nine (Helix with its ported queries) disagree with the
+lexer on at most twenty tokens in the \CorpusFiles{} files. Two rows include fixes made during this
+study (\cref{sec:rq5}): the JetBrains plugin disagreed on 387 tokens in 23 files before its copy of
+the TextMate grammar was synced, and Emacs on 12 in 5 before its last fix.
 
 What remains is not a grammar fault. The one TextMate token is a number in an invalid destructuring
 pattern in an error test. The twenty Tree-sitter tokens (and Zed's and the ported Helix queries',
 which share the parser) are all in the six files that do not parse: a parser-based highlighter leaves
 keywords uncoloured when they stand outside any grammatical context, as in the keyword-list test.
 Pygments' six are the oracle's blind spot (\texttt{plant} as a path component in
-\texttt{seed ./models/plant}) and the same keyword list. Emacs' twelve are the keyword list and
-one fault: in a string nested inside an interpolation, \texttt{"a \{"b \{x\}"\} c"}, the code of the
-inner interpolation is coloured as string (\cref{sec:rq4}). The two outliers are the JetBrains plugin
-(387 tokens in 23 files) and Helix as first submitted (650 tokens in 49 files); both are copies or
-pins of older grammars, and we return to them in \cref{sec:rq5}.
+\texttt{seed ./models/plant}) and the same keyword list, and so are Emacs' four. The eight Emacs
+tokens that the last fix removed were a fault: in a string nested inside an interpolation,
+\texttt{"a \{"b \{x\}"\} c"}, the code of the inner interpolation was coloured as string
+(\cref{sec:rq4}). The one outlier is Helix as first submitted (650 tokens in 49 files), which pins
+an older grammar; we return to it, and to the JetBrains copy, in \cref{sec:rq5}.
 
 \emph{Answer to RQ1.} Current grammars agree with the lexer on valid code almost perfectly once
 stylistic choices are accounted for. Testing today's code alone would not justify a harness; the
@@ -91,13 +93,14 @@ highlight.js and Emacs grammars as released let the string run on until the next
 which turns the rest of the file into alternating string and code: a median of 39 and 84 damaged
 tokens, over 9 and 12 lines, and up to 925 and 3,093 tokens. After the fixes of \cref{sec:rq5} both
 have the median of the other regex highlighters (two tokens), and highlight.js damages other lines
-in 1.5\% of edits instead of 88\%. Emacs' mean stays high (15.4) because of two mutants, with
-1,595 and 1,268 damaged tokens. Both delete the last quote of a string that holds an escaped quote,
+in 1.5\% of edits instead of 88\%, Emacs in 7.6\% instead of 93.5\%. For Emacs that took two
+fixes. After the first, its mean stayed high (15.4) because of two mutants, with 1,595 and 1,268
+damaged tokens. Both delete the last quote of a string that holds an escaped quote,
 \texttt{"\textbackslash""}, and leave a backslash outside any string. The lexer reports the
 backslash and starts a string at the quote after it; Emacs' syntax parser took the backslash for an
 escape, ignored the string fence on that quote, and swapped string and code for the rest of the
-file. With that fixed too (\cref{sec:rq5}) the largest damage is 50 tokens, all on the edited line,
-as for TextMate and Sublime. The Tree-sitter highlighters sit in
+file. With that fixed too (\cref{sec:rq5}) the mean is 4.7 and the largest damage 50 tokens, all
+on the edited line, as for TextMate and Sublime. The Tree-sitter highlighters sit in
 between: the parser usually recovers at the end of the line, but damages other lines in 37\% of
 edits.
 
@@ -138,8 +141,8 @@ drop(nested.0.1)
 \end{lstlisting}
 
 Of the \MinOpen{} open classes, one is a fault in valid code (\cref{lst:nested}): Emacs colours the
-code in the interpolation of a string that is itself inside an interpolation as string. Its fix is
-in a pull request (\cref{sec:rq5}). The other seven are in files that are not ordinary programs: the
+code in the interpolation of a string that is itself inside an interpolation as string. It has
+since been fixed (\cref{sec:rq5}). The other seven are in files that are not ordinary programs: the
 lexer's keyword list and parser-error tests, where a keyword stands outside any construct that a
 parser or a context-sensitive rule recognises (Tree-sitter, Zed, Emacs, Pygments), and an invalid
 destructuring pattern in an error test (TextMate).
@@ -152,7 +155,8 @@ as string.},label=lst:nested]
 \emph{Answer to RQ4.} Disagreements reduce to short programs, with a median of two lines per class,
 and to few faults: the largest classes are the interpolation and keyword faults of RQ2, one fault
 often spans several class pairs, and a program that fails in every highlighter at once marks a
-language change rather than a grammar fault. Of the classes still open, one is a fault in valid code.
+language change rather than a grammar fault. Of the classes open at the end of the replay, one was a
+fault in valid code, and it is now fixed.
 
 \subsection{RQ5: faults found}
 \label{sec:rq5}
@@ -161,7 +165,7 @@ language change rather than a grammar fault. Of the classes still open, one is a
 
 \Cref{tab:found} lists the faults in released or submitted highlighters that the harness found while
 we prepared this paper. Each was checked by hand and fixed, in the highlighter's repository or, for
-the two editor repositories that are not ours, on the branch of our pending submission; four of the
+the two editor repositories that are not ours, on the branch of our pending submission; two of the
 fixes are still in review. None was caught by the highlighter's own tests, for three reasons:
 \begin{itemize}
 \item \emph{The tests cover valid code only.} An unclosed string is not a valid program, so neither
@@ -179,5 +183,5 @@ fixes are still in review. None was caught by the highlighter's own tests, for t
   because doc and block comments lose their colour. Porting the queries gives 99.99\%.
 \end{itemize}
 
-\emph{Answer to RQ5.} Yes: nine faults, of three kinds the projects' tests could not catch. Five
-are fixed; four are in pull requests.
+\emph{Answer to RQ5.} Yes: nine faults, of three kinds the projects' tests could not catch. Seven
+are fixed; two are in pull requests.

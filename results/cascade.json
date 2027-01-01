@@ -119,9 +119,9 @@
    "quote": {
     "mutants": 276,
     "median": 2.0,
-    "mean": 15.42,
-    "max": 1595,
-    "other_lines": 0.087,
+    "mean": 4.71,
+    "max": 50,
+    "other_lines": 0.0761,
     "median_reach": 0.0
    },
    "stray": {
