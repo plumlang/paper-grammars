@@ -49,8 +49,8 @@ def corpus():
 
 # ---------------------------------------------------------------- reference
 
-def ref_classes(path, data):
-    r = subprocess.run([ORACLE, path], capture_output=True, text=True)
+def ref_classes(path, data, oracle=ORACLE):
+    r = subprocess.run([oracle, path], capture_output=True, text=True)
     if r.returncode != 0:
         return None, None, None
     cls = [IGNORE] * len(data)
@@ -60,7 +60,7 @@ def ref_classes(path, data):
         off, n = int(off), int(n)
         if kind in ("NEWLINE", "EOF"):
             continue
-        if kind.lower() in KEYWORDS:
+        if kind.lower() in KEYWORDS or kind.lower().encode() == data[off:off + n]:
             c = "keyword"
         elif kind in ("INT", "FLOAT"):
             c = "number"
