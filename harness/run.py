@@ -111,9 +111,10 @@ def ref_classes(path, data, oracle=ORACLE):
 
 # ---------------------------------------------------------------- pygments
 
-def pygments_classes(data):
+def pygments_classes(data, PlumLexer=None):
     from pygments.token import Comment, Error, Keyword, Number, Operator, String
-    from pygments_plum import PlumLexer
+    if PlumLexer is None:
+        from pygments_plum import PlumLexer
     text = data.decode("utf-8")
     byte_at = []
     for ch in text:
@@ -232,20 +233,95 @@ def tm_class(scopes):
     return "plain"
 
 
-def textmate_all(files, grammar):
-    r = subprocess.run(["node", os.path.join(HERE, "tm.cjs"), grammar], input="\n".join(files),
-                       capture_output=True, text=True, check=True)
+def spans_all(cmd, files, classify, stdin=True):
+    """Run a span-printing backend over `files` and classify each span's scopes."""
+    if stdin:
+        r = subprocess.run(cmd, input="\n".join(files), capture_output=True, text=True, check=True)
+    else:
+        r = subprocess.run(cmd, capture_output=True, text=True, check=True)
     out = {}
     for line in r.stdout.splitlines():
+        if not line.startswith("{"):
+            continue
         d = json.loads(line)
         size = os.path.getsize(d["file"])
         cls = ["plain"] * size
         for s, e, scopes in d["spans"]:
-            c = tm_class(scopes)
+            c = classify(scopes)
             for i in range(s, min(e, size)):
                 cls[i] = c
         out[d["file"]] = cls
+    missing = [f for f in files if f not in out]
+    if missing:
+        raise RuntimeError(f"backend produced no output for {len(missing)} files: {r.stderr[-300:]}")
     return out
+
+
+def textmate_all(files, grammar):
+    return spans_all(["node", os.path.join(HERE, "tm.cjs"), grammar], files, tm_class)
+
+
+# ---------------------------------------------------------------- highlight.js
+
+def hljs_class(scopes):
+    for sc in reversed(scopes.split()):
+        if sc.startswith(("comment", "doctag")):
+            return "comment"
+        if sc == "subst":
+            return "plain"
+        if sc.startswith(("string", "char.escape", "regexp")):
+            return "string"
+        if sc == "number":
+            return "number"
+        if sc in ("keyword", "literal"):
+            return "keyword"
+    return "plain"
+
+
+def hljs_all(files, language):
+    return spans_all(["node", os.path.join(HERE, "hljs.mjs"), language], files, hljs_class)
+
+
+# ---------------------------------------------------------------- Emacs
+
+def emacs_class(faces):
+    fs = faces.split()
+    # faces are listed innermost (highest priority) first by font-lock
+    for f in fs:
+        if f in ("font-lock-comment-face", "font-lock-comment-delimiter-face", "font-lock-doc-face"):
+            return "comment"
+        if f == "font-lock-preprocessor-face":
+            return IGNORE
+        if f in ("font-lock-string-face", "font-lock-escape-face"):
+            return "string"
+        if f == "font-lock-number-face":
+            return "number"
+        if f == "font-lock-keyword-face":
+            return "keyword"
+        if f == "font-lock-constant-face":
+            return "constant"
+    return "plain"
+
+
+def emacs_all(files, mode_el):
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as t:
+        t.write("\n".join(files))
+    try:
+        return spans_all(["emacs", "--batch", "-Q", "-l", mode_el, "-l", os.path.join(HERE, "emacs_hl.el"),
+                          t.name], files, emacs_class, stdin=False)
+    finally:
+        os.unlink(t.name)
+
+
+def agrees(rc, alt, g):
+    """Does highlighter class `g` agree with reference class `rc` (or its policy alternative)?
+
+    `constant` (Emacs' constant face, used for true/false/none, constants and module paths) agrees
+    with keyword, plain or string: the face says "a value", not a lexical class."""
+    if g == rc or g == alt:
+        return True
+    return g == "constant" and (rc in ("keyword", "plain") or alt == "string")
 
 
 # ---------------------------------------------------------------- compare
@@ -280,7 +356,7 @@ def main():
                 st["bytes"] += 1
                 if rc != g[i]:
                     st["raw_diff_bytes"] += 1
-                if rc != g[i] and alt[i] != g[i]:
+                if not agrees(rc, alt[i], g[i]):
                     st["diff_bytes"] += 1
                     any_diff = True
                     kind, off = kinds[i]
@@ -335,3 +411,12 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- Sublime (syntect)
+
+SUBLIME_BIN = os.path.join(HERE, "sublime-hl", "target", "release", "sublime-hl")
+
+
+def sublime_all(files, syntax):
+    return spans_all([SUBLIME_BIN, syntax], files, tm_class)

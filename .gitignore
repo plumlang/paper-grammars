@@ -1,6 +1,6 @@
-node_modules/
-.venv/
 build/
+node_modules/
+oracle/oracle
 out/
 __pycache__/
-oracle/oracle
+.venv/

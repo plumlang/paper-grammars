@@ -1,0 +1,639 @@
+{
+ "highlighter": "sublime",
+ "versions": [
+  {
+   "commit": "1f92ae4c8cc745502ddac74303de616cd98635be",
+   "date": "2026-12-13T10:45:21+05:30",
+   "subject": "Plumlang package for Sublime Text",
+   "A": {
+    "agreement": 0.97459,
+    "bytes": 1339811,
+    "tokens": 5189,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "keyword",
+      "tokens": 4689,
+      "examples": [
+       "packages/ansi/ansi.plum:165: throw ValueError(\"{what} must be 0 to 255, not {n}\")",
+       "packages/ansi/ansi.plum:209: throw ValueError(\"'{color}' is not a #rrggbb colour\")",
+       "packages/ansi/ansi.plum:218: throw ValueError(\"'{color}' is not a #rrggbb colour\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 174,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 52,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/template.plum:55: show(r\"\"\"a   {%- if flag -%}   b   {%- end -%}   c",
+       "plumlang/tests/lang/stdlib/template.plum:58: show(\"line one\\r\\n\" + r\"{% if flag %}\" + \"\\r\\nline two\\r\\n\" + r\"{% end %}\" + \"\\r\\n\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "keyword",
+      "tokens": 38,
+      "examples": [
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\"",
+       "plumlang/tests/lang/stdlib/template.plum:20: show(r\"\"\"{{ \"literal \\\"q\\\" \\{ \\} \\n\" | trim }} {{ 'single' }} {{ -3 }} {{ 1.25 }} {{ good }} {{ bad ",
+       "plumlang/tests/lang/stdlib/template.plum:21: show(r\"{{ '{{' }} is how a template writes two braces\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "error",
+      "tokens": 36,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 34,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/regex.plum:11: drop(regex.search(r\"(?P<year>\\d{4})-(?<month>\\d\\d)\", \"on 2026-12-13 we\"))"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 28,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/template.plum:21: show(r\"{{ '{{' }} is how a template writes two braces\")"
+      ]
+     },
+     {
+      "ref_kind": "FORMAT_HEAD",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 25,
+      "examples": [
+       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 25,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/regex.plum:68: r\"\\p{L}\", r\"\\q\", r\"\\x{110000}\", r\"\\x{d800}\", r\"\\xg\", r\"\\x{}\", r\"\\x{12\", \"(?x)\", \"(?)\", \"(?i\",",
+       "plumlang/tests/lang/stdlib/regex.plum:68: r\"\\p{L}\", r\"\\q\", r\"\\x{110000}\", r\"\\x{d800}\", r\"\\xg\", r\"\\x{}\", r\"\\x{12\", \"(?x)\", \"(?)\", \"(?i\","
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:55: show(r\"\"\"a   {%- if flag -%}   b   {%- end -%}   c",
+       "plumlang/tests/lang/stdlib/template.plum:58: show(\"line one\\r\\n\" + r\"{% if flag %}\" + \"\\r\\nline two\\r\\n\" + r\"{% end %}\" + \"\\r\\n\")",
+       "plumlang/tests/lang/stdlib/template.plum:59: show(r\"\"\"{% if flag %}  {{ n }}  {% end %}   (two tags on a line stay)\"\"\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 11,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:63: drop(fs.is_dir(dir))",
+       "plumlang/tests/lang/stdlib/template.plum:64: plant files = template.load(dir)",
+       "plumlang/tests/lang/stdlib/template.plum:65: drop(files.keys())"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\"",
+       "plumlang/tests/lang/stdlib/template.plum:58: show(\"line one\\r\\n\" + r\"{% if flag %}\" + \"\\r\\nline two\\r\\n\" + r\"{% end %}\" + \"\\r\\n\")",
+       "plumlang/tests/lang/stdlib/template.plum:58: show(\"line one\\r\\n\" + r\"{% if flag %}\" + \"\\r\\nline two\\r\\n\" + r\"{% end %}\" + \"\\r\\n\")"
+      ]
+     },
+     {
+      "ref_kind": "FORMAT",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/error_format_nested.plum:4: drop(\"{1:{fill}<5}\")",
+       "plumlang/tests/lang/strings/error_format_spec.plum:9: drop(\"{n:<{w}q}\")"
+      ]
+     },
+     {
+      "ref_kind": "FORMAT_HEAD",
+      "ref": "string",
+      "got": "number",
+      "tokens": 5,
+      "examples": [
+       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
+       "plumlang/tests/lang/strings/error_format_nested.plum:5: drop(\"{1:5.2{w}}\")",
+       "plumlang/tests/lang/strings/format_sized.plum:15: drop(\"{255:{width}x}|{255:0>{width}b}|\")"
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}",
+       "plumlang/tests/lang/stdlib/template.plum:67: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Bob\", \"plan\": \"pro\", \"trial_days\": 0},"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:62: plant dir = \"tests/lang/stdlib/template_files\"",
+       "plumlang/tests/lang/stdlib/template.plum:64: plant files = template.load(dir)",
+       "plumlang/tests/lang/stdlib/template.plum:69: plant set = {\"page\": r\"\"\"<h1>{{ title }}</h1>{% include \"list\" %}\"\"\", \"list\": r\"\"\"{% for x in xs %}{"
+      ]
+     },
+     {
+      "ref_kind": "EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:62: plant dir = \"tests/lang/stdlib/template_files\"",
+       "plumlang/tests/lang/stdlib/template.plum:64: plant files = template.load(dir)",
+       "plumlang/tests/lang/stdlib/template.plum:69: plant set = {\"page\": r\"\"\"<h1>{{ title }}</h1>{% include \"list\" %}\"\"\", \"list\": r\"\"\"{% for x in xs %}{"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}",
+       "plumlang/tests/lang/stdlib/template.plum:67: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Bob\", \"plan\": \"pro\", \"trial_days\": 0},",
+       "plumlang/tests/lang/stdlib/template.plum:68: drop(template.render(files, \"config.toml.tmpl\", {\"host\": \"0.0.0.0\", \"ports\": [80, 443], \"env\": {\"MOD"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {",
+       "plumlang/tests/lang/stdlib/template.plum:72: plant typed: map[str, str] = {\"greeting\": \"hi\"}"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:48: show(r\"\"\"<ul>",
+       "plumlang/tests/lang/stdlib/template.plum:81: r\"\"\"{% include \"other\" %}\"\"\", r\"{{ a ~ b }}\", r\"{{ (a }}\", r\"{{ a. }}\", r\"{{ a[1 }}\", r\"{# never clo"
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:72: plant typed: map[str, str] = {\"greeting\": \"hi\"}",
+       "plumlang/tests/lang/stdlib/template.plum:76: plant broken = ["
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:83: r\"{{ \" + \"(\".repeat(80) + \"a\" + \")\".repeat(80) + r\" }}\", r\"{% if a %}\".repeat(101),",
+       "plumlang/tests/lang/stdlib/template.plum:83: r\"{{ \" + \"(\".repeat(80) + \"a\" + \")\".repeat(80) + r\" }}\", r\"{% if a %}\".repeat(101),"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:81: r\"\"\"{% include \"other\" %}\"\"\", r\"{{ a ~ b }}\", r\"{{ (a }}\", r\"{{ a. }}\", r\"{{ a[1 }}\", r\"{# never clo"
+      ]
+     },
+     {
+      "ref_kind": "FORMAT",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/error_format_nested.plum:4: drop(\"{1:{fill}<5}\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.96911,
+    "bytes": 211988,
+    "tokens": 1067,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "keyword",
+      "tokens": 1014,
+      "examples": [
+       "bench/cart.plum:9: tree Book : Item {",
+       "bench/cart.plum:14: tree Food : Item {",
+       "bench/cart.plum:20: tree Gift : Item {"
+      ]
+     },
+     {
+      "ref_kind": "FORMAT_HEAD",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 18,
+      "examples": [
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 18,
+      "examples": [
+       "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "error",
+      "tokens": 6,
+      "examples": [
+       "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "FORMAT",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/lang/strings/error_format_nested.plum:4: drop(\"{1:{fill}<5}\")",
+       "tests/lang/strings/format_sized.plum:12: drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "tests/lang/strings/raw.plum:3: drop(r\"\\d+\\.\\d*{2,3}\")"
+      ]
+     },
+     {
+      "ref_kind": "FORMAT_HEAD",
+      "ref": "string",
+      "got": "number",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/strings/error_format_nested.plum:5: drop(\"{1:5.2{w}}\")",
+       "tests/lang/strings/format_sized.plum:15: drop(\"{255:{width}x}|{255:0>{width}b}|\")"
+      ]
+     },
+     {
+      "ref_kind": "FORMAT",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/strings/error_format_nested.plum:4: drop(\"{1:{fill}<5}\")"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/strings/raw.plum:2: drop(r\"C:\\Users\\plum\\\")"
+      ]
+     }
+    ],
+    "plumlang": "4fdc969f6331",
+    "files": 349
+   }
+  },
+  {
+   "commit": "08110cbb7133c4b0316ae7fde5354ca6651c58af",
+   "date": "2026-12-13T14:34:02+05:30",
+   "subject": "Raw strings, one-line match arms and nested format widths (plumlang 2.4) (#1)",
+   "A": {
+    "agreement": 0.97677,
+    "bytes": 1340276,
+    "tokens": 4693,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "keyword",
+      "tokens": 4689,
+      "examples": [
+       "packages/ansi/ansi.plum:165: throw ValueError(\"{what} must be 0 to 255, not {n}\")",
+       "packages/ansi/ansi.plum:209: throw ValueError(\"'{color}' is not a #rrggbb colour\")",
+       "packages/ansi/ansi.plum:218: throw ValueError(\"'{color}' is not a #rrggbb colour\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.96982,
+    "bytes": 217211,
+    "tokens": 1027,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "keyword",
+      "tokens": 1027,
+      "examples": [
+       "bench/cart.plum:9: tree Book : Item {",
+       "bench/cart.plum:14: tree Food : Item {",
+       "bench/cart.plum:20: tree Gift : Item {"
+      ]
+     }
+    ],
+    "plumlang": "0f2e0ac368be",
+    "files": 358
+   }
+  },
+  {
+   "commit": "c767153d3505278442e25bdc67dbbdfbe2330431",
+   "date": "2026-12-13T15:14:49+05:30",
+   "subject": "step after a range, and throw used as a value (plumlang 2.4) (#2)",
+   "A": {
+    "agreement": 0.97677,
+    "bytes": 1340276,
+    "tokens": 4693,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "keyword",
+      "tokens": 4689,
+      "examples": [
+       "packages/ansi/ansi.plum:165: throw ValueError(\"{what} must be 0 to 255, not {n}\")",
+       "packages/ansi/ansi.plum:209: throw ValueError(\"'{color}' is not a #rrggbb colour\")",
+       "packages/ansi/ansi.plum:218: throw ValueError(\"'{color}' is not a #rrggbb colour\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.97019,
+    "bytes": 231853,
+    "tokens": 1091,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "keyword",
+      "tokens": 1087,
+      "examples": [
+       "bench/cart.plum:9: tree Book : Item {",
+       "bench/cart.plum:14: tree Food : Item {",
+       "bench/cart.plum:20: tree Gift : Item {"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     }
+    ],
+    "plumlang": "cd85ccff6a8f",
+    "files": 391
+   }
+  },
+  {
+   "commit": "022edf8548714f36f05451da15359f13565388ac",
+   "date": "2026-12-13T17:03:41+05:30",
+   "subject": "Tuples (plumlang 2.4) (#3)",
+   "A": {
+    "agreement": 0.97678,
+    "bytes": 1340276,
+    "tokens": 4689,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "keyword",
+      "tokens": 4689,
+      "examples": [
+       "packages/ansi/ansi.plum:165: throw ValueError(\"{what} must be 0 to 255, not {n}\")",
+       "packages/ansi/ansi.plum:209: throw ValueError(\"'{color}' is not a #rrggbb colour\")",
+       "packages/ansi/ansi.plum:218: throw ValueError(\"'{color}' is not a #rrggbb colour\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.97313,
+    "bytes": 533687,
+    "tokens": 2252,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "keyword",
+      "tokens": 2252,
+      "examples": [
+       "bench/cart.plum:9: tree Book : Item {",
+       "bench/cart.plum:14: tree Food : Item {",
+       "bench/cart.plum:20: tree Gift : Item {"
+      ]
+     }
+    ],
+    "plumlang": "9a690f3d54d6",
+    "files": 562
+   }
+  }
+ ],
+ "lifetimes_B": {
+  "IDENT plain->keyword": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "bench/cart.plum:9: tree Book : Item {",
+   "max_tokens": 2252,
+   "last": "022edf85",
+   "fixed_by": null
+  },
+  "FORMAT_HEAD string->plain": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+   "max_tokens": 18,
+   "last": "1f92ae4c",
+   "fixed_by": "08110cbb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING string->plain": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+   "max_tokens": 18,
+   "last": "1f92ae4c",
+   "fixed_by": "08110cbb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING string->error": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+   "max_tokens": 6,
+   "last": "1f92ae4c",
+   "fixed_by": "08110cbb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "FORMAT string->plain": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+   "max_tokens": 5,
+   "last": "1f92ae4c",
+   "fixed_by": "08110cbb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING string->number": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+   "max_tokens": 2,
+   "last": "1f92ae4c",
+   "fixed_by": "08110cbb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "FORMAT_HEAD string->number": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/strings/error_format_nested.plum:5: drop(\"{1:5.2{w}}\")",
+   "max_tokens": 2,
+   "last": "1f92ae4c",
+   "fixed_by": "08110cbb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "FORMAT string->number": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/strings/error_format_nested.plum:4: drop(\"{1:{fill}<5}\")",
+   "max_tokens": 1,
+   "last": "1f92ae4c",
+   "fixed_by": "08110cbb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "RPAREN plain->string": {
+   "first": "1f92ae4c",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/strings/raw.plum:2: drop(r\"C:\\Users\\plum\\\")",
+   "max_tokens": 1,
+   "last": "1f92ae4c",
+   "fixed_by": "08110cbb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "DOT plain->number": {
+   "first": "c767153d",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+   "max_tokens": 4,
+   "last": "c767153d",
+   "fixed_by": "022edf85 2026-12-13 Tuples (plumlang 2.4) (#3)"
+  }
+ }
+}

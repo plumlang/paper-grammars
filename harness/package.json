@@ -11,6 +11,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "highlight.js": "^11.13.0",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.4.1"
   }

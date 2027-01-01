@@ -26,7 +26,27 @@ HIGHLIGHTERS = {
     # name: (repo, paths whose changes make a new version; the first is followed across renames)
     "textmate": ("branding", ["vscode/syntaxes/plum.tmLanguage.json"]),
     "treesitter": ("tree-sitter-plum", ["src/parser.c", "src/scanner.c", "queries/highlights.scm"]),
+    "pygments": ("pygments-plum", ["pygments_plum/__init__.py"]),
+    "hljs": ("highlightjs-plum", ["src/languages/plum.js"]),
+    "sublime": ("sublime-plum", ["Plumlang.sublime-syntax"]),
+    "zed": ("zed-plum", ["languages/plum/highlights.scm", "extension.toml"]),
+    "emacs": ("plum-mode", ["plum-mode.el"]),
 }
+
+
+def ts_build(rev, d):
+    """Compile tree-sitter-plum at `rev` into d/plum.so."""
+    lib = os.path.join(d, "plum.so")
+    if not os.path.exists(lib):
+        os.makedirs(d, exist_ok=True)
+        arc = subprocess.run(["git", "-C", os.path.join(ORG, "tree-sitter-plum"), "archive", rev, "src"],
+                             capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", d], input=arc, check=True)
+        srcs = [os.path.join(d, "src", f) for f in ("parser.c", "scanner.c")
+                if os.path.exists(os.path.join(d, "src", f))]
+        subprocess.run(["cc", "-shared", "-fPIC", "-O1", f"-I{d}/src", *srcs, "-o", lib],
+                       check=True, capture_output=True)
+    return lib
 
 
 def make_backend(name, repo, v):
@@ -39,19 +59,15 @@ def make_backend(name, repo, v):
             f.write(git(repo, "show", f"{v['commit']}:{v['path']}"))
         return lambda files: run.textmate_all(files, gpath)
     if name == "treesitter":
-        lib = os.path.join(d, "plum.so")
-        if not os.path.exists(lib):
-            arc = subprocess.run(["git", "-C", repo, "archive", v["commit"], "src", "queries"],
-                                 capture_output=True, check=True).stdout
-            subprocess.run(["tar", "-x", "-C", d], input=arc, check=True)
-            srcs = [os.path.join(d, "src", f) for f in ("parser.c", "scanner.c")
-                    if os.path.exists(os.path.join(d, "src", f))]
-            subprocess.run(["cc", "-shared", "-fPIC", "-O1", f"-I{d}/src", *srcs, "-o", lib],
-                           check=True, capture_output=True)
-        hl = os.path.join(d, "queries", "highlights.scm")
-        if not os.path.exists(hl):
+        lib = ts_build(v["commit"], d)
+        try:
+            hl = os.path.join(d, "highlights.scm")
+            with open(hl, "w") as f:
+                f.write(git(repo, "show", f"{v['commit']}:queries/highlights.scm"))
+        except subprocess.CalledProcessError:
             raise RuntimeError("no highlights.scm at this version")
         ts, _lib = run.ts_load(lib, hl)
+        keep.append(_lib)
 
         def got(files):
             out = {}
@@ -59,7 +75,41 @@ def make_backend(name, repo, v):
                 out[p], _ = run.treesitter_classes(open(p, "rb").read(), ts)
             return out
         return got
+    def show(path, dest):
+        with open(dest, "w") as f:
+            f.write(git(repo, "show", f"{v['commit']}:{path}"))
+        return dest
+
+    if name == "pygments":
+        import importlib.util
+        src = show("pygments_plum/__init__.py", os.path.join(d, "pygments_plum_v.py"))
+        spec = importlib.util.spec_from_file_location(f"pygments_plum_{v['commit'][:12]}", src)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return lambda files: {p: run.pygments_classes(open(p, "rb").read(), mod.PlumLexer) for p in files}
+    if name == "hljs":
+        lang = show("src/languages/plum.js", os.path.join(d, "plum.mjs"))
+        return lambda files: run.hljs_all(files, lang)
+    if name == "sublime":
+        syn = show("Plumlang.sublime-syntax", os.path.join(d, "Plumlang.sublime-syntax"))
+        return lambda files: run.sublime_all(files, syn)
+    if name == "emacs":
+        el = show("plum-mode.el", os.path.join(d, "plum-mode.el"))
+        return lambda files: run.emacs_all(files, el)
+    if name == "zed":
+        toml = git(repo, "show", f"{v['commit']}:extension.toml")
+        revs = [l.split('"')[1] for l in toml.splitlines() if l.strip().startswith("rev")]
+        if not revs:
+            raise RuntimeError("extension.toml pins no grammar revision")
+        lib = ts_build(revs[0], os.path.join(WORK, "ts-lib", revs[0][:12]))
+        hl = show("languages/plum/highlights.scm", os.path.join(d, "highlights.scm"))
+        ts, _lib = run.ts_load(lib, hl)
+        keep.append(_lib)
+        return lambda files: {p: run.treesitter_classes(open(p, "rb").read(), ts)[0] for p in files}
     raise KeyError(name)
+
+
+keep = []  # loaded grammar libraries stay loaded
 
 
 def git(repo, *args):
@@ -131,7 +181,7 @@ def compare(refs, got, root):
             if rc is run.IGNORE or g[i] is run.IGNORE:
                 continue
             st["bytes"] += 1
-            if rc != g[i] and alt[i] != g[i]:
+            if not run.agrees(rc, alt[i], g[i]):
                 st["diff"] += 1
                 kind, off = kinds[i]
                 key = (kind, rc, g[i])

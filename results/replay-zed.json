@@ -1,0 +1,4009 @@
+{
+ "highlighter": "zed",
+ "versions": [
+  {
+   "commit": "f0b17f5020f3ea79e1d05de82474949c59eeb63c",
+   "date": "2026-11-24T00:28:43+05:30",
+   "subject": "Extension manifest, licence and notice",
+   "error": "fatal: path 'languages/plum/highlights.scm' exists on disk, but not in 'f0b17f5020f3ea79e1d05de82474949c59eeb63c'\n"
+  },
+  {
+   "commit": "d0d61c50b6d07b041878fcb749d3a84ae5e5f7a7",
+   "date": "2026-11-24T00:28:44+05:30",
+   "subject": "Language config and Tree-sitter queries",
+   "A": {
+    "agreement": 0.99587,
+    "bytes": 1340276,
+    "tokens": 746,
+    "patterns": [
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 207,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 78,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/regex.plum:6: drop(regex.full_match(r\"(\\d+)-(\\d+)\", \"12-34\"))",
+       "plumlang/tests/lang/stdlib/regex.plum:7: drop(regex.full_match(r\"(\\d+)-(\\d+)\", \"12-34x\"))"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 57,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:52: plant bits = (1 & 2) | (3 ^ 4) | ~5 | (1 << 2) | (8 >> 1)",
+       "plumlang/tests/highlight/sample.plum:53: plant tests = 1 == 1 and 1 != 2 or not (1 < 2) and 1 <= 2 and 2 > 1 and 2 >= 1"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "plain",
+      "tokens": 57,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 49,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {",
+       "plumlang/tests/lang/stdlib/dotenv.plum:9: plant text = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "keyword",
+      "tokens": 36,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:9: plant text = r\"\"\"",
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\"",
+       "plumlang/tests/lang/stdlib/template.plum:20: show(r\"\"\"{{ \"literal \\\"q\\\" \\{ \\} \\n\" | trim }} {{ 'single' }} {{ -3 }} {{ 1.25 }} {{ good }} {{ bad "
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 14,
+      "examples": [
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")",
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\""
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/template.plum:55: show(r\"\"\"a   {%- if flag -%}   b   {%- end -%}   c"
+      ]
+     },
+     {
+      "ref_kind": "THROW",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 12,
+      "examples": [
+       "plumlang/src/stdlib/plum/cli.plum:128: plant actual = self._kinds.get(name) ?? throw ValueError(\"cli: the program declared nothing named '{",
+       "plumlang/src/stdlib/plum/cli.plum:399: plant sub_app = self._find_command(a) ?? throw self._fail(\"unknown command '{a}'\", _suggest(a, self.",
+       "plumlang/src/stdlib/plum/cli.plum:415: plant spec = _find(options, body, \"\") ?? throw self._fail(\"unknown option '--{body}'\", _suggest(body"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 12,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:103: for i in 0..3 {",
+       "plumlang/tests/highlight/sample.plum:112: for n in 9..=0 step -3 {",
+       "plumlang/tests/highlight/sample.plum:145: for i, (name, size) in [(\"a\", 1)].enumerate() {"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 10,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:77: branch name() -> str",
+       "plumlang/tests/highlight/sample.plum:78: branch shout() -> str => self.name() + \"!\"",
+       "plumlang/tests/highlight/sample.plum:90: branch name() -> str => \"leaf \" + super.name()"
+      ]
+     },
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 8,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "plumlang/tests/lang/basics/block_comments.plum:8: #[",
+       "plumlang/tests/lang/fmt/block_comments.plum:4: #["
+      ]
+     },
+     {
+      "ref_kind": "COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 8,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:50: # Operators",
+       "plumlang/tests/highlight/sample.plum:69: # Kinds, traits and trees",
+       "plumlang/tests/highlight/sample.plum:93: ### Three hashes: an ordinary comment."
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:84: value: int",
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "STRING_MID",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "STRING_TAIL",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/lang/strings/error_format_width.plum:3: drop(\"[{\"plum\":<{width}}]\")",
+       "plumlang/tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")",
+       "plumlang/tests/lang/strings/format_sized.plum:14: drop(\"{\"text\":.{2}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "comment",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/lang/stdlib/regex.plum:34: drop(regex.escape(r\"1+1=2? (yes) [a-z] {x} $5 ^ | \\ . * #\"))",
+       "plumlang/tests/lang/stdlib/template.plum:48: show(r\"\"\"<ul>"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:136: drop(node is Named, int(\"42\"), float(3), str(good), count as float)",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:82: tree Node : Named {",
+       "plumlang/tests/highlight/sample.plum:89: tree Leaf : Node {",
+       "plumlang/tests/lang/fmt/block_comments.plum:22: tree Pot {"
+      ]
+     },
+     {
+      "ref_kind": "MATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:118: plant label = match count {",
+       "plumlang/tests/highlight/sample.plum:122: plant short = match count { 0 => \"none\", 1, 2 => \"few\", else => \"many\" }",
+       "plumlang/tests/highlight/sample.plum:144: plant where = match (whole, rest) { (0, _) => pair.0, (_, n) => \"{n}\" }"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/template.plum:83: r\"{{ \" + \"(\".repeat(80) + \"a\" + \")\".repeat(80) + r\" }}\", r\"{% if a %}\".repeat(101),"
+      ]
+     },
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "plumlang/tests/lang/basics/block_comments.plum:8: #[",
+       "plumlang/tests/lang/lexer/block_comments.plum:5: #[ several"
+      ]
+     },
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "keyword",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "plumlang/tests/lang/fmt/block_comments.plum:4: #[",
+       "plumlang/tests/lang/lexer/block_comments.plum:5: #[ several"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:66: plant total = 0.0",
+       "plumlang/tests/highlight/sample.plum:67: total /= 2.0",
+       "plumlang/tests/highlight/sample.plum:142: plant pair: (str, float?) = (\"pi\", 3.14)"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:115: while count > 100 {",
+       "plumlang/tests/lang/heaps/heap.plum:19: while plant next = tasks.peek() {",
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "TRY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:126: try {",
+       "plumlang/tests/lang/stdlib/dotenv.plum:81: try {",
+       "plumlang/tests/lang/stdlib/template.plum:92: try {"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "comment",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/fmt/block_comments.plum:20: plant d = #[ inside ]# 4",
+       "plumlang/tests/lang/lexer/block_comments.plum:9: plant a = #[ in the middle ]# 1",
+       "plumlang/tests/lang/lexer/block_comments.plum:13: ]# 4"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/stdlib/template.plum:18: drop(template.render_text(r\"{{ name }}\", data, html: bad))"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+       "plumlang/tests/lang/parser/tuples.plum:10: match pair { (1, s) => s, else => \"\" }",
+       "plumlang/tests/lang/tuples/error_types.plum:16: else => drop(0)"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/format_sized.plum:12: drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:70: kind Shape {",
+       "plumlang/tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:128: } catch e: ValueError {",
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:130: } finally {",
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/stdlib/template.plum:81: r\"\"\"{% include \"other\" %}\"\"\", r\"{{ a ~ b }}\", r\"{{ (a }}\", r\"{{ a. }}\", r\"{{ a[1 }}\", r\"{# never clo"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:9: seed math"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:76: trait Named {"
+      ]
+     },
+     {
+      "ref_kind": "DOC_COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:81: ## A doc comment: **Markdown**, shown on hover."
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:85: parent: weak Node? = none"
+      ]
+     },
+     {
+      "ref_kind": "RETURN",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:95: return match s {"
+      ]
+     },
+     {
+      "ref_kind": "SPAWN",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:150: plant job = spawn ((n: int) => n * 2)(21)"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "COMMENT",
+      "ref": "comment",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/yaml.plum:102: # compact and indentless sequences, explicit keys, anchors on keys"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")"
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/raw.plum:8: drop(r\"\" == \"\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.99955,
+    "bytes": 152388,
+    "tokens": 15,
+    "patterns": [
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/parser/error_statements.plum:14: plant x = 1"
+      ]
+     }
+    ],
+    "plumlang": "04978fe518b6",
+    "files": 269
+   }
+  },
+  {
+   "commit": "d073fd84de46d97e8b57a0d1e58aec7587416b96",
+   "date": "2026-11-24T10:37:19+05:30",
+   "subject": "Version 1.0.0 (#1)",
+   "A": {
+    "agreement": 0.99587,
+    "bytes": 1340276,
+    "tokens": 746,
+    "patterns": [
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 207,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 78,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/regex.plum:6: drop(regex.full_match(r\"(\\d+)-(\\d+)\", \"12-34\"))",
+       "plumlang/tests/lang/stdlib/regex.plum:7: drop(regex.full_match(r\"(\\d+)-(\\d+)\", \"12-34x\"))"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 57,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:52: plant bits = (1 & 2) | (3 ^ 4) | ~5 | (1 << 2) | (8 >> 1)",
+       "plumlang/tests/highlight/sample.plum:53: plant tests = 1 == 1 and 1 != 2 or not (1 < 2) and 1 <= 2 and 2 > 1 and 2 >= 1"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "plain",
+      "tokens": 57,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 49,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {",
+       "plumlang/tests/lang/stdlib/dotenv.plum:9: plant text = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "keyword",
+      "tokens": 36,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:9: plant text = r\"\"\"",
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\"",
+       "plumlang/tests/lang/stdlib/template.plum:20: show(r\"\"\"{{ \"literal \\\"q\\\" \\{ \\} \\n\" | trim }} {{ 'single' }} {{ -3 }} {{ 1.25 }} {{ good }} {{ bad "
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 14,
+      "examples": [
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")",
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\""
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/template.plum:55: show(r\"\"\"a   {%- if flag -%}   b   {%- end -%}   c"
+      ]
+     },
+     {
+      "ref_kind": "THROW",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 12,
+      "examples": [
+       "plumlang/src/stdlib/plum/cli.plum:128: plant actual = self._kinds.get(name) ?? throw ValueError(\"cli: the program declared nothing named '{",
+       "plumlang/src/stdlib/plum/cli.plum:399: plant sub_app = self._find_command(a) ?? throw self._fail(\"unknown command '{a}'\", _suggest(a, self.",
+       "plumlang/src/stdlib/plum/cli.plum:415: plant spec = _find(options, body, \"\") ?? throw self._fail(\"unknown option '--{body}'\", _suggest(body"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 12,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:103: for i in 0..3 {",
+       "plumlang/tests/highlight/sample.plum:112: for n in 9..=0 step -3 {",
+       "plumlang/tests/highlight/sample.plum:145: for i, (name, size) in [(\"a\", 1)].enumerate() {"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 10,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:77: branch name() -> str",
+       "plumlang/tests/highlight/sample.plum:78: branch shout() -> str => self.name() + \"!\"",
+       "plumlang/tests/highlight/sample.plum:90: branch name() -> str => \"leaf \" + super.name()"
+      ]
+     },
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 8,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "plumlang/tests/lang/basics/block_comments.plum:8: #[",
+       "plumlang/tests/lang/fmt/block_comments.plum:4: #["
+      ]
+     },
+     {
+      "ref_kind": "COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 8,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:50: # Operators",
+       "plumlang/tests/highlight/sample.plum:69: # Kinds, traits and trees",
+       "plumlang/tests/highlight/sample.plum:93: ### Three hashes: an ordinary comment."
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:84: value: int",
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "STRING_MID",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "STRING_TAIL",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/lang/strings/error_format_width.plum:3: drop(\"[{\"plum\":<{width}}]\")",
+       "plumlang/tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")",
+       "plumlang/tests/lang/strings/format_sized.plum:14: drop(\"{\"text\":.{2}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "comment",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/lang/stdlib/regex.plum:34: drop(regex.escape(r\"1+1=2? (yes) [a-z] {x} $5 ^ | \\ . * #\"))",
+       "plumlang/tests/lang/stdlib/template.plum:48: show(r\"\"\"<ul>"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:136: drop(node is Named, int(\"42\"), float(3), str(good), count as float)",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:82: tree Node : Named {",
+       "plumlang/tests/highlight/sample.plum:89: tree Leaf : Node {",
+       "plumlang/tests/lang/fmt/block_comments.plum:22: tree Pot {"
+      ]
+     },
+     {
+      "ref_kind": "MATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:118: plant label = match count {",
+       "plumlang/tests/highlight/sample.plum:122: plant short = match count { 0 => \"none\", 1, 2 => \"few\", else => \"many\" }",
+       "plumlang/tests/highlight/sample.plum:144: plant where = match (whole, rest) { (0, _) => pair.0, (_, n) => \"{n}\" }"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/template.plum:83: r\"{{ \" + \"(\".repeat(80) + \"a\" + \")\".repeat(80) + r\" }}\", r\"{% if a %}\".repeat(101),"
+      ]
+     },
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "plumlang/tests/lang/basics/block_comments.plum:8: #[",
+       "plumlang/tests/lang/lexer/block_comments.plum:5: #[ several"
+      ]
+     },
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "keyword",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "plumlang/tests/lang/fmt/block_comments.plum:4: #[",
+       "plumlang/tests/lang/lexer/block_comments.plum:5: #[ several"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:66: plant total = 0.0",
+       "plumlang/tests/highlight/sample.plum:67: total /= 2.0",
+       "plumlang/tests/highlight/sample.plum:142: plant pair: (str, float?) = (\"pi\", 3.14)"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:115: while count > 100 {",
+       "plumlang/tests/lang/heaps/heap.plum:19: while plant next = tasks.peek() {",
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "TRY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:126: try {",
+       "plumlang/tests/lang/stdlib/dotenv.plum:81: try {",
+       "plumlang/tests/lang/stdlib/template.plum:92: try {"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "comment",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/fmt/block_comments.plum:20: plant d = #[ inside ]# 4",
+       "plumlang/tests/lang/lexer/block_comments.plum:9: plant a = #[ in the middle ]# 1",
+       "plumlang/tests/lang/lexer/block_comments.plum:13: ]# 4"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/stdlib/template.plum:18: drop(template.render_text(r\"{{ name }}\", data, html: bad))"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+       "plumlang/tests/lang/parser/tuples.plum:10: match pair { (1, s) => s, else => \"\" }",
+       "plumlang/tests/lang/tuples/error_types.plum:16: else => drop(0)"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/format_sized.plum:12: drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:70: kind Shape {",
+       "plumlang/tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:128: } catch e: ValueError {",
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:130: } finally {",
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "plumlang/tests/lang/stdlib/template.plum:81: r\"\"\"{% include \"other\" %}\"\"\", r\"{{ a ~ b }}\", r\"{{ (a }}\", r\"{{ a. }}\", r\"{{ a[1 }}\", r\"{# never clo"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:9: seed math"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:76: trait Named {"
+      ]
+     },
+     {
+      "ref_kind": "DOC_COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:81: ## A doc comment: **Markdown**, shown on hover."
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:85: parent: weak Node? = none"
+      ]
+     },
+     {
+      "ref_kind": "RETURN",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:95: return match s {"
+      ]
+     },
+     {
+      "ref_kind": "SPAWN",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:150: plant job = spawn ((n: int) => n * 2)(21)"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "COMMENT",
+      "ref": "comment",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/yaml.plum:102: # compact and indentless sequences, explicit keys, anchors on keys"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")"
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/raw.plum:8: drop(r\"\" == \"\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.99813,
+    "bytes": 166017,
+    "tokens": 49,
+    "patterns": [
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 8,
+      "examples": [
+       "tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "tests/lang/basics/block_comments.plum:8: #[",
+       "tests/lang/fmt/block_comments.plum:4: #["
+      ]
+     },
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 6,
+      "examples": [
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "tests/lang/basics/block_comments.plum:8: #[",
+       "tests/lang/lexer/block_comments.plum:5: #[ several"
+      ]
+     },
+     {
+      "ref_kind": "BLOCK_COMMENT",
+      "ref": "comment",
+      "got": "keyword",
+      "tokens": 3,
+      "examples": [
+       "tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+       "tests/lang/fmt/block_comments.plum:4: #[",
+       "tests/lang/lexer/block_comments.plum:5: #[ several"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 3,
+      "examples": [
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "comment",
+      "tokens": 3,
+      "examples": [
+       "tests/lang/fmt/block_comments.plum:20: plant d = #[ inside ]# 4",
+       "tests/lang/lexer/block_comments.plum:9: plant a = #[ in the middle ]# 1",
+       "tests/lang/lexer/block_comments.plum:13: ]# 4"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/block_comments.plum:10: plant b = 2 #[ after the code,",
+       "tests/lang/parser/error_statements.plum:14: plant x = 1"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:9: seed math"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/fmt/block_comments.plum:22: tree Pot {"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     }
+    ],
+    "plumlang": "a5266e262926",
+    "files": 290
+   }
+  },
+  {
+   "commit": "90a16273f8f53b8a64ed65986d8720cbabba45a3",
+   "date": "2026-11-24T12:49:29+05:30",
+   "subject": "Block comments #[ ... ]# and doc comments ## (plumlang#161) (#3)",
+   "A": {
+    "agreement": 0.99605,
+    "bytes": 1340276,
+    "tokens": 712,
+    "patterns": [
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 207,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 78,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/regex.plum:6: drop(regex.full_match(r\"(\\d+)-(\\d+)\", \"12-34\"))",
+       "plumlang/tests/lang/stdlib/regex.plum:7: drop(regex.full_match(r\"(\\d+)-(\\d+)\", \"12-34x\"))"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "plain",
+      "tokens": 57,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 56,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "plumlang/tests/highlight/sample.plum:52: plant bits = (1 & 2) | (3 ^ 4) | ~5 | (1 << 2) | (8 >> 1)",
+       "plumlang/tests/highlight/sample.plum:53: plant tests = 1 == 1 and 1 != 2 or not (1 < 2) and 1 <= 2 and 2 > 1 and 2 >= 1"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 49,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {",
+       "plumlang/tests/lang/stdlib/dotenv.plum:9: plant text = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "keyword",
+      "tokens": 36,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:9: plant text = r\"\"\"",
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\"",
+       "plumlang/tests/lang/stdlib/template.plum:20: show(r\"\"\"{{ \"literal \\\"q\\\" \\{ \\} \\n\" | trim }} {{ 'single' }} {{ -3 }} {{ 1.25 }} {{ good }} {{ bad "
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 14,
+      "examples": [
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")",
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\""
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/template.plum:55: show(r\"\"\"a   {%- if flag -%}   b   {%- end -%}   c"
+      ]
+     },
+     {
+      "ref_kind": "THROW",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 12,
+      "examples": [
+       "plumlang/src/stdlib/plum/cli.plum:128: plant actual = self._kinds.get(name) ?? throw ValueError(\"cli: the program declared nothing named '{",
+       "plumlang/src/stdlib/plum/cli.plum:399: plant sub_app = self._find_command(a) ?? throw self._fail(\"unknown command '{a}'\", _suggest(a, self.",
+       "plumlang/src/stdlib/plum/cli.plum:415: plant spec = _find(options, body, \"\") ?? throw self._fail(\"unknown option '--{body}'\", _suggest(body"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 12,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:103: for i in 0..3 {",
+       "plumlang/tests/highlight/sample.plum:112: for n in 9..=0 step -3 {",
+       "plumlang/tests/highlight/sample.plum:145: for i, (name, size) in [(\"a\", 1)].enumerate() {"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 10,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:77: branch name() -> str",
+       "plumlang/tests/highlight/sample.plum:78: branch shout() -> str => self.name() + \"!\"",
+       "plumlang/tests/highlight/sample.plum:90: branch name() -> str => \"leaf \" + super.name()"
+      ]
+     },
+     {
+      "ref_kind": "COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 8,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:50: # Operators",
+       "plumlang/tests/highlight/sample.plum:69: # Kinds, traits and trees",
+       "plumlang/tests/highlight/sample.plum:93: ### Three hashes: an ordinary comment."
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:84: value: int",
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "STRING_MID",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING_TAIL",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/lang/strings/error_format_width.plum:3: drop(\"[{\"plum\":<{width}}]\")",
+       "plumlang/tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")",
+       "plumlang/tests/lang/strings/format_sized.plum:14: drop(\"{\"text\":.{2}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "comment",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/lang/stdlib/regex.plum:34: drop(regex.escape(r\"1+1=2? (yes) [a-z] {x} $5 ^ | \\ . * #\"))",
+       "plumlang/tests/lang/stdlib/template.plum:48: show(r\"\"\"<ul>"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:136: drop(node is Named, int(\"42\"), float(3), str(good), count as float)",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "MATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:118: plant label = match count {",
+       "plumlang/tests/highlight/sample.plum:122: plant short = match count { 0 => \"none\", 1, 2 => \"few\", else => \"many\" }",
+       "plumlang/tests/highlight/sample.plum:144: plant where = match (whole, rest) { (0, _) => pair.0, (_, n) => \"{n}\" }"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/regex.plum:39: drop(regex.find_all(r\"[\\d\\s]+\", \"a1 2b\"), regex.find_all(r\"\\D+\", \"a1 2b\"), regex.find_all(r\"[^\\W\\d]+",
+       "plumlang/tests/lang/stdlib/template.plum:83: r\"{{ \" + \"(\".repeat(80) + \"a\" + \")\".repeat(80) + r\" }}\", r\"{% if a %}\".repeat(101),"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:66: plant total = 0.0",
+       "plumlang/tests/highlight/sample.plum:67: total /= 2.0",
+       "plumlang/tests/highlight/sample.plum:142: plant pair: (str, float?) = (\"pi\", 3.14)"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:82: tree Node : Named {",
+       "plumlang/tests/highlight/sample.plum:89: tree Leaf : Node {",
+       "plumlang/tests/lang/heaps/heap.plum:57: tree Box {"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:115: while count > 100 {",
+       "plumlang/tests/lang/heaps/heap.plum:19: while plant next = tasks.peek() {",
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "TRY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:126: try {",
+       "plumlang/tests/lang/stdlib/dotenv.plum:81: try {",
+       "plumlang/tests/lang/stdlib/template.plum:92: try {"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/stdlib/template.plum:18: drop(template.render_text(r\"{{ name }}\", data, html: bad))"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+       "plumlang/tests/lang/parser/tuples.plum:10: match pair { (1, s) => s, else => \"\" }",
+       "plumlang/tests/lang/tuples/error_types.plum:16: else => drop(0)"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/format_sized.plum:12: drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:70: kind Shape {",
+       "plumlang/tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:128: } catch e: ValueError {",
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:130: } finally {",
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:34: drop(regex.escape(r\"1+1=2? (yes) [a-z] {x} $5 ^ | \\ . * #\"))",
+       "plumlang/tests/lang/stdlib/regex.plum:34: drop(regex.escape(r\"1+1=2? (yes) [a-z] {x} $5 ^ | \\ . * #\"))"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:76: trait Named {"
+      ]
+     },
+     {
+      "ref_kind": "DOC_COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:81: ## A doc comment: **Markdown**, shown on hover."
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:85: parent: weak Node? = none"
+      ]
+     },
+     {
+      "ref_kind": "RETURN",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:95: return match s {"
+      ]
+     },
+     {
+      "ref_kind": "SPAWN",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:150: plant job = spawn ((n: int) => n * 2)(21)"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "comment",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/template.plum:81: r\"\"\"{% include \"other\" %}\"\"\", r\"{{ a ~ b }}\", r\"{{ (a }}\", r\"{{ a. }}\", r\"{{ a[1 }}\", r\"{# never clo"
+      ]
+     },
+     {
+      "ref_kind": "COMMENT",
+      "ref": "comment",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/yaml.plum:102: # compact and indentless sequences, explicit keys, anchors on keys"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")"
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/raw.plum:8: drop(r\"\" == \"\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.99621,
+    "bytes": 212007,
+    "tokens": 191,
+    "patterns": [
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "plain",
+      "tokens": 48,
+      "examples": [
+       "tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2"
+      ]
+     },
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 21,
+      "examples": [
+       "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 12,
+      "examples": [
+       "tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+       "tests/highlight/sample.plum:52: plant bits = (1 & 2) | (3 ^ 4) | ~5 | (1 << 2) | (8 >> 1)",
+       "tests/highlight/sample.plum:53: plant tests = 1 == 1 and 1 != 2 or not (1 < 2) and 1 <= 2 and 2 > 1 and 2 >= 1"
+      ]
+     },
+     {
+      "ref_kind": "COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 7,
+      "examples": [
+       "tests/highlight/sample.plum:50: # Operators",
+       "tests/highlight/sample.plum:69: # Kinds, traits and trees",
+       "tests/highlight/sample.plum:93: ### Three hashes: an ordinary comment."
+      ]
+     },
+     {
+      "ref_kind": "STRING_MID",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "tests/highlight/sample.plum:77: branch name() -> str",
+       "tests/highlight/sample.plum:78: branch shout() -> str => self.name() + \"!\"",
+       "tests/highlight/sample.plum:90: branch name() -> str => \"leaf \" + super.name()"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "tests/lang/strings/raw.plum:6: drop(doc)",
+       "tests/lang/strings/raw.plum:7: drop(len(r\"\\n\"), len(\"\\n\"))",
+       "tests/lang/strings/raw.plum:7: drop(len(r\"\\n\"), len(\"\\n\"))"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "tests/lang/strings/raw.plum:6: drop(doc)",
+       "tests/lang/strings/raw.plum:7: drop(len(r\"\\n\"), len(\"\\n\"))",
+       "tests/lang/strings/raw.plum:7: drop(len(r\"\\n\"), len(\"\\n\"))"
+      ]
+     },
+     {
+      "ref_kind": "STRING_TAIL",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "tests/lang/strings/error_format_width.plum:3: drop(\"[{\"plum\":<{width}}]\")",
+       "tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")",
+       "tests/lang/strings/format_sized.plum:14: drop(\"{\"text\":.{2}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "tests/highlight/sample.plum:132: drop(node is Named, int(\"42\"), float(3), str(good), count as float)",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/lang/strings/format_sized.plum:12: drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "tests/lang/strings/raw.plum:3: drop(r\"\\d+\\.\\d*{2,3}\")"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+       "tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+       "tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:66: plant total = 0.0",
+       "tests/highlight/sample.plum:67: total /= 2.0"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:70: kind Shape {",
+       "tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:82: tree Node : Named {",
+       "tests/highlight/sample.plum:89: tree Leaf : Node {"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:103: for i in 0..3 {",
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:112: while count > 100 {",
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "MATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:115: plant label = match count {",
+       "tests/highlight/sample.plum:119: plant short = match count { 0 => \"none\", 1, 2 => \"few\", else => \"many\" }"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:124: } catch e: ValueError {",
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:126: } finally {",
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "comment",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\""
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:76: trait Named {"
+      ]
+     },
+     {
+      "ref_kind": "DOC_COMMENT",
+      "ref": "comment",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:81: ## A doc comment: **Markdown**, shown on hover."
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:84: value: int"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:85: parent: weak Node? = none"
+      ]
+     },
+     {
+      "ref_kind": "RETURN",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:95: return match s {"
+      ]
+     },
+     {
+      "ref_kind": "TRY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:122: try {"
+      ]
+     },
+     {
+      "ref_kind": "THROW",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:123: throw ValueError(\"bad value\")"
+      ]
+     },
+     {
+      "ref_kind": "SPAWN",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/highlight/sample.plum:136: plant job = spawn ((n: int) => n * 2)(21)"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/strings/raw.plum:7: drop(len(r\"\\n\"), len(\"\\n\"))"
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/strings/raw.plum:8: drop(r\"\" == \"\")"
+      ]
+     }
+    ],
+    "plumlang": "eff6902e2ce7",
+    "files": 349
+   }
+  },
+  {
+   "commit": "0129a2030859dfbe861dd072856cf812e323bdd3",
+   "date": "2026-12-13T14:37:47+05:30",
+   "subject": "Raw strings, one-line match arms and nested format widths (plumlang 2.4) (#4)",
+   "A": {
+    "agreement": 0.99973,
+    "bytes": 1340276,
+    "tokens": 80,
+    "patterns": [
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 32,
+      "examples": [
+       "plumlang/tests/lang/control/error_while_plant.plum:3: while plant x = n {",
+       "plumlang/tests/lang/control/error_while_plant.plum:6: while plant y = len(\"abc\") {",
+       "plumlang/tests/lang/control/while_plant.plum:11: while plant n = take() {"
+      ]
+     },
+     {
+      "ref_kind": "THROW",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 11,
+      "examples": [
+       "plumlang/src/stdlib/plum/cli.plum:128: plant actual = self._kinds.get(name) ?? throw ValueError(\"cli: the program declared nothing named '{",
+       "plumlang/src/stdlib/plum/cli.plum:399: plant sub_app = self._find_command(a) ?? throw self._fail(\"unknown command '{a}'\", _suggest(a, self.",
+       "plumlang/src/stdlib/plum/cli.plum:415: plant spec = _find(options, body, \"\") ?? throw self._fail(\"unknown option '--{body}'\", _suggest(body"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/heaps/heap.plum:26: for i in 0..200 {",
+       "plumlang/tests/lang/heaps/heap.plum:38: for x in ordered {",
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:15: foreign \"\" {",
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {",
+       "plumlang/tests/lang/heaps/heap.plum:62: plant hs = {\"k\": heap([3])}"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:16: branch tan(x: float) -> float",
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
+       "plumlang/tests/lang/stdlib/bigint.plum:74: branch show(f: () -> none) {"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/tuples/match.plum:31: plant size = match ((1, \"x\"), good) { ((1, _), good), ((2, _), good) => \"small\", else => \"other\" }"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+       "plumlang/tests/lang/parser/tuples.plum:10: match pair { (1, s) => s, else => \"\" }",
+       "plumlang/tests/lang/tuples/error_types.plum:16: else => drop(0)"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/heaps/heap.plum:19: while plant next = tasks.peek() {",
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/heaps/heap.plum:57: tree Box {"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "MATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/json_null.plum:97: match Slot.Full((none, 11)) {"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.99953,
+    "bytes": 217211,
+    "tokens": 22,
+    "patterns": [
+     {
+      "ref_kind": "THROW",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 7,
+      "examples": [
+       "tests/highlight/sample.plum:125: branch must(x: int?) -> int => x ?? throw ValueError(\"no value\")",
+       "tests/lang/errors/throw_expr.plum:12: plant t = self.peek() ?? throw CalcError(\"unexpected end\")",
+       "tests/lang/errors/throw_expr.plum:37: show(name ?? throw ValueError(\"no name\"))"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/parser/error_statements.plum:14: plant x = 1"
+      ]
+     }
+    ],
+    "plumlang": "0f2e0ac368be",
+    "files": 358
+   }
+  },
+  {
+   "commit": "a38ae5b90b195398c2412928f9601b023f0f46fa",
+   "date": "2026-12-13T15:18:47+05:30",
+   "subject": "Grammar: tree-sitter-plum with throw expressions and range steps; step highlighted (#5)",
+   "A": {
+    "agreement": 0.99977,
+    "bytes": 1340276,
+    "tokens": 69,
+    "patterns": [
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 32,
+      "examples": [
+       "plumlang/tests/lang/control/error_while_plant.plum:3: while plant x = n {",
+       "plumlang/tests/lang/control/error_while_plant.plum:6: while plant y = len(\"abc\") {",
+       "plumlang/tests/lang/control/while_plant.plum:11: while plant n = take() {"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/heaps/heap.plum:26: for i in 0..200 {",
+       "plumlang/tests/lang/heaps/heap.plum:38: for x in ordered {",
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:15: foreign \"\" {",
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {",
+       "plumlang/tests/lang/heaps/heap.plum:62: plant hs = {\"k\": heap([3])}"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:16: branch tan(x: float) -> float",
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
+       "plumlang/tests/lang/stdlib/bigint.plum:74: branch show(f: () -> none) {"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/tuples/match.plum:31: plant size = match ((1, \"x\"), good) { ((1, _), good), ((2, _), good) => \"small\", else => \"other\" }"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+       "plumlang/tests/lang/parser/tuples.plum:10: match pair { (1, s) => s, else => \"\" }",
+       "plumlang/tests/lang/tuples/error_types.plum:16: else => drop(0)"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/heaps/heap.plum:19: while plant next = tasks.peek() {",
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/heaps/heap.plum:57: tree Box {"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "MATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/stdlib/json_null.plum:97: match Slot.Full((none, 11)) {"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.99959,
+    "bytes": 231853,
+    "tokens": 24,
+    "patterns": [
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/tuples/match.plum:31: plant size = match ((1, \"x\"), good) { ((1, _), good), ((2, _), good) => \"small\", else => \"other\" }"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+       "tests/lang/parser/tuples.plum:10: match pair { (1, s) => s, else => \"\" }",
+       "tests/lang/tuples/error_types.plum:16: else => drop(0)"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 3,
+      "examples": [
+       "tests/lang/parser/error_statements.plum:14: plant x = 1",
+       "tests/lang/parser/tuples.plum:6: plant (a, (b, _)) = (1, (2, 3))",
+       "tests/lang/tuples/error_syntax.plum:3: plant one = (5,)"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     }
+    ],
+    "plumlang": "cd85ccff6a8f",
+    "files": 391
+   }
+  },
+  {
+   "commit": "ae330dc5c6382f533308bd35ac425a6f8574e90e",
+   "date": "2026-12-13T17:04:56+05:30",
+   "subject": "Grammar: tree-sitter-plum with tuples; tuple items and root patterns highlighted (#6)",
+   "A": {
+    "agreement": 0.99989,
+    "bytes": 1340276,
+    "tokens": 31,
+    "patterns": [
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 9,
+      "examples": [
+       "plumlang/tests/lang/control/error_while_plant.plum:3: while plant x = n {",
+       "plumlang/tests/lang/control/error_while_plant.plum:6: while plant y = len(\"abc\") {",
+       "plumlang/tests/lang/control/while_plant.plum:11: while plant n = take() {"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/tuples/error_match_exhaustive.plum:11: (Green, good) => 2"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:15: foreign \"\" {",
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:16: branch tan(x: float) -> float",
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/tuples/error_syntax.plum:7: plant f: () = none"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.99974,
+    "bytes": 533687,
+    "tokens": 31,
+    "patterns": [
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 9,
+      "examples": [
+       "tests/lang/control/error_while_plant.plum:3: while plant x = n {",
+       "tests/lang/control/error_while_plant.plum:6: while plant y = len(\"abc\") {",
+       "tests/lang/control/while_plant.plum:11: while plant n = take() {"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/tuples/error_match_exhaustive.plum:11: (Green, good) => 2"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/ffi/error_ffi_block.plum:15: foreign \"\" {",
+       "tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/ffi/error_ffi_block.plum:16: branch tan(x: float) -> float",
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/ffi/error_ffi_block.plum:19: foreign \"libm.so.6\" {"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/tuples/error_syntax.plum:7: plant f: () = none"
+      ]
+     }
+    ],
+    "plumlang": "9a690f3d54d6",
+    "files": 562
+   }
+  }
+ ],
+ "lifetimes_B": {
+  "GOOD keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:3: good bad true false none",
+   "max_tokens": 5,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "BAD keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:3: good bad true false none",
+   "max_tokens": 2,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "ROOT keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
+   "max_tokens": 1,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "BRANCH keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
+   "max_tokens": 5,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "ELSE keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+   "max_tokens": 3,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "FOR keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+   "max_tokens": 2,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "WHILE keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+   "max_tokens": 2,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "BREAK keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
+   "max_tokens": 1,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "CATCH keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak",
+   "max_tokens": 2,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "FINALLY keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak",
+   "max_tokens": 2,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "WEAK keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak",
+   "max_tokens": 1,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "KIND keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/parser/error_keyword_field.plum:2: kind: int",
+   "max_tokens": 2,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "PLANT keyword->plain": {
+   "first": "d0d61c50",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/parser/error_statements.plum:14: plant x = 1",
+   "max_tokens": 12,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "BLOCK_COMMENT comment->plain": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+   "max_tokens": 8,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "IDENT plain->comment": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+   "max_tokens": 6,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "BLOCK_COMMENT comment->string": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+   "max_tokens": 3,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "BLOCK_COMMENT comment->keyword": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:5: #[ A block comment spans lines,",
+   "max_tokens": 3,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "RPAREN plain->comment": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+   "max_tokens": 3,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "INT number->comment": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/fmt/block_comments.plum:20: plant d = #[ inside ]# 4",
+   "max_tokens": 3,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "LPAREN plain->comment": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+   "max_tokens": 2,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "DOT plain->comment": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+   "max_tokens": 2,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "SEED keyword->plain": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:9: seed math",
+   "max_tokens": 1,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "COMMA plain->comment": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/basics/block_comments.plum:41: drop(Bed(2).plants(), #[ an argument ]# water(Weather.Sun), water(Weather.Rain))",
+   "max_tokens": 1,
+   "last": "d073fd84",
+   "fixed_by": "90a16273 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+  },
+  "TREE keyword->plain": {
+   "first": "d073fd84",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/fmt/block_comments.plum:22: tree Pot {",
+   "max_tokens": 2,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "INT number->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:51: plant math_ops = 1 + 2 - 3 * 4 / 5 // 6 % 7 ** 2",
+   "max_tokens": 48,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "IDENT plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+   "max_tokens": 27,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING string->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+   "max_tokens": 21,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "COMMENT comment->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:50: # Operators",
+   "max_tokens": 7,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING_MID string->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+   "max_tokens": 5,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "INT number->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+   "max_tokens": 5,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "LPAREN plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/strings/raw.plum:6: drop(doc)",
+   "max_tokens": 5,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "RPAREN plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/strings/raw.plum:6: drop(doc)",
+   "max_tokens": 5,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING_TAIL string->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/strings/error_format_width.plum:3: drop(\"[{\"plum\":<{width}}]\")",
+   "max_tokens": 4,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STAR plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+   "max_tokens": 2,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING string->number": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+   "max_tokens": 2,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "PLANT keyword->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+   "max_tokens": 2,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "EQ plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:46: plant raw_block = r\"\"\"",
+   "max_tokens": 2,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "FLOAT number->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:66: plant total = 0.0",
+   "max_tokens": 2,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "MATCH keyword->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:115: plant label = match count {",
+   "max_tokens": 2,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "PLUS plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+   "max_tokens": 2,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING string->comment": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "TRAIT keyword->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:76: trait Named {",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "DOC_COMMENT comment->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:81: ## A doc comment: **Markdown**, shown on hover.",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "COLON plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:84: value: int",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "NONE keyword->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:85: parent: weak Node? = none",
+   "max_tokens": 1,
+   "last": "ae330dc5",
+   "fixed_by": null
+  },
+  "RETURN keyword->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:95: return match s {",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "TRY keyword->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:122: try {",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "THROW keyword->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:123: throw ValueError(\"bad value\")",
+   "max_tokens": 7,
+   "last": "0129a203",
+   "fixed_by": "a38ae5b9 2026-12-13 Grammar: tree-sitter-plum with throw expressions and range s"
+  },
+  "SPAWN keyword->plain": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/highlight/sample.plum:136: plant job = spawn ((n: int) => n * 2)(21)",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "FLOAT number->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "COMMA plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/strings/raw.plum:7: drop(len(r\"\\n\"), len(\"\\n\"))",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "EQ_EQ plain->string": {
+   "first": "90a16273",
+   "first_date": "2026-11-24",
+   "example": "tests/lang/strings/raw.plum:8: drop(r\"\" == \"\")",
+   "max_tokens": 1,
+   "last": "90a16273",
+   "fixed_by": "0129a203 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "DOT plain->number": {
+   "first": "a38ae5b9",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+   "max_tokens": 4,
+   "last": "a38ae5b9",
+   "fixed_by": "ae330dc5 2026-12-13 Grammar: tree-sitter-plum with tuples; tuple items and root "
+  }
+ }
+}

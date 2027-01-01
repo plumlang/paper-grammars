@@ -1,0 +1,4119 @@
+{
+ "highlighter": "emacs",
+ "versions": [
+  {
+   "commit": "19294fdcfa551ff9b18ab6ac1d728168545ddc28",
+   "date": "2026-12-13T10:44:55+05:30",
+   "subject": "plum-mode 1.0.0: major modes for Plumlang",
+   "A": {
+    "agreement": 0.98168,
+    "bytes": 1339976,
+    "tokens": 8807,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4666,
+      "examples": [
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:84: plant c = \"{ESC}[{close}m\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1159,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 751,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 750,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 312,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 290,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 164,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 78,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:66: return \"rgba({self.r}, {self.g}, {self.b}, {_num(self.a, 3)})\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 59,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")",
+       "packages/base58/base58.plum:114: throw ValueError(\"base58.decode: '{ch}' at position {i + 1} is not a Base58 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 32,
+      "examples": [
+       "packages/events/events_test.plum:52: bus.on(\"n\", (p) => log.add(\"n={p.int() ?? -1}\"))",
+       "packages/humanize/humanize.plum:173: return \"{head}{comma} {word} {items[n - 1]}\"",
+       "packages/prompt/prompt.plum:347: throw ValueError(\"the default {d} isn't an option (0 to {len(options) - 1})\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/events/events_test.plum:213: plant id = bus.on(\"e{i % 3}\", (p) => drop(\"\"))",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/cookies/cookies_test.plum:141: plant res = http.text(\"seen {cookies.get(req, \"visits\") ?? \"0\"}\")",
+       "packages/events/events_test.plum:16: bus.on(\"greet\", (p) => log.add(\"hello {p.str() ?? \"?\"}\"))",
+       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 19,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:101: throw ValueError(\"bloom_filter.load: expected {n * 8} hex digits for {bits} bits, found {len(hex)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:137: throw ParseError(\"frontmatter: the JSON front matter must end its line, but '{rest[0..nl].trim()}' f",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\"",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:223: return \"{json.stringify(data, indent: 2)}\\n{body}\"",
+       "packages/http-retry/example.plum:30: url = \"http://127.0.0.1:{app.start(0, host: \"127.0.0.1\")}/status\"",
+       "plumlang/tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\""
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 16,
+      "examples": [
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400",
+       "plumlang/examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "packages/inflect/inflect.plum:391: parts.push(\"{_ONES[n // 100]} hundred\")",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")",
+       "packages/progress/progress.plum:127: return \"{s // 60}m{str(s % 60).pad_start(2, \"0\")}s\""
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "packages/progress/progress.plum:135: return \"{per_second / 1_000_000:.1}M/s\"",
+       "packages/progress/progress.plum:138: return \"{per_second / 1000:.1}k/s\"",
+       "plumlang/tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "packages/jsonschema/jsonschema.plum:535: self.fail(path, \"oneOf\", \"the value matches {len(matched)} schemas in 'oneOf' (numbers {matched.map(",
+       "plumlang/tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
+       "plumlang/tests/lang/trees/default_lambda.plum:17: return \"{r.check(3)} {r.check(-1)} {r.describe(2)} {apply(4)} {apply(4, (x) => x + 1)}\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:5: plant doc = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:5: plant doc = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/raw.plum:3: drop(r\"\\d+\\.\\d*{2,3}\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.97889,
+    "bytes": 206362,
+    "tokens": 1567,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 787,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 226,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 125,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 125,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 72,
+      "examples": [
+       "examples/bank.plum:22: throw InsufficientFunds(\"{self.owner} is short\", amount - self.balance)",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\"",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\""
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 60,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/net_http.plum:545: throw NetError(\"{url}: not an HTTP response (the status '{words[1]}')\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/net_http.plum:545: throw NetError(\"{url}: not an HTTP response (the status '{words[1]}')\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 18,
+      "examples": [
+       "examples/echo.plum:12: conn.write(\"{(line ?? \"\").upper()}\\n\")",
+       "examples/echo.plum:31: drop(\"client: sent {word}, got {client.read_line() ?? \"nothing\"}\")",
+       "examples/http/chat.plum:112: drop(\"ada sees: {ada.read_line() ?? \"nothing\"}\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 12,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 9,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "examples/http/rest_api.plum:21: plant store = Store(fs.temp_dir() + \"/plum-notes-{math.random_int(0, 1000000000)}.json\")",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "tests/highlight/sample.plum:29: plant greeting = \"Hello, {name}! 2 + 2 = {2 + 2}\"",
+       "tests/lang/arith/big_ints.plum:126: drop(float(MAX - 1023), int(9.0e15), int(\"{EDGE + 1}\"), \"{LOW - 1:x}\", \"{EDGE + 1:>20}\", \"{MAX:b}\")",
+       "tests/lang/arith/big_ints.plum:126: drop(float(MAX - 1023), int(9.0e15), int(\"{EDGE + 1}\"), \"{LOW - 1:x}\", \"{EDGE + 1:>20}\", \"{MAX:b}\")"
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "examples/config/main.plum:23: drop(\"{len(paths) - failed} of {len(paths)} config files are fine\")"
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "src/stdlib/plum/plum_orchard.plum:230: \"the versions are: {if have == \"\" { \"none\" } else { have }}\",",
+       "tests/lang/memory/moves.plum:244: parts.push(\"{i}:{i * i}/{i % 2 == 0}\")"
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")"
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "src/stdlib/plum/plum_orchard.plum:103: branch index_path(name: str) -> str => \"index/{name[0..2]}/{name}.json\""
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/trees/operators.plum:48: branch to_str() -> str => \"${self.cents // 100}.{self.cents % 100:02}\""
+      ]
+     }
+    ],
+    "plumlang": "55850036e4ef",
+    "files": 323
+   }
+  },
+  {
+   "commit": "4cede3249045d16df44fd2a9c9878e22c25e6c90",
+   "date": "2026-12-13T10:48:51+05:30",
+   "subject": "Reword a docstring for checkdoc in Emacs 29 and 30",
+   "A": {
+    "agreement": 0.98168,
+    "bytes": 1339976,
+    "tokens": 8807,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4666,
+      "examples": [
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:84: plant c = \"{ESC}[{close}m\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1159,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 751,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 750,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 312,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 290,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\""
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 164,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "plumlang/tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 78,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:66: return \"rgba({self.r}, {self.g}, {self.b}, {_num(self.a, 3)})\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 59,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")",
+       "packages/base58/base58.plum:114: throw ValueError(\"base58.decode: '{ch}' at position {i + 1} is not a Base58 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 32,
+      "examples": [
+       "packages/events/events_test.plum:52: bus.on(\"n\", (p) => log.add(\"n={p.int() ?? -1}\"))",
+       "packages/humanize/humanize.plum:173: return \"{head}{comma} {word} {items[n - 1]}\"",
+       "packages/prompt/prompt.plum:347: throw ValueError(\"the default {d} isn't an option (0 to {len(options) - 1})\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/events/events_test.plum:213: plant id = bus.on(\"e{i % 3}\", (p) => drop(\"\"))",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/cookies/cookies_test.plum:141: plant res = http.text(\"seen {cookies.get(req, \"visits\") ?? \"0\"}\")",
+       "packages/events/events_test.plum:16: bus.on(\"greet\", (p) => log.add(\"hello {p.str() ?? \"?\"}\"))",
+       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 19,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:101: throw ValueError(\"bloom_filter.load: expected {n * 8} hex digits for {bits} bits, found {len(hex)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:137: throw ParseError(\"frontmatter: the JSON front matter must end its line, but '{rest[0..nl].trim()}' f",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\"",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:223: return \"{json.stringify(data, indent: 2)}\\n{body}\"",
+       "packages/http-retry/example.plum:30: url = \"http://127.0.0.1:{app.start(0, host: \"127.0.0.1\")}/status\"",
+       "plumlang/tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\""
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 16,
+      "examples": [
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400",
+       "plumlang/examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "packages/inflect/inflect.plum:391: parts.push(\"{_ONES[n // 100]} hundred\")",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")",
+       "packages/progress/progress.plum:127: return \"{s // 60}m{str(s % 60).pad_start(2, \"0\")}s\""
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "packages/progress/progress.plum:135: return \"{per_second / 1_000_000:.1}M/s\"",
+       "packages/progress/progress.plum:138: return \"{per_second / 1000:.1}k/s\"",
+       "plumlang/tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "packages/jsonschema/jsonschema.plum:535: self.fail(path, \"oneOf\", \"the value matches {len(matched)} schemas in 'oneOf' (numbers {matched.map(",
+       "plumlang/tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
+       "plumlang/tests/lang/trees/default_lambda.plum:17: return \"{r.check(3)} {r.check(-1)} {r.describe(2)} {apply(4)} {apply(4, (x) => x + 1)}\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:5: plant doc = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:5: plant doc = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"",
+       "plumlang/tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/strings/raw.plum:3: drop(r\"\\d+\\.\\d*{2,3}\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.97787,
+    "bytes": 211979,
+    "tokens": 1685,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 836,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 227,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 135,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 134,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 73,
+      "examples": [
+       "examples/bank.plum:22: throw InsufficientFunds(\"{self.owner} is short\", amount - self.balance)",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\"",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\""
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 72,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/net_http.plum:545: throw NetError(\"{url}: not an HTTP response (the status '{words[1]}')\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/net_http.plum:545: throw NetError(\"{url}: not an HTTP response (the status '{words[1]}')\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 18,
+      "examples": [
+       "examples/echo.plum:12: conn.write(\"{(line ?? \"\").upper()}\\n\")",
+       "examples/echo.plum:31: drop(\"client: sent {word}, got {client.read_line() ?? \"nothing\"}\")",
+       "examples/http/chat.plum:112: drop(\"ada sees: {ada.read_line() ?? \"nothing\"}\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "plain",
+      "tokens": 17,
+      "examples": [
+       "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+       "tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
+       "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 12,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 12,
+      "examples": [
+       "tests/highlight/sample.plum:29: plant greeting = \"Hello, {name}! 2 + 2 = {2 + 2}\"",
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/lang/arith/big_ints.plum:126: drop(float(MAX - 1023), int(9.0e15), int(\"{EDGE + 1}\"), \"{LOW - 1:x}\", \"{EDGE + 1:>20}\", \"{MAX:b}\")"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 12,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "examples/http/rest_api.plum:21: plant store = Store(fs.temp_dir() + \"/plum-notes-{math.random_int(0, 1000000000)}.json\")",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "src/stdlib/plum/plum_orchard.plum:230: \"the versions are: {if have == \"\" { \"none\" } else { have }}\",",
+       "tests/lang/memory/moves.plum:244: parts.push(\"{i}:{i * i}/{i % 2 == 0}\")"
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "examples/config/main.plum:23: drop(\"{len(paths) - failed} of {len(paths)} config files are fine\")"
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
+       "tests/lang/strings/raw.plum:5: plant doc = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"",
+       "tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
+       "tests/lang/strings/raw.plum:5: plant doc = r\"\"\"{\"name\": \"plum\", \"tags\": [\"a\", \"b\"]}\"\"\"",
+       "tests/lang/strings/raw.plum:9: plant block = r\"\"\""
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "src/stdlib/plum/plum_orchard.plum:103: branch index_path(name: str) -> str => \"index/{name[0..2]}/{name}.json\""
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "number",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/strings/raw.plum:3: drop(r\"\\d+\\.\\d*{2,3}\")"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/trees/operators.plum:48: branch to_str() -> str => \"${self.cents // 100}.{self.cents % 100:02}\""
+      ]
+     }
+    ],
+    "plumlang": "eff6902e2ce7",
+    "files": 349
+   }
+  },
+  {
+   "commit": "4c71ec1bae975eac05de6f1a6a687e5d2c37010f",
+   "date": "2026-12-13T14:38:49+05:30",
+   "subject": "Raw strings, one-line match arms and nested format widths (plumlang 2.4) (#1)",
+   "A": {
+    "agreement": 0.98194,
+    "bytes": 1340096,
+    "tokens": 8585,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4650,
+      "examples": [
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:84: plant c = \"{ESC}[{close}m\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1157,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 739,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 739,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 310,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 290,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 77,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:66: return \"rgba({self.r}, {self.g}, {self.b}, {_num(self.a, 3)})\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 53,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")",
+       "packages/base58/base58.plum:114: throw ValueError(\"base58.decode: '{ch}' at position {i + 1} is not a Base58 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 32,
+      "examples": [
+       "packages/events/events_test.plum:52: bus.on(\"n\", (p) => log.add(\"n={p.int() ?? -1}\"))",
+       "packages/humanize/humanize.plum:173: return \"{head}{comma} {word} {items[n - 1]}\"",
+       "packages/prompt/prompt.plum:347: throw ValueError(\"the default {d} isn't an option (0 to {len(options) - 1})\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/events/events_test.plum:213: plant id = bus.on(\"e{i % 3}\", (p) => drop(\"\"))",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/cookies/cookies_test.plum:141: plant res = http.text(\"seen {cookies.get(req, \"visits\") ?? \"0\"}\")",
+       "packages/events/events_test.plum:16: bus.on(\"greet\", (p) => log.add(\"hello {p.str() ?? \"?\"}\"))",
+       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 19,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:101: throw ValueError(\"bloom_filter.load: expected {n * 8} hex digits for {bits} bits, found {len(hex)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:137: throw ParseError(\"frontmatter: the JSON front matter must end its line, but '{rest[0..nl].trim()}' f",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\"",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:223: return \"{json.stringify(data, indent: 2)}\\n{body}\"",
+       "packages/http-retry/example.plum:30: url = \"http://127.0.0.1:{app.start(0, host: \"127.0.0.1\")}/status\"",
+       "plumlang/tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\""
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 15,
+      "examples": [
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400",
+       "plumlang/examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "packages/inflect/inflect.plum:391: parts.push(\"{_ONES[n // 100]} hundred\")",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")",
+       "packages/progress/progress.plum:127: return \"{s // 60}m{str(s % 60).pad_start(2, \"0\")}s\""
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "packages/progress/progress.plum:135: return \"{per_second / 1_000_000:.1}M/s\"",
+       "packages/progress/progress.plum:138: return \"{per_second / 1000:.1}k/s\"",
+       "plumlang/tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "packages/jsonschema/jsonschema.plum:535: self.fail(path, \"oneOf\", \"the value matches {len(matched)} schemas in 'oneOf' (numbers {matched.map(",
+       "plumlang/tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
+       "plumlang/tests/lang/trees/default_lambda.plum:17: return \"{r.check(3)} {r.check(-1)} {r.describe(2)} {apply(4)} {apply(4, (x) => x + 1)}\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.97897,
+    "bytes": 217193,
+    "tokens": 1646,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 839,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 230,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 126,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 126,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 73,
+      "examples": [
+       "examples/bank.plum:22: throw InsufficientFunds(\"{self.owner} is short\", amount - self.balance)",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\"",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\""
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 72,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/net_http.plum:545: throw NetError(\"{url}: not an HTTP response (the status '{words[1]}')\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/net_http.plum:545: throw NetError(\"{url}: not an HTTP response (the status '{words[1]}')\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 18,
+      "examples": [
+       "examples/echo.plum:12: conn.write(\"{(line ?? \"\").upper()}\\n\")",
+       "examples/echo.plum:31: drop(\"client: sent {word}, got {client.read_line() ?? \"nothing\"}\")",
+       "examples/http/chat.plum:112: drop(\"ada sees: {ada.read_line() ?? \"nothing\"}\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 12,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 12,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "tests/highlight/sample.plum:29: plant greeting = \"Hello, {name}! 2 + 2 = {2 + 2}\"",
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/lang/arith/big_ints.plum:126: drop(float(MAX - 1023), int(9.0e15), int(\"{EDGE + 1}\"), \"{LOW - 1:x}\", \"{EDGE + 1:>20}\", \"{MAX:b}\")"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "examples/http/rest_api.plum:21: plant store = Store(fs.temp_dir() + \"/plum-notes-{math.random_int(0, 1000000000)}.json\")",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "examples/config/main.plum:23: drop(\"{len(paths) - failed} of {len(paths)} config files are fine\")"
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "src/stdlib/plum/plum_orchard.plum:230: \"the versions are: {if have == \"\" { \"none\" } else { have }}\",",
+       "tests/lang/memory/moves.plum:244: parts.push(\"{i}:{i * i}/{i % 2 == 0}\")"
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")"
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "src/stdlib/plum/plum_orchard.plum:103: branch index_path(name: str) -> str => \"index/{name[0..2]}/{name}.json\""
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/trees/operators.plum:48: branch to_str() -> str => \"${self.cents // 100}.{self.cents % 100:02}\""
+      ]
+     }
+    ],
+    "plumlang": "0f2e0ac368be",
+    "files": 358
+   }
+  },
+  {
+   "commit": "69e771ccc6050e1ffa9e5f8989fe32a198817809",
+   "date": "2026-12-13T15:14:54+05:30",
+   "subject": "step after a range, and throw used as a value (plumlang 2.4) (#2)",
+   "A": {
+    "agreement": 0.98194,
+    "bytes": 1340096,
+    "tokens": 8585,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4650,
+      "examples": [
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:84: plant c = \"{ESC}[{close}m\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1157,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 739,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 739,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 310,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 290,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 77,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:66: return \"rgba({self.r}, {self.g}, {self.b}, {_num(self.a, 3)})\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 53,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")",
+       "packages/base58/base58.plum:114: throw ValueError(\"base58.decode: '{ch}' at position {i + 1} is not a Base58 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 32,
+      "examples": [
+       "packages/events/events_test.plum:52: bus.on(\"n\", (p) => log.add(\"n={p.int() ?? -1}\"))",
+       "packages/humanize/humanize.plum:173: return \"{head}{comma} {word} {items[n - 1]}\"",
+       "packages/prompt/prompt.plum:347: throw ValueError(\"the default {d} isn't an option (0 to {len(options) - 1})\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/events/events_test.plum:213: plant id = bus.on(\"e{i % 3}\", (p) => drop(\"\"))",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/cookies/cookies_test.plum:141: plant res = http.text(\"seen {cookies.get(req, \"visits\") ?? \"0\"}\")",
+       "packages/events/events_test.plum:16: bus.on(\"greet\", (p) => log.add(\"hello {p.str() ?? \"?\"}\"))",
+       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 19,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:101: throw ValueError(\"bloom_filter.load: expected {n * 8} hex digits for {bits} bits, found {len(hex)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:137: throw ParseError(\"frontmatter: the JSON front matter must end its line, but '{rest[0..nl].trim()}' f",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\"",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:223: return \"{json.stringify(data, indent: 2)}\\n{body}\"",
+       "packages/http-retry/example.plum:30: url = \"http://127.0.0.1:{app.start(0, host: \"127.0.0.1\")}/status\"",
+       "plumlang/tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\""
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 15,
+      "examples": [
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400",
+       "plumlang/examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "packages/inflect/inflect.plum:391: parts.push(\"{_ONES[n // 100]} hundred\")",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")",
+       "packages/progress/progress.plum:127: return \"{s // 60}m{str(s % 60).pad_start(2, \"0\")}s\""
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "packages/progress/progress.plum:135: return \"{per_second / 1_000_000:.1}M/s\"",
+       "packages/progress/progress.plum:138: return \"{per_second / 1000:.1}k/s\"",
+       "plumlang/tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "packages/jsonschema/jsonschema.plum:535: self.fail(path, \"oneOf\", \"the value matches {len(matched)} schemas in 'oneOf' (numbers {matched.map(",
+       "plumlang/tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
+       "plumlang/tests/lang/trees/default_lambda.plum:17: return \"{r.check(3)} {r.check(-1)} {r.describe(2)} {apply(4)} {apply(4, (x) => x + 1)}\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.97909,
+    "bytes": 231835,
+    "tokens": 1769,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 914,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 241,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 136,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 136,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 81,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\""
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 73,
+      "examples": [
+       "examples/bank.plum:22: throw InsufficientFunds(\"{self.owner} is short\", amount - self.balance)",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\"",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/net_http.plum:571: throw NetError(\"{url}: not an HTTP response (the status '{words[1]}')\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 27,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/net_http.plum:571: throw NetError(\"{url}: not an HTTP response (the status '{words[1]}')\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 18,
+      "examples": [
+       "examples/echo.plum:12: conn.write(\"{(line ?? \"\").upper()}\\n\")",
+       "examples/echo.plum:31: drop(\"client: sent {word}, got {client.read_line() ?? \"nothing\"}\")",
+       "examples/http/chat.plum:112: drop(\"ada sees: {ada.read_line() ?? \"nothing\"}\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 12,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 12,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 11,
+      "examples": [
+       "tests/highlight/sample.plum:29: plant greeting = \"Hello, {name}! 2 + 2 = {2 + 2}\"",
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/lang/arith/big_ints.plum:126: drop(float(MAX - 1023), int(9.0e15), int(\"{EDGE + 1}\"), \"{LOW - 1:x}\", \"{EDGE + 1:>20}\", \"{MAX:b}\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 10,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "examples/http/rest_api.plum:21: plant store = Store(fs.temp_dir() + \"/plum-notes-{math.random_int(0, 1000000000)}.json\")",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "examples/config/main.plum:23: drop(\"{len(paths) - failed} of {len(paths)} config files are fine\")"
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "src/stdlib/plum/plum_orchard.plum:230: \"the versions are: {if have == \"\" { \"none\" } else { have }}\",",
+       "tests/lang/memory/moves.plum:244: parts.push(\"{i}:{i * i}/{i % 2 == 0}\")"
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "number",
+      "tokens": 4,
+      "examples": [
+       "tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+       "tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
+       "tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
+       "tests/lang/trees/default_lambda.plum:17: return \"{r.check(3)} {r.check(-1)} {r.describe(2)} {apply(4)} {apply(4, (x) => x + 1)}\""
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "src/stdlib/plum/plum_orchard.plum:103: branch index_path(name: str) -> str => \"index/{name[0..2]}/{name}.json\""
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/trees/operators.plum:48: branch to_str() -> str => \"${self.cents // 100}.{self.cents % 100:02}\""
+      ]
+     }
+    ],
+    "plumlang": "cd85ccff6a8f",
+    "files": 391
+   }
+  },
+  {
+   "commit": "cee7bd0a56921da22a378e1086a0ed6d510d3d27",
+   "date": "2026-12-13T17:03:47+05:30",
+   "subject": "Tuples (plumlang 2.4) (#3)",
+   "A": {
+    "agreement": 0.98195,
+    "bytes": 1340096,
+    "tokens": 8581,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4650,
+      "examples": [
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:83: plant o = \"{ESC}[{open}m\"",
+       "packages/ansi/ansi.plum:84: plant c = \"{ESC}[{close}m\""
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1157,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 739,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 739,
+      "examples": [
+       "packages/ansi/ansi_test.plum:8: assert(ansi.red(\"hi\") == \"{E}[31mhi{E}[39m\", \"red: {ansi.red(\"hi\")}\")",
+       "packages/ansi/ansi_test.plum:96: assert(ansi.width(\"\u65e5\u672c\") == 4, \"wide: {ansi.width(\"\u65e5\u672c\")}\")",
+       "packages/ansi/example.plum:12: drop(ansi.link(\"https://plum.elixpo.com\", \"plum.elixpo.com\") + \" is {ansi.width(\"plum.elixpo.com\")} "
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 310,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 290,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
+       "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 131,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/config/config.plum:312: out += \"{k} = {shown}  ({self._sources[k]})\\n\"",
+       "packages/cookies/cookies_test.plum:110: assert(lines[2] == \"old=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/\", \"got {lines[2]}"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 77,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:66: return \"rgba({self.r}, {self.g}, {self.b}, {_num(self.a, 3)})\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 53,
+      "examples": [
+       "packages/base32/base32.plum:134: throw ValueError(\"{where}: '{chars[i]}' at position {i + 1} is not a Base32 symbol\")",
+       "packages/base32/base32.plum:193: throw ValueError(\"{where}: '{ch}' at position {i + 1} is not a Crockford Base32 symbol\")",
+       "packages/base58/base58.plum:114: throw ValueError(\"base58.decode: '{ch}' at position {i + 1} is not a Base58 symbol\")"
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "packages/bloom-filter/bloom_filter_test.plum:5: assert(bloom_filter.optimal_bits(1000, 0.01) == 9586, \"{bloom_filter.optimal_bits(1000, 0.01)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 32,
+      "examples": [
+       "packages/events/events_test.plum:52: bus.on(\"n\", (p) => log.add(\"n={p.int() ?? -1}\"))",
+       "packages/humanize/humanize.plum:173: return \"{head}{comma} {word} {items[n - 1]}\"",
+       "packages/prompt/prompt.plum:347: throw ValueError(\"the default {d} isn't an option (0 to {len(options) - 1})\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/base32/base32.plum:127: throw ValueError(\"{where}: wrong padding: {pads} '=' after {end % 8} symbols in the last group\")",
+       "packages/events/events_test.plum:213: plant id = bus.on(\"e{i % 3}\", (p) => drop(\"\"))",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 31,
+      "examples": [
+       "packages/cookies/cookies_test.plum:141: plant res = http.text(\"seen {cookies.get(req, \"visits\") ?? \"0\"}\")",
+       "packages/events/events_test.plum:16: bus.on(\"greet\", (p) => log.add(\"hello {p.str() ?? \"?\"}\"))",
+       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 19,
+      "examples": [
+       "packages/bloom-filter/bloom_filter.plum:101: throw ValueError(\"bloom_filter.load: expected {n * 8} hex digits for {bits} bits, found {len(hex)}\")",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\"",
+       "packages/colour/colour.plum:75: plant body = \"{_num(c.h, 1)}, {_num(c.s * 100.0, 1)}%, {_num(c.l * 100.0, 1)}%\""
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:137: throw ParseError(\"frontmatter: the JSON front matter must end its line, but '{rest[0..nl].trim()}' f",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\"",
+       "packages/money/money.plum:381: return \"{sign}{padded[0..cut]}.{padded[cut..len(padded)]}\""
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "packages/frontmatter/frontmatter.plum:223: return \"{json.stringify(data, indent: 2)}\\n{body}\"",
+       "packages/http-retry/example.plum:30: url = \"http://127.0.0.1:{app.start(0, host: \"127.0.0.1\")}/status\"",
+       "plumlang/tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\""
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 15,
+      "examples": [
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400",
+       "plumlang/examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "packages/inflect/inflect.plum:391: parts.push(\"{_ONES[n // 100]} hundred\")",
+       "packages/inflect/inflect.plum:400: parts.push(\"{_TENS[rest // 10]}-{_ONES[rest % 10]}\")",
+       "packages/progress/progress.plum:127: return \"{s // 60}m{str(s % 60).pad_start(2, \"0\")}s\""
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 8,
+      "examples": [
+       "packages/graph/graph.plum:478: plant lines = [\"{if self._directed { \"digraph\" } else { \"graph\" }} {_quote(name)} \\{\"]",
+       "packages/prompt/example.plum:10: drop(\"{name} plants {count} {tree_kind} tree{if count == 1 { \"\" } else { \"s\" }}.\")",
+       "packages/router/router.plum:544: throw HttpError(\"missing field{if len(missing) == 1 { \"\" } else { \"s\" }}: {missing.join(\", \")}\", 400"
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "packages/progress/progress.plum:135: return \"{per_second / 1_000_000:.1}M/s\"",
+       "packages/progress/progress.plum:138: return \"{per_second / 1000:.1}k/s\"",
+       "plumlang/tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "packages/jsonschema/jsonschema.plum:535: self.fail(path, \"oneOf\", \"the value matches {len(matched)} schemas in 'oneOf' (numbers {matched.map(",
+       "plumlang/tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
+       "plumlang/tests/lang/trees/default_lambda.plum:17: return \"{r.check(3)} {r.check(-1)} {r.describe(2)} {apply(4)} {apply(4, (x) => x + 1)}\""
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")",
+       "plumlang/tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
+       "plumlang/tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.98106,
+    "bytes": 533581,
+    "tokens": 3667,
+    "patterns": [
+     {
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1848,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")"
+      ]
+     },
+     {
+      "ref_kind": "DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 499,
+      "examples": [
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))"
+      ]
+     },
+     {
+      "ref_kind": "LPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 304,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "RPAREN",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 304,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 186,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\""
+      ]
+     },
+     {
+      "ref_kind": "SELF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 115,
+      "examples": [
+       "examples/bank.plum:22: throw InsufficientFunds(\"{self.owner} is short\", amount - self.balance)",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\"",
+       "examples/bank.plum:30: branch to_str() -> str => \"{self.owner}: {self.balance:.2}\""
+      ]
+     },
+     {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 62,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/cli.plum:477: throw self._fail(\"unexpected argument '{positionals[next]}'\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 62,
+      "examples": [
+       "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "examples/http/hello.plum:9: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+       "src/stdlib/plum/cli.plum:477: throw self._fail(\"unexpected argument '{positionals[next]}'\")"
+      ]
+     },
+     {
+      "ref_kind": "COMMA",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 45,
+      "examples": [
+       "examples/http/rest_api.plum:21: plant store = Store(fs.temp_dir() + \"/plum-notes-{math.random_int(0, 1000000000)}.json\")",
+       "src/stdlib/plum/cli.plum:41: branch placeholder() -> str => \"<{self.name.upper().replace(\"-\", \"_\")}>\"",
+       "src/stdlib/plum/datetime.plum:351: branch to_str() -> str => \"{_pad(self.year, 4)}-{_pad(self.month, 2)}-{_pad(self.day, 2)}\""
+      ]
+     },
+     {
+      "ref_kind": "FLOAT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 41,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")"
+      ]
+     },
+     {
+      "ref_kind": "PERCENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 23,
+      "examples": [
+       "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_QUESTION",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 22,
+      "examples": [
+       "examples/echo.plum:12: conn.write(\"{(line ?? \"\").upper()}\\n\")",
+       "examples/echo.plum:31: drop(\"client: sent {word}, got {client.read_line() ?? \"nothing\"}\")",
+       "examples/http/chat.plum:112: drop(\"ada sees: {ada.read_line() ?? \"nothing\"}\")"
+      ]
+     },
+     {
+      "ref_kind": "MINUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 21,
+      "examples": [
+       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "examples/config/main.plum:23: drop(\"{len(paths) - failed} of {len(paths)} config files are fine\")"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 21,
+      "examples": [
+       "src/stdlib/plum/datetime.plum:734: self.fail(if self.done() { \"it ends early\" } else { \"'{c}' expected at position {self.at + 1}\" })",
+       "src/stdlib/plum/datetime.plum:835: self.fail(\"unexpected '{self.peek()}' at position {self.at + 1}\")",
+       "src/stdlib/plum/datetime.plum:1045: r.fail(\"a month's name expected at position {start + 1}\")"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "RBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 17,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "COLON",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 15,
+      "examples": [
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+       "bench/strings.plum:4: plant line = \"item {i}: {i * 2} ({i % 7:>3})\"",
+       "bench/textbuild.plum:6: text += \"row {i},{i * 3 % 101},{i % 7}\\n\""
+      ]
+     },
+     {
+      "ref_kind": "EQ_EQ",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 13,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "src/stdlib/plum/plum_orchard.plum:460: \"the versions are: {if have == \"\" { \"none\" } else { have }}\",",
+       "tests/lang/memory/moves.plum:244: parts.push(\"{i}:{i * i}/{i % 2 == 0}\")"
+      ]
+     },
+     {
+      "ref_kind": "SLASH_SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "src/stdlib/plum/datetime.plum:609: plant text = \"{sign}{_pad(off // 3600, 2)}{separator}{_pad(off // 60 % 60, 2)}\"",
+       "src/stdlib/plum/datetime.plum:609: plant text = \"{sign}{_pad(off // 3600, 2)}{separator}{_pad(off // 60 % 60, 2)}\"",
+       "tests/lang/stdlib/bigint.plum:32: drop(\"{x} {y}: {q} {r} ({x // y} {x % y})\", bigint.of(x).div(bigint.of(y)), bigint.of(x).mod(bigint."
+      ]
+     },
+     {
+      "ref_kind": "IF",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 5,
+      "examples": [
+       "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+       "examples/todo.plum:9: branch to_str() -> str => \"[{if self.done { \"x\" } else { \" \" }}] {self.title}\""
+      ]
+     },
+     {
+      "ref_kind": "DOT_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "src/stdlib/plum/plum_orchard.plum:219: branch index_path(name: str) -> str => \"index/{name[0..2]}/{name}.json\"",
+       "tests/lang/stdlib/log.plum:28: io.write_err(\"local stamp: {len(stamped)} {stamped[4]}{stamped[7]}{stamped[10]}{stamped[13]}{stamped",
+       "tests/lang/stdlib/log.plum:31: io.write_err(\"utc stamp: {len(utc)} {utc[4]}{utc[7]}{utc[10]}{utc[13]}{utc[16]}{utc[19]} {utc[20..le"
+      ]
+     },
+     {
+      "ref_kind": "SLASH",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+       "tests/lang/strings/format_zeros.plum:11: drop(\"{1.0 / 0.0:05}|{-1.0 / 0.0:,}|\")"
+      ]
+     },
+     {
+      "ref_kind": "QUESTION_DOT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 3,
+      "examples": [
+       "tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")",
+       "tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")",
+       "tests/lang/sqlite/sqlite_injection.plum:34: drop(\"{len(found)} {(found.first()?.get(\"name\")?.str() ?? \"\") == name}\")"
+      ]
+     },
+     {
+      "ref_kind": "FAT_ARROW",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
+       "tests/lang/trees/default_lambda.plum:17: return \"{r.check(3)} {r.check(-1)} {r.describe(2)} {apply(4)} {apply(4, (x) => x + 1)}\""
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
+       "tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")"
+      ]
+     },
+     {
+      "ref_kind": "GREATER",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TREE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "TRAIT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "SEED",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")"
+      ]
+     },
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "string",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")"
+      ]
+     }
+    ],
+    "plumlang": "9a690f3d54d6",
+    "files": 562
+   }
+  }
+ ],
+ "lifetimes_B": {
+  "IDENT plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+   "max_tokens": 1848,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "DOT plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
+   "max_tokens": 499,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "LPAREN plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+   "max_tokens": 304,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "RPAREN plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+   "max_tokens": 304,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "SELF keyword->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/bank.plum:22: throw InsufficientFunds(\"{self.owner} is short\", amount - self.balance)",
+   "max_tokens": 115,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "INT number->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+   "max_tokens": 186,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "LBRACKET plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+   "max_tokens": 62,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "RBRACKET plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/net/http_server.plum:6: app.get(\"/hello/:name\", (req) => http.text(\"Hello, {req.params[\"name\"]}!\"))",
+   "max_tokens": 62,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "QUESTION_QUESTION plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/echo.plum:12: conn.write(\"{(line ?? \"\").upper()}\\n\")",
+   "max_tokens": 22,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "PERCENT plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/jsondoc.plum:11: records.push({\"id\": i, \"name\": \"user{i}\", \"active\": i % 3 == 0, \"score\": (i * 7 + round) % 1000, \"ta",
+   "max_tokens": 23,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "LBRACE plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+   "max_tokens": 17,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "RBRACE plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+   "max_tokens": 17,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "FLOAT number->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+   "max_tokens": 41,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "STAR plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")",
+   "max_tokens": 13,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "COMMA plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/http/rest_api.plum:21: plant store = Store(fs.temp_dir() + \"/plum-notes-{math.random_int(0, 1000000000)}.json\")",
+   "max_tokens": 45,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "PLUS plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:29: plant greeting = \"Hello, {name}! 2 + 2 = {2 + 2}\"",
+   "max_tokens": 21,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "MINUS plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
+   "max_tokens": 21,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "EQ_EQ plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+   "max_tokens": 13,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "IF keyword->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+   "max_tokens": 5,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "ELSE keyword->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/config/settings.plum:140: throw ConfigError(\"has {count} {if count == 1 { \"problem\" } else { \"problems\" }}\", path, f.problems)",
+   "max_tokens": 5,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "COLON plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:31: plant nested = \"first: {{\"a\": 1, \"b\": 2}[\"a\"]} inner: {\"x{name}y\"}\"",
+   "max_tokens": 15,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "SLASH plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/control/number_conditions.plum:27: drop(\"[{floats(1.0 / 0.0, 1.0 / 0.0)}]\")",
+   "max_tokens": 4,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "GREATER plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "examples/garden/main.plum:17: drop(\"{plants.season_name(season)}: {if len(names) > 0 { names.join(\", \") } else { \"nothing\" }}\")",
+   "max_tokens": 1,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "DOT_DOT plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "src/stdlib/plum/plum_orchard.plum:103: branch index_path(name: str) -> str => \"index/{name[0..2]}/{name}.json\"",
+   "max_tokens": 4,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "FAT_ARROW plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/closures/recursion.plum:7: drop(type_of(outer), \"{(x: int) => x}\")",
+   "max_tokens": 2,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "ROOT keyword->plain": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
+   "max_tokens": 1,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "TREE keyword->plain": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
+   "max_tokens": 1,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "TRAIT keyword->plain": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
+   "max_tokens": 1,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "SEED keyword->plain": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
+   "max_tokens": 1,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "BAD keyword->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/memory/moves.plum:241: drop(\"{n} {big} {ok} {bad} {0} {-5} {said(\"a\")} {Loud(\"b\")} {said(\"c\")} {12:>4}|\")",
+   "max_tokens": 1,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "GOOD keyword->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
+   "max_tokens": 1,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "NONE keyword->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/runtime/text.plum:5: drop(\"{\"abcdef\":.3}|{\"h\u00e9\":>4}|{good}|{none}\")",
+   "max_tokens": 2,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "SLASH_SLASH plain->string": {
+   "first": "19294fdc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/trees/operators.plum:48: branch to_str() -> str => \"${self.cents // 100}.{self.cents % 100:02}\"",
+   "max_tokens": 7,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  },
+  "STRING string->plain": {
+   "first": "4cede324",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
+   "max_tokens": 17,
+   "last": "4cede324",
+   "fixed_by": "4c71ec1b 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "PLANT keyword->string": {
+   "first": "4cede324",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
+   "max_tokens": 3,
+   "last": "4cede324",
+   "fixed_by": "4c71ec1b 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "EQ plain->string": {
+   "first": "4cede324",
+   "first_date": "2026-12-13",
+   "example": "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
+   "max_tokens": 3,
+   "last": "4cede324",
+   "fixed_by": "4c71ec1b 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "STRING string->number": {
+   "first": "4cede324",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/strings/raw.plum:3: drop(r\"\\d+\\.\\d*{2,3}\")",
+   "max_tokens": 1,
+   "last": "4cede324",
+   "fixed_by": "4c71ec1b 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
+  },
+  "DOT plain->number": {
+   "first": "69e771cc",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
+   "max_tokens": 4,
+   "last": "69e771cc",
+   "fixed_by": "cee7bd0a 2026-12-13 Tuples (plumlang 2.4) (#3)"
+  },
+  "QUESTION_DOT plain->string": {
+   "first": "cee7bd0a",
+   "first_date": "2026-12-13",
+   "example": "tests/lang/sqlite/sqlite.plum:48: drop(\"{null_price == none} {null_price?.is_null()}\")",
+   "max_tokens": 3,
+   "last": "cee7bd0a",
+   "fixed_by": null
+  }
+ }
+}
