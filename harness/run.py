@@ -226,6 +226,8 @@ def tm_class(scopes):
             return "plain"
         if sc.startswith("constant.numeric"):
             return "number"
+        if sc == "storage.type.plum":  # Sublime: a type name used in code (Sublime's convention)
+            return "plain"
         if sc.startswith("keyword.operator.word"):
             return "keyword"
         if sc.startswith("keyword.operator"):
@@ -277,6 +279,8 @@ def hljs_class(scopes):
             return "string"
         if sc == "number":
             return "number"
+        if sc == "symbol":  # the grammar's format specs (`:>8`), like TextMate's format-spec scope
+            return "string"
         if sc in ("keyword", "literal"):
             return "keyword"
     return "plain"

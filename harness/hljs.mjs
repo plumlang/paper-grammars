@@ -8,7 +8,11 @@ const hljs = require("highlight.js/lib/core");
 
 let lang = process.argv[2];
 if (!lang.endsWith(".mjs")) {
-  const copy = lang.replace(/\.js$/, "") + ".mjs";
+  // an ES module needs the .mjs extension here; copy it into the harness's build folder,
+  // never next to the original
+  const dir = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "build", "hljs");
+  fs.mkdirSync(dir, { recursive: true });
+  const copy = path.join(dir, `plum-${process.pid}.mjs`);
   fs.copyFileSync(lang, copy);
   lang = copy;
 }

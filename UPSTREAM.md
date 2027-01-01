@@ -20,21 +20,22 @@ Each was found by the paper's harness and checked by hand. "Our repo" means a pl
 
 ## Our repos (fix before the listings above, and before MELPA on 2027-01-13)
 
-3. **zed-plum** pins tree-sitter-plum `c244377` (before 2.5): `while plant` is unhighlighted, and a raw
+3. **zed-plum** — PR plumlang/zed-plum#8 (rev `7a39b71`, `foreign` keyword, 1.0.2). Pins tree-sitter-plum `c244377` (before 2.5): `while plant` is unhighlighted, and a raw
    string containing `{2,3}` and `#` loses its colour. Fix: rev to `7a39b71`, check the queries for
    2.5 nodes, version 1.0.2.
-4. **plum-mode (Emacs)**, before the MELPA PR:
+4. **plum-mode (Emacs)** — PR plumlang/plum-mode#4 (98.19% → 99.9975%). Before the MELPA PR:
    - code inside `{...}` interpolations is coloured as string (about 8,600 tokens on the corpus; only
      the braces get a face);
    - a string missing its closing quote runs on across lines until the next `"` (median 84 tokens
      damaged over 12 lines, up to 3,093), but the Plumlang lexer ends it at the end of the line.
-5. **highlightjs-plum**: an unclosed string runs on across lines as in Emacs (median 39 tokens over 9
-   lines); format specs (`{x:>8}`, `{x:<{w}}`) are left unstyled where every other highlighter colours
-   them as part of the string. Fix in the repo, release to npm (no upstream PR needed).
-6. **sublime-plum**, before Package Control (sublimehq/package_control_channel#9710): user type names
-   (`Item`, `Result`) are scoped `storage.type`, which themes colour like keywords; the VS Code grammar
-   uses `entity.name.type` / `support.type`. A scope-convention choice rather than a wrong class, but
-   visible in every theme.
+5. **highlightjs-plum** — PR plumlang/highlightjs-plum#9 (unclosed string). An unclosed string runs on across lines as in Emacs (median 39 tokens over 9
+   lines). The format specs turned out not to be a bug: the grammar scopes them `symbol`, the
+   equivalent of TextMate's `constant.other.format-spec`, and the normaliser now treats both alike.
+   Releasing to npm needs a version bump and tag after the merge.
+6. **sublime-plum**: not a bug. Type references (`Item`, `Result`) are scoped `storage.type`, which is
+   Sublime's convention (its Go syntax does the same); `entity.name.type` is for definitions, which
+   Sublime indexes for Goto Symbol. The normaliser now maps `storage.type.plum` to plain, and Sublime
+   agrees 100% with the lexer.
 
 ## Not bugs (inherent or policy)
 
