@@ -1,0 +1,138 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: agreement today}
+\label{sec:rq1}
+
+\input{tables/current}
+
+\Cref{tab:current} shows every highlighter as shipped on 1 January 2027. Raw agreement is
+96.7--98.9\%: a few percent of bytes differ, almost all in the groups the style policy names (word
+operators coloured as operators, \texttt{self} and built-in types as variables or types, module
+paths as strings). With the policy, eight of the nine (Helix with its ported queries) disagree
+with the lexer on at most twenty tokens in the \CorpusFiles{} files.
+
+What remains is not a grammar fault. The one TextMate token is a number in an invalid destructuring
+pattern in an error test. The twenty Tree-sitter tokens (and Zed's and the ported Helix queries',
+which share the parser) are all in the six files that do not parse: a parser-based highlighter leaves
+keywords uncoloured when they stand outside any grammatical context, as in the keyword-list test.
+Pygments' six are the oracle's blind spot (\texttt{plant} as a path component in
+\texttt{seed ./models/plant}) and the same keyword list. The two outliers are the JetBrains plugin
+(387 tokens in 23 files) and Helix as first submitted (650 tokens in 49 files); both are copies or
+pins of older grammars, and we return to them in \cref{sec:rq5}.
+
+\emph{Answer to RQ1.} Current grammars agree with the lexer on valid code almost perfectly once
+stylistic choices are accounted for. Testing today's code alone would not justify a harness; the
+faults are in the history, in code that is being typed, and in copies.
+
+\subsection{RQ2: history}
+\label{sec:rq2}
+
+\input{tables/replay}
+\input{tables/textmate-plot}
+
+\Cref{tab:replay} summarises the replay of \VersionsTotal{} grammar versions, and
+\cref{fig:textmate} shows the TextMate grammar, the oldest. Its first versions, written for a
+prototype of the language, agree with today's lexer on only 70--78\% of bytes; most of the difference
+is syntax that did not exist yet, so view A overstates the faults. View B, against the language at
+the time, is the fair measure. It recovers these faults, dated from the first version that shows a
+fault to the version that fixes it:
+
+\begin{itemize}
+\item \emph{No interpolation} (TextMate, 15--24 Nov, 9 days): the code in \texttt{\{...\}} is coloured
+  as string (663 identifiers, and the operators and brackets around them), and keywords added to the
+  language since the grammar was written (\texttt{good}, \texttt{tree}, \texttt{seed}, \texttt{try},
+  \dots) are missing. Fixed by a rewrite that came with the shared sample.
+\item \emph{Block comments} \texttt{\#[ ]\#} (TextMate, Tree-sitter, Pygments, highlight.js, Zed;
+  24 Nov): parsed as code, so comment text became keywords, strings and names. All five were fixed
+  the same day, when the sample added block comments.
+\item \emph{Parenthesised expressions in interpolations} (TextMate, 24 Nov--13 Dec, 19 days):
+  \texttt{"\{(line ?? "").upper()\}"} colours its closing parenthesis as string.
+\item \emph{Raw strings and nested format widths} (every grammar, 13 Dec): \plum~2.4 added
+  \texttt{r"..."} and \texttt{"\{x:<\{w\}\}"} hours before the grammars caught up.
+\item \emph{A raw string containing a repetition} (Tree-sitter and Zed, 13--15 Dec, 2 days):
+  in \texttt{r"\textbackslash d+\textbackslash.\textbackslash d*\{2,3\}"} the scanner took
+  \texttt{\{2,3\}} for an interpolation, and part of the string lost its colour.
+\item \emph{\texttt{while plant}} (Tree-sitter, 23 Nov--15 Dec; Zed until 1 Jan): the binding form of
+  \texttt{while} did not parse, so \texttt{plant} after \texttt{while} was uncoloured. The Tree-sitter
+  grammar fixed it with \plum~2.5; the Zed extension, which pins a grammar revision, kept the fault
+  for another 17 days (\cref{sec:rq5}).
+\item \emph{Tuple fields} \texttt{pair.0} colour the dot as part of a number (Tree-sitter, Sublime,
+  Pygments, highlight.js, Zed), and \emph{\texttt{throw} as an expression} is not a keyword, until
+  the commits that added tuples and throw-expressions to each grammar.
+\end{itemize}
+
+The Tree-sitter grammar never drops below 99.6\% in view B, but its worst version shows a failure
+mode the regex grammars do not have. On 13 December one raw string that the parser did not yet know
+made the highlighting of the code \emph{after} it fail: numbers, comments, \texttt{match},
+\texttt{tree} and \texttt{plant} lost their colour, 191 tokens in all, where the TextMate grammar of
+the same day, which also lacked raw strings, lost none outside the string.
+
+\emph{Answer to RQ2.} The replay recovers every fault the project had recorded by hand, and dates
+it. Faults lived from hours (language changes, which reached all grammars the same day) to 19 days
+(a construct the grammar's tests did not contain), and a pinned copy kept a fixed fault for 17 days
+more. The shared sample, not any single fix, is the largest improvement in the history.
+
+\subsection{RQ3: half-typed code}
+\label{sec:rq3}
+
+\input{tables/cascade}
+
+\Cref{tab:cascade} shows the damage of one typing error on \CascadeMutants{} mutants. A stray
+character is harmless everywhere (at most four tokens). A deleted closing bracket is harmless for the
+regex highlighters, whose brackets carry no state, and damages other lines in 23.6\% of edits for the
+Tree-sitter ones, by half a token on average: error recovery re-parses the enclosing block.
+
+A deleted closing quote separates the highlighters. TextMate, Sublime and Pygments end the string at
+the end of the line, as the lexer does: a median of two tokens change, on the same line. The
+highlight.js and Emacs grammars as released let the string run on until the next quote on any line,
+which turns the rest of the file into alternating string and code: a median of 39 and 84 damaged
+tokens, over 9 and 12 lines, and up to 925 and 3,093 tokens. After the fixes of \cref{sec:rq5} both
+have the median of the other regex highlighters (two tokens), and highlight.js damages other lines
+in 1.5\% of edits instead of 88\%. \todo{Emacs after the fix still has one mutant with 1,595 damaged
+tokens (mean 15.4): find the construct before submission.} The Tree-sitter highlighters sit in
+between: the parser usually recovers at the end of the line, but damages other lines in 37\% of
+edits.
+
+\emph{Answer to RQ3.} Regex highlighters fail locally unless a context can stay open across lines;
+whether an unclosed string ends at its line is one design decision that separates two damaged tokens
+from dozens of damaged lines. Parser-based highlighters fail less badly but more often, because
+recovery is not local.
+
+\subsection{RQ4: fault classes}
+\label{sec:rq4}
+
+\input{tables/faults}
+
+\Cref{tab:faults} shows what minimisation does to the disagreements of view B. Grouping the reduced
+programs by class pair and lifetime separates faults that share a class pair: Tree-sitter's \texttt{keyword$\to$plain} into \texttt{while plant} (eight versions,
+fixed by the 2.5 grammar), the raw-string cascade (five versions) and keywords outside any
+grammatical context (all nine versions, open). \todo{Final counts, the largest classes per
+highlighter and two reduced programs as listings, from the minimiser rerun with the byte-offset fix.}
+
+\subsection{RQ5: faults found}
+\label{sec:rq5}
+
+\input{tables/found}
+
+\Cref{tab:found} lists the faults in released or submitted highlighters that the harness found while
+we prepared this paper. Each was checked by hand and fixed in the highlighter's repository, or, for
+the two editor repositories that are not ours, on the branch of our pending submission. None was
+caught by the highlighter's own tests, for three reasons:
+\begin{itemize}
+\item \emph{The tests cover valid code only.} An unclosed string is not a valid program, so neither
+  the shared sample nor any snapshot test contains one. The mutations of RQ3 found both
+  unclosed-string faults.
+\item \emph{The tests check what their authors looked at.} The Emacs mode's tests checked the faces
+  of keywords, strings and comments, but not of code inside an interpolation, where about 8,600
+  tokens on the corpus were coloured as string.
+\item \emph{The tests test the source, not the artefact.} The JetBrains plugin vendors a copy of the
+  TextMate grammar; the Zed extension, Zed's extension registry and the Helix submission each pin a
+  revision. Every repository's tests passed while its shipped artefact lagged behind the grammar.
+  The Helix case shows that a pin cannot simply be bumped: the Helix query file was written for the
+  old grammar's node types, and moving the pin alone lowers agreement from 99.59\% to 88.44\%,
+  because doc and block comments lose their colour. Porting the queries gives 99.99\%.
+\end{itemize}
+
+\emph{Answer to RQ5.} Yes: seven faults, of three kinds the projects' tests could not catch. Four
+are fixed; three are in open pull requests.

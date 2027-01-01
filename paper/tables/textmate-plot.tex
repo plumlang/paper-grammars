@@ -1,0 +1,16 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=4.2cm, ymin=65, ymax=101, ylabel={Agreement (\%)},
+  xtick=data, xticklabels={08-30,09-03,09-03,09-04,09-10,10-11,11-15,11-24,11-24,12-13,12-13,12-13}, x tick label style={rotate=60, font=\scriptsize},
+  y tick label style={font=\scriptsize}, legend style={font=\scriptsize, at={(0.98,0.05)}, anchor=south east},
+  grid=major, grid style={gray!25}]
+\addplot+[mark=*, mark size=1.5pt, thick] coordinates {(0,71.76) (1,70.03) (2,70.03) (3,75.38) (4,77.84) (5,96.24) (6,96.24) (7,99.77) (8,99.78) (9,100.00) (10,100.00) (11,100.00)};
+\addplot+[mark=square*, mark size=1.5pt, thick, dashed] coordinates {(6,93.84) (7,99.86) (8,99.95) (9,100.00) (10,100.00) (11,100.00)};
+\legend{View A (today's language), View B (language at the time)}
+\end{axis}
+\end{tikzpicture}
+\caption{The VS Code TextMate grammar over its 12 versions (dates of 2026). The first six predate the
+compiler repository and have view A only.}
+\label{fig:textmate}
+\end{figure}

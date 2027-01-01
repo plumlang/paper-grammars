@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{RQ3: error cascade on 1056 mutants of 200 files. Damage is
+the number of other tokens whose class changed; reach is the distance in lines to the farthest. ``Before'' and
+``after'' are the highlight.js and Emacs grammars before and after the fixes of \cref{sec:rq5}.}
+\label{tab:cascade}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Closing quote deleted} & \multicolumn{2}{c}{Closing bracket deleted} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-8}
+Highlighter & Median & Mean & Max & Other lines & Reach & Mean & Other lines \\
+\midrule
+VS Code & 2 & 4.4 & 50 & 8.0\% & 0 & 0.07 & 0.5\% \\
+Sublime Text & 2 & 4.4 & 50 & 8.0\% & 0 & 0.07 & 0.5\% \\
+Pygments & 2 & 4.4 & 50 & 8.3\% & 0 & 0.08 & 2.1\% \\
+highlight.js (before) & 39 & 86.1 & 925 & 88.4\% & 9 & 2.38 & 2.1\% \\
+highlight.js (after) & 2 & 4.2 & 50 & 1.5\% & 0 & 0.04 & 0.0\% \\
+Emacs (before) & 84 & 265.9 & 3093 & 93.5\% & 12 & 0.01 & 0.0\% \\
+Emacs (after) & 2 & 15.4 & 1595 & 8.7\% & 0 & 0.02 & 0.0\% \\
+Tree-sitter & 1 & 3.2 & 134 & 37.0\% & 0 & 0.52 & 23.6\% \\
+Zed & 1 & 3.2 & 134 & 37.0\% & 0 & 0.51 & 23.6\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -110,15 +110,16 @@ def replay_table(rep):
         vs = rep[h]["versions"]
         a = [v["A"]["agreement"] for v in vs if "A" in v]
         b = [v["B"]["agreement"] for v in vs if "B" in v]
-        first = vs[0]["date"][:10]
+        first = vs[0]["date"][5:10]
         rows.append(f"{NAME[h]} & {len(vs)} & {first} & {pct(min(a))}--{pct(max(a))} & "
                     + (f"{pct(min(b))}--{pct(max(b))}" if b else "--") + " \\\\")
     write("replay.tex", r"""\begin{table}[t]
 \centering
 \caption{RQ2: history replay. Agreement ranges over all versions; view A against today's language,
-view B against the language on each version's last day.}
+view B against the language on each version's last day. First: date of the first version (2026).}
 \label{tab:replay}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrlll@{}}
 \toprule
 Highlighter & Vers. & First & View A & View B \\
@@ -198,13 +199,22 @@ def summarise_cascade(per_edit):
     return out
 
 
+def clusters(faults):
+    """As harness/minimise.py: programs with the same lifetime and class pair."""
+    groups = {}
+    for f in faults:
+        groups.setdefault((tuple(f["versions_present"]), f["ref"], f["got"]), []).append(f)
+    return [{"present": list(k[0]), "fixed_by": fs[0]["fixed_by"], "open": fs[0]["open"]}
+            for k, fs in groups.items()]
+
+
 def faults_table():
     rows, total = [], {}
     for h in REPLAYED:
         f = load(f"faults-{h}.json")
         if not f:
             continue
-        cl = f.get("clusters", [])
+        cl = f.get("clusters") or clusters(f["faults"])
         fixed = sum(1 for c in cl if c["fixed_by"])
         openc = sum(1 for c in cl if c["open"])
         lost = sum(1 for c in cl if not c["present"])
@@ -238,6 +248,7 @@ def numbers(cur, summ, before):
         "CorpusLexErrors": str(c["lex_errors"]), "CorpusParseErrors": str(c["ts_parse_errors"]),
         "CascadeFiles": str(before["files"]), "CascadeSeed": str(before["seed"]),
         "CascadeMutants": f"{before['mutants']:,}",
+        "VersionsTotal": str(sum(len(load(f"replay-{h}.json")["versions"]) for h in REPLAYED)),
     }
     write("numbers.tex", "".join(f"\\newcommand{{\\{k}}}{{{v}\\xspace}}\n" for k, v in macros.items()))
 

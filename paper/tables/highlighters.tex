@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{The nine highlighters, their formalisms, how the harness runs them, and the number of
+grammar versions replayed.}
+\label{tab:highlighters}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Highlighter & Formalism & Run with & Versions \\
+\midrule
+VS Code & TextMate & vscode-textmate & 12 \\
+JetBrains & TextMate (copy) & vscode-textmate & 1 \\
+Sublime Text & sublime-syntax & syntect & 4 \\
+highlight.js & JS modes & highlight.js 11 & 6 \\
+Pygments & regex lexer & Pygments 2 & 6 \\
+Emacs & font-lock & emacs --batch & 5 \\
+Tree-sitter & GLR + query & py-tree-sitter & 9 \\
+Zed & GLR + own query & py-tree-sitter & 8 \\
+Helix & GLR + own query & py-tree-sitter & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

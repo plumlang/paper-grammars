@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{RQ1: agreement with the lexer of the highlighters as shipped, on 730 files.
+Raw counts every class difference; policy applies the style policy. Tokens and files disagree under
+the policy. Helix is measured at the ported queries and as first submitted.}
+\label{tab:current}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Highlighter & Raw & Policy & Tokens & Files \\
+\midrule
+VS Code & 98.53\% & 99.9999\% & 1 & 1 \\
+JetBrains & 98.32\% & 99.7823\% & 387 & 23 \\
+Sublime Text & 98.53\% & 100.0000\% & 0 & 0 \\
+highlight.js & 98.94\% & 100.0000\% & 0 & 0 \\
+Pygments & 96.71\% & 99.9980\% & 6 & 4 \\
+Emacs & 97.65\% & 99.9975\% & 12 & 5 \\
+Tree-sitter & 98.93\% & 99.9934\% & 20 & 6 \\
+Zed & 98.93\% & 99.9934\% & 20 & 6 \\
+Helix & 98.93\% & 99.9934\% & 20 & 6 \\
+\quad as submitted & 98.53\% & 99.5871\% & 650 & 49 \\
+\bottomrule
+\end{tabular}
+\end{table}

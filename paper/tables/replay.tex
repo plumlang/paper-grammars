@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{RQ2: history replay. Agreement ranges over all versions; view A against today's language,
+view B against the language on each version's last day. First: date of the first version (2026).}
+\label{tab:replay}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Highlighter & Vers. & First & View A & View B \\
+\midrule
+VS Code & 12 & 08-30 & 70.03\%--100.00\% & 93.84\%--100.00\% \\
+Tree-sitter & 9 & 11-23 & 99.59\%--99.99\% & 99.62\%--99.98\% \\
+Pygments & 6 & 11-24 & 99.73\%--100.00\% & 99.70\%--100.00\% \\
+highlight.js & 6 & 11-24 & 99.67\%--100.00\% & 99.81\%--100.00\% \\
+Sublime Text & 4 & 12-13 & 99.78\%--100.00\% & 99.95\%--100.00\% \\
+Zed & 8 & 11-24 & 99.59\%--99.99\% & 99.62\%--99.98\% \\
+Emacs & 5 & 12-13 & 98.17\%--98.19\% & 97.79\%--98.11\% \\
+\bottomrule
+\end{tabular}
+\end{table}
