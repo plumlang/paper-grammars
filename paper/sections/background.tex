@@ -1,0 +1,52 @@
+\section{Background}
+\label{sec:background}
+
+\subsection{Highlighting formalisms}
+
+\Cref{tab:highlighters} lists the nine highlighters we test. They use six formalisms, in two families.
+
+\emph{Regex-based} highlighters scan the text with regular expressions and a stack of states.
+A TextMate grammar~\cite{textmate} is a set of rules, each a regular expression or a
+\texttt{begin}/\texttt{end} pair that pushes a context; VS Code, JetBrains IDEs (through their
+TextMate plugin) and many other editors use it. Sublime Text's \texttt{sublime-syntax} format is
+the same idea with explicit named contexts. highlight.js~\cite{highlightjs} describes a language as
+nested \emph{modes} with \texttt{begin} and \texttt{end} expressions; Pygments~\cite{pygments} lexers
+are state machines of regular expressions. Emacs font-lock matches regular expressions per line,
+after a syntax table and an optional \texttt{syntax-propertize} function have marked strings and
+comments. All of them decide locally: a rule sees a line, or a context opened on an earlier line.
+
+\emph{Parser-based} highlighters parse the file first. Tree-sitter~\cite{treesitter} generates an
+incremental GLR parser from a grammar and highlights by matching \emph{queries} (S-expression
+patterns with capture names such as \texttt{@keyword}) against the syntax tree. Zed, Helix and
+Neovim share the parser but ship their own query files, with their own capture names. A parser
+knows more than a regular expression (that \texttt{step} after a range is a keyword, that a name
+after \texttt{tree} is a type), but it needs the code to parse: on an error, the parser recovers by
+skipping or inserting tokens, and the highlighting of the recovered region is whatever the
+recovery produced.
+
+\input{tables/highlighters}
+
+\subsection{\plum's lexical syntax}
+
+\plum's lexer (\texttt{src/lexer} in the compiler) has 93 token kinds. The parts that
+are hard to highlight are the ones that regular languages handle badly:
+\begin{itemize}
+\item \emph{Interpolation.} A string \texttt{"Hello, \{name\}!"} contains code in braces; the code may
+  contain strings, which may contain interpolations. A format spec follows a colon, and its width
+  may itself be an interpolation: \texttt{"\{x:<\{w\}\}"}. The lexer emits a string head, the
+  tokens of the code, and string pieces; we classify the code as code.
+\item \emph{Raw and triple-quoted strings.} \texttt{r"..."} has no escapes and no interpolation, so
+  braces and backslashes in it are plain string; \texttt{"""..."""} spans lines.
+\item \emph{Comments.} \texttt{\#} to the end of the line, \texttt{\#\#} doc comments, and
+  \texttt{\#[ ... ]\#} block comments, which nest.
+\item \emph{Contextual words.} \texttt{step} (after a range) and \texttt{foreign} (before a function
+  declaration) are identifiers to the lexer and keywords to the parser.
+\item \emph{Unclosed strings.} A string without its closing quote ends at the end of its line, with
+  a diagnostic; it does not swallow the rest of the file.
+\end{itemize}
+
+Since November 2026 the compiler repository holds a shared highlighting sample and keyword list
+(\texttt{tests/highlight/}): one file that uses every keyword, every literal form and the corners
+above, which every grammar's tests highlight. It was added after the TextMate grammar was found to
+be ``already wrong'' on several of these, and it is the reason today's grammars agree so closely
+with the lexer (\cref{sec:rq1}).

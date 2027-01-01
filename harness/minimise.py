@@ -174,7 +174,8 @@ def main():
                         continue
                     seen_lines.add((key, line))
                     per_key[key] += 1
-                    cases.append(Case(hl, vi, p, off, key, then["oracle"]))
+                    # the byte that disagrees, not the token start: a token can be half right
+                    cases.append(Case(hl, vi, p, i, key, then["oracle"]))
         print(f"{hl}: {len(cases)} cases over {len(backends)} versions", file=sys.stderr)
         if not cases:
             continue
@@ -218,6 +219,11 @@ def main():
         json.dump(all_faults[hl], open(os.path.join(OUT, f"faults-{hl}.json"), "w"), indent=1)
         print(f"{hl}: {len(cases)} cases -> {len(faults)} distinct faults "
               f"({sum(f['open'] for f in faults)} open)", file=sys.stderr)
+    # The report covers every highlighter with saved results, so one highlighter can be rerun alone.
+    for hl in replay.HIGHLIGHTERS:
+        p = os.path.join(OUT, f"faults-{hl}.json")
+        if hl not in all_faults and os.path.exists(p):
+            all_faults[hl] = json.load(open(p))
     write_md(all_faults)
 
 

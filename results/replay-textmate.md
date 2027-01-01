@@ -7,7 +7,7 @@ A: against today's corpus and lexer. B: against plumlang as it was on the last d
 | a63693e8 | 2026-08-30 | [MAIN]-[01]:releasing plum vscode extension | 71.76% | 37928 | — | — | — |
 | c1487457 | 2026-09-03 | feat: add Plum v0.5 comment syntax and highlightin | 70.03% | 54458 | — | — | — |
 | 78f9ce42 | 2026-09-03 | Refactor package.json and update syntax highlighti | 70.03% | 54458 | — | — | — |
-| e6995dd7 | 2026-09-04 | (feat)-(02):add-variable-keywords | 75.37% | 29596 | — | — | — |
+| e6995dd7 | 2026-09-04 | (feat)-(02):add-variable-keywords | 75.38% | 29346 | — | — | — |
 | 0eb5251a | 2026-09-10 | (feat)-(03): added func keyword branch | 77.84% | 23075 | — | — | — |
 | 13c39b55 | 2026-10-11 | feat: change the comment syntac | 96.24% | 14457 | — | — | — |
 | ee17223e | 2026-11-15 | Brand system on Elixpo Open Field, render pipeline | 96.24% | 14457 | 93.84% | 2767 | 283 |

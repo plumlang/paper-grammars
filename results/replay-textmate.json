@@ -5107,9 +5107,9 @@
    "date": "2026-09-04T23:10:16+05:30",
    "subject": "(feat)-(02):add-variable-keywords",
    "A": {
-    "agreement": 0.75374,
+    "agreement": 0.75376,
     "bytes": 1340276,
-    "tokens": 29596,
+    "tokens": 29346,
     "patterns": [
      {
       "ref_kind": "IDENT",
@@ -5148,7 +5148,7 @@
       "ref_kind": "IDENT",
       "ref": "plain",
       "got": "keyword",
-      "tokens": 2936,
+      "tokens": 2927,
       "examples": [
        "packages/ansi/example.plum:4: drop(ansi.bold(\"ansi\") + \" \" + ansi.dim(\"colours for the terminal\"))",
        "packages/ansi/example.plum:5: drop(ansi.green(\"\u2714 passed\") + \"  \" + ansi.red(\"\u2718 failed\") + \"  \" + ansi.yellow(\"! skipped\"))",
@@ -5214,7 +5214,7 @@
       "ref_kind": "DOC_COMMENT",
       "ref": "comment",
       "got": "keyword",
-      "tokens": 821,
+      "tokens": 701,
       "examples": [
        "packages/ansi/ansi.plum:1: ## ansi: colours and styles for terminal text, with ANSI escape codes.",
        "packages/ansi/ansi.plum:8: ##     drop(ansi.bold(ansi.green(\"ok\")) + \" 3 passed\")",
@@ -5321,17 +5321,6 @@
       ]
      },
      {
-      "ref_kind": "COMMENT",
-      "ref": "comment",
-      "got": "keyword",
-      "tokens": 369,
-      "examples": [
-       "packages/ascii-chart/ascii_chart.plum:27: # that none is infinite and at least one is a number.",
-       "packages/ascii-chart/ascii_chart.plum:170: # The axis: a label for every row.",
-       "packages/base32/base32.plum:83: # function in errors; `count` is how many symbols there were (for errors)."
-      ]
-     },
-     {
       "ref_kind": "CATCH",
       "ref": "keyword",
       "got": "plain",
@@ -5362,6 +5351,17 @@
        "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
        "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\"",
        "packages/bloom-filter/bloom_filter.plum:247: plant out = \"bloom1:{self.bits}:{self.hashes}:{self._added}:\""
+      ]
+     },
+     {
+      "ref_kind": "COMMENT",
+      "ref": "comment",
+      "got": "keyword",
+      "tokens": 249,
+      "examples": [
+       "packages/ascii-chart/ascii_chart.plum:27: # that none is infinite and at least one is a number.",
+       "packages/ascii-chart/ascii_chart.plum:170: # The axis: a label for every row.",
+       "packages/base32/base32.plum:83: # function in errors; `count` is how many symbols there were (for errors)."
       ]
      },
      {
@@ -5585,17 +5585,6 @@
       ]
      },
      {
-      "ref_kind": "STRING",
-      "ref": "string",
-      "got": "keyword",
-      "tokens": 21,
-      "examples": [
-       "plumlang/src/stdlib/plum/plum_orchard.plum:460: \"the versions are: {if have == \"\" { \"none\" } else { have }}\",",
-       "plumlang/tests/lang/stdlib/template.plum:31: show(r\"{% if flag %}yes{% end %}{% if not flag %}no{% end %}\")",
-       "plumlang/tests/lang/stdlib/template.plum:32: show(r\"{% if n > 3 and n <= 5 %}in range{% end %} {% if n == 5.0 %}equal{% end %} {% if 'b' < 'a' or"
-      ]
-     },
-     {
       "ref_kind": "FINALLY",
       "ref": "keyword",
       "got": "plain",
@@ -5604,6 +5593,17 @@
        "packages/fsm/fsm.plum:195: } finally {",
        "plumlang/src/stdlib/plum/sqlite.plum:161: } finally {",
        "plumlang/src/stdlib/plum/sqlite.plum:180: } finally {"
+      ]
+     },
+     {
+      "ref_kind": "STRING",
+      "ref": "string",
+      "got": "keyword",
+      "tokens": 20,
+      "examples": [
+       "plumlang/src/stdlib/plum/plum_orchard.plum:460: \"the versions are: {if have == \"\" { \"none\" } else { have }}\",",
+       "plumlang/tests/lang/stdlib/template.plum:31: show(r\"{% if flag %}yes{% end %}{% if not flag %}no{% end %}\")",
+       "plumlang/tests/lang/stdlib/template.plum:32: show(r\"{% if n > 3 and n <= 5 %}in range{% end %} {% if n == 5.0 %}equal{% end %} {% if 'b' < 'a' or"
       ]
      },
      {

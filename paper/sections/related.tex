@@ -1,0 +1,34 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph*{Differential testing and reduction}
+Differential testing runs several implementations of one specification on the same input and
+treats disagreement as a bug report~\cite{mckeeman1998}. It is best known for compilers, where
+random program generators such as Csmith~\cite{yang2011csmith} found hundreds of bugs, and reducers
+such as C-Reduce~\cite{regehr2012creduce} turned them into small test cases; Chen et
+al.~\cite{chen2020survey} survey the field. Our setting differs in two ways. The implementations
+under test are not equivalent by design: a highlighter is allowed to approximate, so the comparison
+needs a stated policy for what counts as a fault. And one side is an oracle (the lexer), so
+disagreement has a direction. Our reducer is line-level delta debugging~\cite{zeller2002}, run in
+lockstep over many cases because each highlighter invocation has a high fixed cost. Grammar-based
+sentence generation for testing parsers goes back to Purdom~\cite{purdom1972}; we use real and
+mutated code rather than generated code, and leave generation to future work.
+
+\paragraph*{Syntax highlighting}
+Whether highlighting helps comprehension has been studied with mixed results~\cite{sarkar2015colour,
+hannebauer2018novices}; we take for granted that wrong colours are worse than none. Palma et
+al.~\cite{palma2022neural} observe that formal highlighters are hand-written and expensive to keep
+correct, and train neural models to imitate them. Their models learn from the highlighters'
+output, so they inherit its faults; our oracle is the compiler's lexer. We know of no prior
+systematic study that tests highlighting grammars against a reference.
+
+\paragraph*{Deriving editor support}
+Language workbenches derive highlighting and other editor services from one language
+definition~\cite{kats2010spoofax, erdweg2013workbenches}, which removes the re-implementation
+problem for languages built in them. Monto~\cite{keidel2016monto} moves editor services out of
+the editor to make them portable, as the Language Server Protocol does; LSP semantic
+tokens~\cite{lsp} let the compiler itself colour identifiers. Neither removes the grammars: editors
+still highlight before a language server starts, in read-only views, on the web and in
+documentation, all of which use the regex or Tree-sitter grammars we test. Incremental
+parsing~\cite{wagner1998incremental}, on which Tree-sitter builds, is what makes parser-based
+highlighting fast enough for editors; its error recovery is what our cascade experiment measures.

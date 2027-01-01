@@ -1,0 +1,64 @@
+% One Lexer, Nine Highlighters
+% Build: make  (latexmk; output main.pdf). Tables: make tables (from ../results).
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{xspace}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\hypersetup{
+  pdftitle={One Lexer, Nine Highlighters: Differential Testing of Syntax-Highlighting Grammars Against a Reference Lexer},
+  pdfauthor={Ayushman Bhattacharya, Anwesha Chakraborty},
+  pdfkeywords={syntax highlighting, differential testing, grammars, TextMate, Tree-sitter, lexers, test-case reduction},
+  pdfsubject={Software Engineering}}
+\input{macros}
+\InputIfFileExists{tables/numbers}{}{}
+
+\begin{document}
+
+\title{One Lexer, Nine Highlighters: Differential Testing of Syntax-Highlighting Grammars Against a Reference Lexer}
+
+\author{
+\IEEEauthorblockN{Ayushman Bhattacharya}
+\IEEEauthorblockA{Elixpo\\
+ayushman.elixpo@gmail.com}
+\and
+\IEEEauthorblockN{Anwesha Chakraborty}
+\IEEEauthorblockA{Elixpo\\
+anwesha.elixpo@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+syntax highlighting, differential testing, grammars, TextMate, Tree-sitter, lexers, test-case reduction
+\end{IEEEkeywords}
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/related}
+\input{sections/conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

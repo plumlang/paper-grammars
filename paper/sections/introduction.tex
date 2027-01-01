@@ -1,0 +1,56 @@
+\section{Introduction}
+\label{sec:intro}
+
+Syntax highlighting is the first language tool a programmer meets and the one they look at most.
+A language that wants to be used in more than one editor needs a highlighter for each: a TextMate
+grammar for VS Code and the editors that reuse it, a \texttt{sublime-syntax} file for Sublime Text,
+a Tree-sitter parser with a query file per editor for Zed, Helix and Neovim, a highlight.js module
+and a Pygments lexer for the web and for documentation, a major mode for Emacs. Each is written in
+a different formalism, by hand, and each re-implements the same lexical syntax: which words are
+keywords, where a string ends, what an interpolation may contain, how comments nest.
+
+These re-implementations drift. They drift from the compiler when the language changes, from each
+other when one is fixed and the others are not, and from themselves when a copy is vendored into
+another repository. Their usual tests do not catch the drift. A snapshot test checks that a
+hand-picked file is highlighted as it was last time; a keyword list checks the keywords someone
+remembered to list. Neither asks the question that matters: \emph{does the highlighter colour the
+code the way the compiler reads it?}
+
+That question has an oracle. The compiler's lexer knows, for every byte of a valid program, whether
+it is part of a keyword, a number, a string, a comment or something else. We use it to test
+highlighters differentially~\cite{mckeeman1998}: run the lexer and every highlighter over the same
+files, map each output to a small set of classes, and report every byte on which they disagree.
+A disagreement is a test failure with a minimal witness once it is reduced by delta
+debugging~\cite{zeller2002}.
+
+We study this on \plum~\cite{bhattacharya2026static}, a statically typed language with a C11
+compiler and nine highlighters maintained alongside it. \plum is a favourable setting in two ways.
+Every grammar has a complete history, so a fault can be dated from the commit that introduced it to
+the commit that fixed it. And the grammars are already unusually well kept: a shared sample file and
+keyword list (\cref{sec:background}) drive their tests. If differential testing finds faults here,
+it will find more where grammars are maintained by different communities.
+
+\paragraph*{Research questions}
+\begin{itemize}
+\item[\RQ1] How closely do the highlighters as shipped agree with the reference lexer on real code?
+\item[\RQ2] Which faults did past versions have, how long did they live, and what fixed them?
+\item[\RQ3] When the code is half-typed, how far does the damage spread in each formalism?
+\item[\RQ4] What constructs do the disagreements reduce to?
+\item[\RQ5] Does the harness find faults that the grammars' own tests miss?
+\end{itemize}
+
+\paragraph*{Contributions}
+\begin{itemize}
+\item A harness that compares nine highlighters in six formalisms with a compiler's lexer, through
+  one byte-level normalisation and a stated style policy (\cref{sec:method}).
+\item A history replay that runs every version of a grammar against the language as it was when
+  that version shipped, with the lexer and corpus rebuilt at that commit, and dates each fault.
+\item An error-cascade experiment that measures how far one typing error spreads in regex-based and
+  parser-based highlighters.
+\item A lockstep minimiser that reduces all disagreements of all versions together and groups the
+  reduced programs by class pair and lifetime.
+\item Seven faults in released or submitted highlighters, found by the harness and missed by their
+  tests; four are fixed and three are in open pull requests (\cref{sec:rq5}).
+\end{itemize}
+The harness, the pinned corpus and the scripts that regenerate every table are published with this
+preprint.

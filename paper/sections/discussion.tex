@@ -1,0 +1,57 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph*{A shared sample is most of the benefit}
+The largest single improvement in the history is not a fix found by differential testing but the
+shared sample file: every grammar that existed on 24 November 2026 was corrected against it within
+a day, and grammars written after it started close to the lexer. A sample only covers what its
+authors listed, though. Both faults we found in the Emacs mode and the one in highlight.js are on
+constructs the sample contains (interpolations) or that no sample can contain (an unclosed string
+is not a valid program). Differential testing complements the sample: it checks every construct in
+the corpus, and the mutations reach states the sample cannot.
+
+\paragraph*{Regex and parser highlighters fail differently}
+A regex highlighter fails at the construct: an unknown token is coloured wrongly, and the rule after
+it starts fresh. The exception is a context that never closes, which is why an unclosed string was
+the worst case for the two regex highlighters that let strings span lines. A parser-based
+highlighter fails from the construct onward, because error recovery decides how the rest of the
+region parses: in the replay, one raw string that the parser did not yet know cost 191 tokens,
+against none for TextMate at the same time. The two families call for different tests: regex
+grammars need tests for unclosed contexts, parser grammars for syntax added to the language since
+the grammar was last regenerated.
+
+\paragraph*{Copies and pins are where drift hides}
+Four of the seven faults were not in any grammar's source but in a copy or a pin: the JetBrains
+plugin's vendored TextMate grammar, the grammar revision pinned by the Zed extension, the extension
+revision pinned by Zed's extension registry, and the grammar revision pinned by the Helix
+submission. Each repository's own tests pass, because each tests what it contains. Only a
+test that runs the shipped artefact against the language notices that the artefact is a month old.
+
+\paragraph*{What could be derived}
+Of the faults in the history, the keyword faults could have been prevented by generating keyword
+lists from the lexer's table, and the pins by a check that the pinned revision is the grammar's
+latest release. The rest (interpolation, raw strings, format widths, comment nesting, unclosed
+strings) are about the shape of lexical contexts, which every formalism expresses differently;
+they need testing, not generation.
+
+\subsection{Threats to validity}
+
+\emph{Construct validity.} Agreement is measured on six coarse classes under a stated policy. A
+finer mapping would count more differences, most of them choices; a coarser one would hide faults.
+We report raw agreement alongside, and every class pair reported as a fault was checked by hand
+against native output. The oracle is a lexer, so it cannot judge contextual keywords; the policy
+names the two it misses.
+
+\emph{Internal validity.} The harness runs each highlighter through its library, not inside an
+editor. Editors add their own layers (semantic tokens, bracket colouring, theme fallbacks), so a
+fault we report may be masked in one editor and visible in another; a fault we miss may come from
+such a layer. We follow each engine's documented precedence rules, and Tree-sitter's as implemented
+in its highlighting library. Minimisation depends on the chunk order; reduced programs that lose
+the fault's context are reported as lost rather than dropped.
+
+\emph{External validity.} All nine grammars are maintained by the same people, who also maintain
+the compiler, and language changes reached the grammars within hours. That keeps view B agreement
+high and is not typical: most languages' grammars are written by different communities, on
+different schedules. We expect more faults, and longer lifetimes, there. The harness needs only a
+lexer that can print tokens and the grammars; replicating it on a language with community
+grammars is the obvious next step.

@@ -59,18 +59,18 @@
    "close": {
     "mutants": 381,
     "median": 0,
-    "mean": 2.38,
-    "max": 627,
-    "other_lines": 0.021,
+    "mean": 0.04,
+    "max": 2,
+    "other_lines": 0.0,
     "median_reach": 0
    },
    "quote": {
     "mutants": 276,
-    "median": 39.0,
-    "mean": 86.1,
-    "max": 925,
-    "other_lines": 0.8841,
-    "median_reach": 9.0
+    "median": 2.0,
+    "mean": 4.15,
+    "max": 50,
+    "other_lines": 0.0145,
+    "median_reach": 0.0
    },
    "stray": {
     "mutants": 399,
@@ -111,18 +111,18 @@
    "close": {
     "mutants": 381,
     "median": 0,
-    "mean": 0.01,
-    "max": 4,
+    "mean": 0.02,
+    "max": 8,
     "other_lines": 0.0,
     "median_reach": 0
    },
    "quote": {
     "mutants": 276,
-    "median": 84.0,
-    "mean": 265.95,
-    "max": 3093,
-    "other_lines": 0.9348,
-    "median_reach": 12.0
+    "median": 2.0,
+    "mean": 15.42,
+    "max": 1595,
+    "other_lines": 0.087,
+    "median_reach": 0.0
    },
    "stray": {
     "mutants": 399,
@@ -163,7 +163,7 @@
    "close": {
     "mutants": 381,
     "median": 0,
-    "mean": 0.51,
+    "mean": 0.52,
     "max": 28,
     "other_lines": 0.2362,
     "median_reach": 0
@@ -171,7 +171,7 @@
    "quote": {
     "mutants": 276,
     "median": 1.0,
-    "mean": 3.2,
+    "mean": 3.21,
     "max": 134,
     "other_lines": 0.3696,
     "median_reach": 0.0

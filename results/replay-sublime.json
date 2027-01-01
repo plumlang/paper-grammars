@@ -6,21 +6,10 @@
    "date": "2026-12-13T10:45:21+05:30",
    "subject": "Plumlang package for Sublime Text",
    "A": {
-    "agreement": 0.97459,
+    "agreement": 0.99782,
     "bytes": 1339811,
-    "tokens": 5189,
+    "tokens": 500,
     "patterns": [
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "keyword",
-      "tokens": 4689,
-      "examples": [
-       "packages/ansi/ansi.plum:165: throw ValueError(\"{what} must be 0 to 255, not {n}\")",
-       "packages/ansi/ansi.plum:209: throw ValueError(\"'{color}' is not a #rrggbb colour\")",
-       "packages/ansi/ansi.plum:218: throw ValueError(\"'{color}' is not a #rrggbb colour\")"
-      ]
-     },
      {
       "ref_kind": "STRING",
       "ref": "string",
@@ -289,21 +278,10 @@
     ]
    },
    "B": {
-    "agreement": 0.96911,
+    "agreement": 0.99949,
     "bytes": 211988,
-    "tokens": 1067,
+    "tokens": 53,
     "patterns": [
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "keyword",
-      "tokens": 1014,
-      "examples": [
-       "bench/cart.plum:9: tree Book : Item {",
-       "bench/cart.plum:14: tree Food : Item {",
-       "bench/cart.plum:20: tree Gift : Item {"
-      ]
-     },
      {
       "ref_kind": "FORMAT_HEAD",
       "ref": "string",
@@ -396,21 +374,10 @@
    "date": "2026-12-13T14:34:02+05:30",
    "subject": "Raw strings, one-line match arms and nested format widths (plumlang 2.4) (#1)",
    "A": {
-    "agreement": 0.97677,
+    "agreement": 1.0,
     "bytes": 1340276,
-    "tokens": 4693,
+    "tokens": 4,
     "patterns": [
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "keyword",
-      "tokens": 4689,
-      "examples": [
-       "packages/ansi/ansi.plum:165: throw ValueError(\"{what} must be 0 to 255, not {n}\")",
-       "packages/ansi/ansi.plum:209: throw ValueError(\"'{color}' is not a #rrggbb colour\")",
-       "packages/ansi/ansi.plum:218: throw ValueError(\"'{color}' is not a #rrggbb colour\")"
-      ]
-     },
      {
       "ref_kind": "DOT",
       "ref": "plain",
@@ -425,22 +392,10 @@
     ]
    },
    "B": {
-    "agreement": 0.96982,
+    "agreement": 1.0,
     "bytes": 217211,
-    "tokens": 1027,
-    "patterns": [
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "keyword",
-      "tokens": 1027,
-      "examples": [
-       "bench/cart.plum:9: tree Book : Item {",
-       "bench/cart.plum:14: tree Food : Item {",
-       "bench/cart.plum:20: tree Gift : Item {"
-      ]
-     }
-    ],
+    "tokens": 0,
+    "patterns": [],
     "plumlang": "0f2e0ac368be",
     "files": 358
    }
@@ -450,21 +405,10 @@
    "date": "2026-12-13T15:14:49+05:30",
    "subject": "step after a range, and throw used as a value (plumlang 2.4) (#2)",
    "A": {
-    "agreement": 0.97677,
+    "agreement": 1.0,
     "bytes": 1340276,
-    "tokens": 4693,
+    "tokens": 4,
     "patterns": [
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "keyword",
-      "tokens": 4689,
-      "examples": [
-       "packages/ansi/ansi.plum:165: throw ValueError(\"{what} must be 0 to 255, not {n}\")",
-       "packages/ansi/ansi.plum:209: throw ValueError(\"'{color}' is not a #rrggbb colour\")",
-       "packages/ansi/ansi.plum:218: throw ValueError(\"'{color}' is not a #rrggbb colour\")"
-      ]
-     },
      {
       "ref_kind": "DOT",
       "ref": "plain",
@@ -479,21 +423,10 @@
     ]
    },
    "B": {
-    "agreement": 0.97019,
+    "agreement": 0.99998,
     "bytes": 231853,
-    "tokens": 1091,
+    "tokens": 4,
     "patterns": [
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "keyword",
-      "tokens": 1087,
-      "examples": [
-       "bench/cart.plum:9: tree Book : Item {",
-       "bench/cart.plum:14: tree Food : Item {",
-       "bench/cart.plum:20: tree Gift : Item {"
-      ]
-     },
      {
       "ref_kind": "DOT",
       "ref": "plain",
@@ -515,54 +448,22 @@
    "date": "2026-12-13T17:03:41+05:30",
    "subject": "Tuples (plumlang 2.4) (#3)",
    "A": {
-    "agreement": 0.97678,
+    "agreement": 1.0,
     "bytes": 1340276,
-    "tokens": 4689,
-    "patterns": [
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "keyword",
-      "tokens": 4689,
-      "examples": [
-       "packages/ansi/ansi.plum:165: throw ValueError(\"{what} must be 0 to 255, not {n}\")",
-       "packages/ansi/ansi.plum:209: throw ValueError(\"'{color}' is not a #rrggbb colour\")",
-       "packages/ansi/ansi.plum:218: throw ValueError(\"'{color}' is not a #rrggbb colour\")"
-      ]
-     }
-    ]
+    "tokens": 0,
+    "patterns": []
    },
    "B": {
-    "agreement": 0.97313,
+    "agreement": 1.0,
     "bytes": 533687,
-    "tokens": 2252,
-    "patterns": [
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "keyword",
-      "tokens": 2252,
-      "examples": [
-       "bench/cart.plum:9: tree Book : Item {",
-       "bench/cart.plum:14: tree Food : Item {",
-       "bench/cart.plum:20: tree Gift : Item {"
-      ]
-     }
-    ],
+    "tokens": 0,
+    "patterns": [],
     "plumlang": "9a690f3d54d6",
     "files": 562
    }
   }
  ],
  "lifetimes_B": {
-  "IDENT plain->keyword": {
-   "first": "1f92ae4c",
-   "first_date": "2026-12-13",
-   "example": "bench/cart.plum:9: tree Book : Item {",
-   "max_tokens": 2252,
-   "last": "022edf85",
-   "fixed_by": null
-  },
   "FORMAT_HEAD string->plain": {
    "first": "1f92ae4c",
    "first_date": "2026-12-13",

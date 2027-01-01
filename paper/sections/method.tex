@@ -1,0 +1,102 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{The oracle}
+
+The oracle is the compiler's lexer, linked into an 84-line C driver that prints the offset, length
+and kind of every token and comment in a file. Files the lexer rejects are left out: without a
+token stream there is no reference. A token kind becomes a reference class:
+\cls{keyword} for the 33 reserved words of the shared keyword list; \cls{number} for integer and
+float literals; \cls{string} for string literals, string pieces and format specs; \cls{comment}
+for the three kinds of comment; \cls{plain} for identifiers, operators and punctuation. Every byte
+of a token gets its class; whitespace is not compared. Interpolation braces, and the colon that
+starts a format spec, are \emph{ignored}: highlighters legitimately colour them as string, as
+punctuation or as a special delimiter, and no choice among those is a fault.
+
+For the history replay (\cref{sec:replay}) the oracle is rebuilt from the compiler at each commit.
+Lexers older than the comment API had no comment stream; for them comments are read from the gaps
+between tokens, and their kind from the text (\texttt{\#\#}, \texttt{\#[}).
+
+\subsection{Normalisation and the style policy}
+
+Each highlighter's native output is mapped to the same six classes (the five above and
+\cls{error}). The mapping is a table per formalism: TextMate and Sublime scopes are matched by
+prefix (\texttt{keyword.*} and \texttt{constant.language.*} to \cls{keyword},
+\texttt{constant.numeric} to \cls{number}, \texttt{string.*} and \texttt{constant.character.escape}
+to \cls{string}, \texttt{comment.*} to \cls{comment}, \texttt{invalid.*} to \cls{error}), Tree-sitter
+capture names likewise (\texttt{@keyword*}, \texttt{@boolean}, \texttt{@number},
+\texttt{@string*}, \texttt{@comment*}), highlight.js classes, Pygments token types and Emacs faces
+directly. The innermost scope wins, as in the editors. For Tree-sitter we follow the editors'
+precedence: the capture of the innermost node wins, and among captures of the same node, the first
+pattern in the query file.
+
+A raw comparison counts many differences that no maintainer would call a fault. The \emph{style
+policy} accepts an alternative class for four groups of tokens, and states each:
+word operators (\texttt{and}, \texttt{or}, \texttt{not}, \texttt{in}, \texttt{is}, \texttt{as}) as
+\cls{keyword} or \cls{plain}; built-in names (\texttt{self}, \texttt{int}, \texttt{list},
+\texttt{Json}, \dots) likewise; module paths after \texttt{seed} as \cls{plain} or \cls{string};
+and constant-like faces (Emacs' \texttt{font-lock-constant-face}) as \cls{keyword} or \cls{plain}.
+The policy also covers the oracle's known blind spots: \texttt{step} and \texttt{foreign} may be
+\cls{keyword}. \Cref{tab:current} reports agreement with and without the policy.
+
+\emph{Validating the mapping.} A fault reported by the harness is a claim about a grammar, so every
+reported class pair was checked by hand against the highlighter's native output before we counted
+it. Five early ``faults'' were mapping errors: the \texttt{r} prefix of raw strings is scoped
+\texttt{storage.type.string} in TextMate; the closing brace of a nested format width is a format
+token, not a brace; Helix uses its own capture names (\texttt{@comment.unused}); highlight.js scopes
+format specs \texttt{symbol}; and Sublime scopes type references \texttt{storage.type}, its
+convention for types in use. One more came from a stale build of a parser. We fixed the mapping,
+pinned every highlighter to a commit, and reran.
+
+\subsection{Corpus}
+
+The corpus is every \texttt{.plum} file in the \plum organisation on 1 January 2027: the compiler's
+tests, examples and standard library, a collection of example programs, the Orchard packages and the
+package registry, deduplicated by content. Of \CorpusAll{} unique files, \CorpusFiles{} lex
+cleanly (\CorpusLines{} lines, \CorpusBytes{} classified bytes); the \CorpusLexErrors{} others are
+lexer-error tests. \CorpusParseErrors{} of the clean files do not parse, on purpose (parser-error
+tests and the keyword list); we keep them, since editors show code that does not parse.
+
+\subsection{History replay}
+\label{sec:replay}
+
+A grammar \emph{version} is a commit that changed the files the highlighter is made of (the TextMate
+JSON; the Tree-sitter parser, scanner and query; the Emacs mode; and so on). Each version is
+extracted with \texttt{git archive} and run headless: Tree-sitter parsers are compiled per commit and
+loaded through the C API, TextMate grammars through \texttt{vscode-textmate} with the Oniguruma
+engine, Sublime syntaxes through \texttt{syntect}, Emacs modes in \texttt{emacs --batch}.
+We compare each version in two views.
+
+\emph{View A} compares the version with today's corpus and lexer. It measures how far a version was
+from the language as it is now; syntax added later counts against it, so A is not a fault count.
+
+\emph{View B} compares the version with \plum as it was on the \emph{last day the version was
+current}: the last compiler commit before the next grammar version (or today, for the newest), with
+that commit's \texttt{.plum} files and that commit's lexer as the oracle. That is the code users
+were writing while the version shipped. A B disagreement is a fault of the version or a lag behind
+the language, and its \emph{lifetime} runs from the first version that shows it to the version that
+fixes it. Versions older than the compiler repository (a prototype of the language, before November
+2026) get view A only.
+
+\subsection{Error cascade}
+
+Editors highlight code while it is being typed. We imitate three half-typed states on
+\CascadeFiles{} files sampled from the corpus (seed \CascadeSeed): deleting one closing bracket,
+deleting the closing quote of a one-line string, and inserting a stray \texttt{\$}. Each highlighter
+is compared with \emph{itself}, on the mutant against the original, with the bytes after the edit
+shifted. A token is \emph{damaged} if any of its bytes changed class; the edited token does not
+count. The \emph{reach} of an edit is the distance in lines from the edit to the farthest damaged
+token. No oracle is involved: this measures stability, not correctness.
+
+\subsection{Minimisation and fault classes}
+
+Every disagreeing token of every version in view B is a case. Cases are reduced by line-level delta
+debugging~\cite{zeller2002}: remove chunks of lines, keep a removal if the program still lexes and
+the same token still gets the same wrong class, and halve the chunk size when nothing can be
+removed. All cases of all versions of a highlighter are reduced in lockstep, so that one round
+costs one highlighter invocation per version rather than one per candidate. A reduced program is
+normalised into a \emph{signature} (identifiers become \texttt{x}, numbers \texttt{0}, runs of blanks
+one space). Each signature's program is then run through every version of its highlighter, which
+gives the set of versions in which it fails. Signatures with the same class pair and the same set of
+versions form a \emph{fault class}. The set of versions dates the fault exactly, where the class
+pair alone (\texttt{INT number$\to$plain}) would merge unrelated faults that happen to share it.

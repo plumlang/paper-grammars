@@ -3578,6 +3578,287 @@
     "plumlang": "9a690f3d54d6",
     "files": 562
    }
+  },
+  {
+   "commit": "8dad19713b57b4f5ef0200f91be21ef08c17042b",
+   "date": "2027-01-01T15:15:37+05:30",
+   "subject": "Grammar: tree-sitter-plum with Plumlang 2.5 (while plant, foreign, raw strings); version 1.0.2 (#8)",
+   "A": {
+    "agreement": 0.99993,
+    "bytes": 1340276,
+    "tokens": 20,
+    "patterns": [
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/tuples/error_match_exhaustive.plum:11: (Green, good) => 2"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "plumlang/tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/lang/parser/error_statements.plum:14: plant x = 1",
+       "plumlang/tests/lang/tuples/error_syntax.plum:3: plant one = (5,)"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "plumlang/tests/lang/tuples/error_syntax.plum:7: plant f: () = none"
+      ]
+     }
+    ]
+   },
+   "B": {
+    "agreement": 0.99983,
+    "bytes": 533687,
+    "tokens": 20,
+    "patterns": [
+     {
+      "ref_kind": "GOOD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 5,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/tuples/error_match_exhaustive.plum:11: (Green, good) => 2"
+      ]
+     },
+     {
+      "ref_kind": "BAD",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:3: good bad true false none",
+       "tests/lang/lexer/keywords.plum:3: good bad true false none"
+      ]
+     },
+     {
+      "ref_kind": "PLANT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 2,
+      "examples": [
+       "tests/lang/parser/error_statements.plum:14: plant x = 1",
+       "tests/lang/tuples/error_syntax.plum:3: plant one = (5,)"
+      ]
+     },
+     {
+      "ref_kind": "ROOT",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "BRANCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed"
+      ]
+     },
+     {
+      "ref_kind": "ELSE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "FOR",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "WHILE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "BREAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return"
+      ]
+     },
+     {
+      "ref_kind": "CATCH",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "FINALLY",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "WEAK",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak"
+      ]
+     },
+     {
+      "ref_kind": "KIND",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/parser/error_keyword_field.plum:2: kind: int"
+      ]
+     },
+     {
+      "ref_kind": "NONE",
+      "ref": "keyword",
+      "got": "plain",
+      "tokens": 1,
+      "examples": [
+       "tests/lang/tuples/error_syntax.plum:7: plant f: () = none"
+      ]
+     }
+    ],
+    "plumlang": "9a690f3d54d6",
+    "files": 562
+   }
   }
  ],
  "lifetimes_B": {
@@ -3586,7 +3867,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:3: good bad true false none",
    "max_tokens": 5,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "BAD keyword->plain": {
@@ -3594,7 +3875,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:3: good bad true false none",
    "max_tokens": 2,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "ROOT keyword->plain": {
@@ -3602,7 +3883,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
    "max_tokens": 1,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "BRANCH keyword->plain": {
@@ -3610,7 +3891,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:2: plant root branch tree trait kind seed",
    "max_tokens": 5,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "ELSE keyword->plain": {
@@ -3618,7 +3899,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
    "max_tokens": 3,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "FOR keyword->plain": {
@@ -3626,7 +3907,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
    "max_tokens": 2,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "WHILE keyword->plain": {
@@ -3634,7 +3915,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
    "max_tokens": 2,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "BREAK keyword->plain": {
@@ -3642,7 +3923,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:4: if else match for in while break continue return",
    "max_tokens": 1,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "CATCH keyword->plain": {
@@ -3650,7 +3931,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak",
    "max_tokens": 2,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "FINALLY keyword->plain": {
@@ -3658,7 +3939,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak",
    "max_tokens": 2,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "WEAK keyword->plain": {
@@ -3666,7 +3947,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/keywords.plum:5: and or not is as self super throw try catch finally spawn weak",
    "max_tokens": 1,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "KIND keyword->plain": {
@@ -3674,7 +3955,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/parser/error_keyword_field.plum:2: kind: int",
    "max_tokens": 2,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "PLANT keyword->plain": {
@@ -3682,7 +3963,7 @@
    "first_date": "2026-11-24",
    "example": "tests/lang/parser/error_statements.plum:14: plant x = 1",
    "max_tokens": 12,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "BLOCK_COMMENT comment->plain": {
@@ -3795,7 +4076,7 @@
    "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
    "max_tokens": 21,
    "last": "ae330dc5",
-   "fixed_by": null
+   "fixed_by": "8dad1971 2027-01-01 Grammar: tree-sitter-plum with Plumlang 2.5 (while plant, fo"
   },
   "COMMENT comment->plain": {
    "first": "90a16273",
@@ -3859,7 +4140,7 @@
    "example": "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
    "max_tokens": 2,
    "last": "ae330dc5",
-   "fixed_by": null
+   "fixed_by": "8dad1971 2027-01-01 Grammar: tree-sitter-plum with Plumlang 2.5 (while plant, fo"
   },
   "PLANT keyword->string": {
    "first": "90a16273",
@@ -3938,7 +4219,7 @@
    "first_date": "2026-11-24",
    "example": "tests/highlight/sample.plum:85: parent: weak Node? = none",
    "max_tokens": 1,
-   "last": "ae330dc5",
+   "last": "8dad1971",
    "fixed_by": null
   },
   "RETURN keyword->plain": {

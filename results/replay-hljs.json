@@ -6,9 +6,9 @@
    "date": "2026-11-24T01:18:00+05:30",
    "subject": "Plumlang grammar for highlight.js",
    "A": {
-    "agreement": 0.99655,
+    "agreement": 0.99674,
     "bytes": 1340276,
-    "tokens": 879,
+    "tokens": 744,
     "patterns": [
      {
       "ref_kind": "STRING",
@@ -22,25 +22,14 @@
       ]
      },
      {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 160,
-      "examples": [
-       "packages/bloom-filter/bloom_filter.plum:249: out += \"{w:x}\".pad_start(8, \"0\")",
-       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")",
-       "packages/fuzzy/fuzzy.plum:210: branch to_str() -> str => \"{self.text} ({self.score:.3})\""
-      ]
-     },
-     {
       "ref_kind": "IDENT",
       "ref": "plain",
       "got": "string",
-      "tokens": 109,
+      "tokens": 136,
       "examples": [
-       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
-       "plumlang/tests/lang/lexer/block_comments.plum:9: plant a = #[ in the middle ]# 1",
-       "plumlang/tests/lang/lexer/block_comments.plum:10: plant b = 2 #[ after the code,"
+       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
       ]
      },
      {
@@ -69,7 +58,7 @@
       "ref_kind": "COMMA",
       "ref": "plain",
       "got": "string",
-      "tokens": 57,
+      "tokens": 59,
       "examples": [
        "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
        "plumlang/tests/lang/stdlib/dotenv.plum:36: drop(dotenv.parse(\"A=1\\nB=$\\{A\\}$\\{A\\}\", expand: good), dotenv.parse(\"B=$\\{A\\}\\nA=1\", expand: good))",
@@ -99,14 +88,25 @@
       ]
      },
      {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 22,
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 19,
       "examples": [
-       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
        "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/lexer/block_comments.plum:9: plant a = #[ in the middle ]# 1"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 19,
+      "examples": [
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/lexer/block_comments.plum:12: plant c = 3 + #[",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")"
       ]
      },
      {
@@ -118,28 +118,6 @@
        "plumlang/tests/lang/stdlib/dotenv.plum:36: drop(dotenv.parse(\"A=1\\nB=$\\{A\\}$\\{A\\}\", expand: good), dotenv.parse(\"B=$\\{A\\}\\nA=1\", expand: good))",
        "plumlang/tests/lang/stdlib/dotenv.plum:36: drop(dotenv.parse(\"A=1\\nB=$\\{A\\}$\\{A\\}\", expand: good), dotenv.parse(\"B=$\\{A\\}\\nA=1\", expand: good))",
        "plumlang/tests/lang/stdlib/dotenv.plum:39: drop(dotenv.parse(\"A=1\\r\\nB=\\\"x\\r\\ny\\\"\\r\\n\\r\\nC=3\"), dotenv.parse(\"\\u{FEFF}A=1\"))"
-      ]
-     },
-     {
-      "ref_kind": "PLUS",
-      "ref": "plain",
-      "got": "string",
-      "tokens": 14,
-      "examples": [
-       "plumlang/tests/lang/lexer/block_comments.plum:12: plant c = 3 + #[",
-       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\"",
-       "plumlang/tests/lang/stdlib/template.plum:58: show(\"line one\\r\\n\" + r\"{% if flag %}\" + \"\\r\\nline two\\r\\n\" + r\"{% end %}\" + \"\\r\\n\")"
-      ]
-     },
-     {
-      "ref_kind": "INT",
-      "ref": "number",
-      "got": "plain",
-      "tokens": 13,
-      "examples": [
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
-       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")"
       ]
      },
      {
@@ -176,6 +154,17 @@
       ]
      },
      {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "plumlang/tests/lang/stdlib/error_template.plum:3: drop(template.render_text(page, {\"items\": []}))",
+       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {",
+       "plumlang/tests/lang/stdlib/regex.plum:83: for name in [\"full_match\", \"search\", \"find_all\", \"search_all\", \"split\", \"replace\"] {"
+      ]
+     },
+     {
       "ref_kind": "BLOCK_COMMENT",
       "ref": "comment",
       "got": "string",
@@ -209,14 +198,25 @@
       ]
      },
      {
-      "ref_kind": "INT",
-      "ref": "number",
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
       "got": "string",
       "tokens": 6,
       "examples": [
-       "plumlang/tests/lang/lexer/block_comments.plum:9: plant a = #[ in the middle ]# 1",
-       "plumlang/tests/lang/lexer/block_comments.plum:10: plant b = 2 #[ after the code,",
-       "plumlang/tests/lang/lexer/block_comments.plum:12: plant c = 3 + #["
+       "plumlang/tests/lang/stdlib/error_template.plum:3: drop(template.render_text(page, {\"items\": []}))",
+       "plumlang/tests/lang/stdlib/regex.plum:69: r\"(?:(?:a{1000}){1000})\", \"\\\\\", \"\u00e9\\\\\"] {",
+       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:72: } catch e: ValueError {",
+       "plumlang/tests/lang/stdlib/regex.plum:79: } catch e: ValueError {",
+       "plumlang/tests/lang/stdlib/regex.plum:91: } catch e: ValueError {"
       ]
      },
      {
@@ -239,28 +239,6 @@
        "plumlang/tests/lang/parser/tuples.plum:8: drop(pair.0, pair?.1, nested.0.1)",
        "plumlang/tests/lang/tuples/basics.plum:18: drop(nested.0.1)",
        "plumlang/tests/lang/tuples/basics.plum:19: drop(nested.1.1[0])"
-      ]
-     },
-     {
-      "ref_kind": "RBRACKET",
-      "ref": "plain",
-      "got": "string",
-      "tokens": 4,
-      "examples": [
-       "plumlang/tests/lang/stdlib/regex.plum:69: r\"(?:(?:a{1000}){1000})\", \"\\\\\", \"\u00e9\\\\\"] {",
-       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {",
-       "plumlang/tests/lang/stdlib/regex.plum:83: for name in [\"full_match\", \"search\", \"find_all\", \"search_all\", \"split\", \"replace\"] {"
-      ]
-     },
-     {
-      "ref_kind": "LBRACKET",
-      "ref": "plain",
-      "got": "string",
-      "tokens": 4,
-      "examples": [
-       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {",
-       "plumlang/tests/lang/stdlib/regex.plum:83: for name in [\"full_match\", \"search\", \"find_all\", \"search_all\", \"split\", \"replace\"] {",
-       "plumlang/tests/lang/stdlib/template.plum:72: plant typed: map[str, str] = {\"greeting\": \"hi\"}"
       ]
      },
      {
@@ -316,6 +294,16 @@
        "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}",
        "plumlang/tests/lang/stdlib/template.plum:67: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Bob\", \"plan\": \"pro\", \"trial_days\": 0},",
        "plumlang/tests/lang/stdlib/template.plum:68: drop(template.render(files, \"config.toml.tmpl\", {\"host\": \"0.0.0.0\", \"ports\": [80, 443], \"env\": {\"MOD"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/format_sized.plum:12: drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")"
       ]
      },
      {
@@ -389,7 +377,7 @@
      {
       "ref_kind": "FLOAT",
       "ref": "number",
-      "got": "plain",
+      "got": "string",
       "tokens": 1,
       "examples": [
        "plumlang/tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")"
@@ -407,21 +395,10 @@
     ]
    },
    "B": {
-    "agreement": 0.99758,
+    "agreement": 0.99813,
     "bytes": 166017,
-    "tokens": 97,
+    "tokens": 48,
     "patterns": [
-     {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 49,
-      "examples": [
-       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
-       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
-       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
-      ]
-     },
      {
       "ref_kind": "BLOCK_COMMENT",
       "ref": "comment",
@@ -587,9 +564,9 @@
    "date": "2026-11-24T12:47:39+05:30",
    "subject": "Block comments #[ ... ]# and doc comments ## (plumlang#161) (#4)",
    "A": {
-    "agreement": 0.99678,
+    "agreement": 0.99697,
     "bytes": 1340276,
-    "tokens": 831,
+    "tokens": 696,
     "patterns": [
      {
       "ref_kind": "STRING",
@@ -603,25 +580,14 @@
       ]
      },
      {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 160,
-      "examples": [
-       "packages/bloom-filter/bloom_filter.plum:249: out += \"{w:x}\".pad_start(8, \"0\")",
-       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")",
-       "packages/fuzzy/fuzzy.plum:210: branch to_str() -> str => \"{self.text} ({self.score:.3})\""
-      ]
-     },
-     {
       "ref_kind": "IDENT",
       "ref": "plain",
       "got": "string",
-      "tokens": 105,
+      "tokens": 132,
       "examples": [
-       "plumlang/tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
-       "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
-       "plumlang/tests/lang/stdlib/dotenv.plum:36: drop(dotenv.parse(\"A=1\\nB=$\\{A\\}$\\{A\\}\", expand: good), dotenv.parse(\"B=$\\{A\\}\\nA=1\", expand: good))"
+       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
       ]
      },
      {
@@ -650,7 +616,7 @@
       "ref_kind": "COMMA",
       "ref": "plain",
       "got": "string",
-      "tokens": 57,
+      "tokens": 59,
       "examples": [
        "plumlang/tests/lang/stdlib/dotenv.plum:35: drop(dotenv.parse(r\"A=$ alone, ${ open, ${A $1\", expand: good))",
        "plumlang/tests/lang/stdlib/dotenv.plum:36: drop(dotenv.parse(\"A=1\\nB=$\\{A\\}$\\{A\\}\", expand: good), dotenv.parse(\"B=$\\{A\\}\\nA=1\", expand: good))",
@@ -680,14 +646,25 @@
       ]
      },
      {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 22,
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 18,
       "examples": [
-       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")",
+       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\""
+      ]
+     },
+     {
+      "ref_kind": "INT",
+      "ref": "number",
+      "got": "string",
+      "tokens": 15,
+      "examples": [
        "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
+       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")"
       ]
      },
      {
@@ -699,28 +676,6 @@
        "plumlang/tests/lang/stdlib/dotenv.plum:36: drop(dotenv.parse(\"A=1\\nB=$\\{A\\}$\\{A\\}\", expand: good), dotenv.parse(\"B=$\\{A\\}\\nA=1\", expand: good))",
        "plumlang/tests/lang/stdlib/dotenv.plum:36: drop(dotenv.parse(\"A=1\\nB=$\\{A\\}$\\{A\\}\", expand: good), dotenv.parse(\"B=$\\{A\\}\\nA=1\", expand: good))",
        "plumlang/tests/lang/stdlib/dotenv.plum:39: drop(dotenv.parse(\"A=1\\r\\nB=\\\"x\\r\\ny\\\"\\r\\n\\r\\nC=3\"), dotenv.parse(\"\\u{FEFF}A=1\"))"
-      ]
-     },
-     {
-      "ref_kind": "INT",
-      "ref": "number",
-      "got": "plain",
-      "tokens": 13,
-      "examples": [
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "plumlang/tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
-       "plumlang/tests/lang/stdlib/decimal.plum:56: drop(\"{Decimal(\"0.125\"):.2}\", \"{Decimal(\"0.135\"):.2}\", \"{Decimal(\"-0.005\"):.2}\", \"{a:.{1 + 2}}\")"
-      ]
-     },
-     {
-      "ref_kind": "PLUS",
-      "ref": "plain",
-      "got": "string",
-      "tokens": 13,
-      "examples": [
-       "plumlang/tests/lang/stdlib/error_template.plum:2: plant page = \"<ul>\\n\" + r\"{% for item in items %}\" + \"\\n<li>\" + r\"{{ item.name }</li>\" + \"\\n</ul>\\n\"",
-       "plumlang/tests/lang/stdlib/template.plum:58: show(\"line one\\r\\n\" + r\"{% if flag %}\" + \"\\r\\nline two\\r\\n\" + r\"{% end %}\" + \"\\r\\n\")",
-       "plumlang/tests/lang/stdlib/template.plum:58: show(\"line one\\r\\n\" + r\"{% if flag %}\" + \"\\r\\nline two\\r\\n\" + r\"{% end %}\" + \"\\r\\n\")"
       ]
      },
      {
@@ -757,6 +712,39 @@
       ]
      },
      {
+      "ref_kind": "LBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 7,
+      "examples": [
+       "plumlang/tests/lang/stdlib/error_template.plum:3: drop(template.render_text(page, {\"items\": []}))",
+       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {",
+       "plumlang/tests/lang/stdlib/regex.plum:83: for name in [\"full_match\", \"search\", \"find_all\", \"search_all\", \"split\", \"replace\"] {"
+      ]
+     },
+     {
+      "ref_kind": "RBRACKET",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/lang/stdlib/error_template.plum:3: drop(template.render_text(page, {\"items\": []}))",
+       "plumlang/tests/lang/stdlib/regex.plum:69: r\"(?:(?:a{1000}){1000})\", \"\\\\\", \"\u00e9\\\\\"] {",
+       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {"
+      ]
+     },
+     {
+      "ref_kind": "LBRACE",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 6,
+      "examples": [
+       "plumlang/tests/lang/stdlib/regex.plum:72: } catch e: ValueError {",
+       "plumlang/tests/lang/stdlib/regex.plum:79: } catch e: ValueError {",
+       "plumlang/tests/lang/stdlib/regex.plum:91: } catch e: ValueError {"
+      ]
+     },
+     {
       "ref_kind": "RBRACE",
       "ref": "plain",
       "got": "string",
@@ -779,28 +767,6 @@
       ]
      },
      {
-      "ref_kind": "RBRACKET",
-      "ref": "plain",
-      "got": "string",
-      "tokens": 4,
-      "examples": [
-       "plumlang/tests/lang/stdlib/regex.plum:69: r\"(?:(?:a{1000}){1000})\", \"\\\\\", \"\u00e9\\\\\"] {",
-       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {",
-       "plumlang/tests/lang/stdlib/regex.plum:83: for name in [\"full_match\", \"search\", \"find_all\", \"search_all\", \"split\", \"replace\"] {"
-      ]
-     },
-     {
-      "ref_kind": "LBRACKET",
-      "ref": "plain",
-      "got": "string",
-      "tokens": 4,
-      "examples": [
-       "plumlang/tests/lang/stdlib/regex.plum:76: for r in [r\"$\", r\"$x\", r\"${nope}\", r\"$3\", r\"${1\"] {",
-       "plumlang/tests/lang/stdlib/regex.plum:83: for name in [\"full_match\", \"search\", \"find_all\", \"search_all\", \"split\", \"replace\"] {",
-       "plumlang/tests/lang/stdlib/template.plum:72: plant typed: map[str, str] = {\"greeting\": \"hi\"}"
-      ]
-     },
-     {
       "ref_kind": "GOOD",
       "ref": "keyword",
       "got": "string",
@@ -820,6 +786,16 @@
        "plumlang/tests/lang/stdlib/template.plum:66: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Ada\", \"plan\": \"free\", \"trial_days\": 3}",
        "plumlang/tests/lang/stdlib/template.plum:67: drop(template.render(files, \"welcome.txt\", {\"user\": {\"name\": \"Bob\", \"plan\": \"pro\", \"trial_days\": 0},",
        "plumlang/tests/lang/stdlib/template.plum:68: drop(template.render(files, \"config.toml.tmpl\", {\"host\": \"0.0.0.0\", \"ports\": [80, 443], \"env\": {\"MOD"
+      ]
+     },
+     {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "plumlang/tests/lang/strings/format_sized.plum:12: drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")"
       ]
      },
      {
@@ -853,16 +829,6 @@
       ]
      },
      {
-      "ref_kind": "INT",
-      "ref": "number",
-      "got": "string",
-      "tokens": 2,
-      "examples": [
-       "plumlang/tests/lang/stdlib/template.plum:83: r\"{{ \" + \"(\".repeat(80) + \"a\" + \")\".repeat(80) + r\" }}\", r\"{% if a %}\".repeat(101),",
-       "plumlang/tests/lang/stdlib/template.plum:83: r\"{{ \" + \"(\".repeat(80) + \"a\" + \")\".repeat(80) + r\" }}\", r\"{% if a %}\".repeat(101),"
-      ]
-     },
-     {
       "ref_kind": "COMMENT",
       "ref": "comment",
       "got": "string",
@@ -883,7 +849,7 @@
      {
       "ref_kind": "FLOAT",
       "ref": "number",
-      "got": "plain",
+      "got": "string",
       "tokens": 1,
       "examples": [
        "plumlang/tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")"
@@ -901,30 +867,19 @@
     ]
    },
    "B": {
-    "agreement": 0.99845,
+    "agreement": 0.99868,
     "bytes": 212007,
-    "tokens": 137,
+    "tokens": 87,
     "patterns": [
      {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 57,
-      "examples": [
-       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
-       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
-       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
-      ]
-     },
-     {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 15,
+      "ref_kind": "IDENT",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 32,
       "examples": [
        "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
        "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\""
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
       ]
      },
      {
@@ -936,17 +891,6 @@
        "tests/highlight/sample.plum:43: plant pattern = r\"^\\d+(\\.\\d*)?{2,3} # not a comment\"",
        "tests/highlight/sample.plum:44: plant folder = r\"C:\\plum\\\"",
        "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\""
-      ]
-     },
-     {
-      "ref_kind": "IDENT",
-      "ref": "plain",
-      "got": "string",
-      "tokens": 14,
-      "examples": [
-       "tests/highlight/sample.plum:45: plant doc = r\"\"\"{\"name\": \"plum\", \"path\": \"C:\\plum\\\"}\"\"\"",
-       "tests/lang/strings/raw.plum:3: drop(r\"\\d+\\.\\d*{2,3}\")",
-       "tests/lang/strings/raw.plum:4: drop(r\"{name} stays {name}\")"
       ]
      },
      {
@@ -974,12 +918,23 @@
      {
       "ref_kind": "INT",
       "ref": "number",
-      "got": "plain",
+      "got": "string",
       "tokens": 5,
       "examples": [
        "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
        "tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
        "tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")"
+      ]
+     },
+     {
+      "ref_kind": "PLUS",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 4,
+      "examples": [
+       "tests/lang/fmt/match_one_line.plum:13: plant e = \"{x:<{x + 1}.{x}}\"",
+       "tests/lang/strings/format_sized.plum:8: drop(\"|{n:<{width}}|{n:>{width + 2}}|{n:^{width}}|\")",
+       "tests/lang/strings/raw.plum:15: drop(r\"a\" + \"\\t\" + r\"\\t\")"
       ]
      },
      {
@@ -1005,6 +960,16 @@
       ]
      },
      {
+      "ref_kind": "STAR",
+      "ref": "plain",
+      "got": "string",
+      "tokens": 2,
+      "examples": [
+       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
+       "tests/lang/strings/format_sized.plum:12: drop(\"{pi:.{digits}}  {pi:>{width}.{digits}f}  {pi:*<{2 * width}.{digits}}\")"
+      ]
+     },
+     {
       "ref_kind": "STRING",
       "ref": "string",
       "got": "number",
@@ -1015,19 +980,9 @@
       ]
      },
      {
-      "ref_kind": "PLUS",
-      "ref": "plain",
-      "got": "string",
-      "tokens": 2,
-      "examples": [
-       "tests/lang/strings/raw.plum:15: drop(r\"a\" + \"\\t\" + r\"\\t\")",
-       "tests/lang/strings/raw.plum:15: drop(r\"a\" + \"\\t\" + r\"\\t\")"
-      ]
-     },
-     {
       "ref_kind": "FLOAT",
       "ref": "number",
-      "got": "plain",
+      "got": "string",
       "tokens": 1,
       "examples": [
        "tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")"
@@ -1061,32 +1016,10 @@
    "date": "2026-12-13T14:33:56+05:30",
    "subject": "Raw strings, one-line match arms and nested format widths (plumlang 2.4) (#5)",
    "A": {
-    "agreement": 0.9997,
+    "agreement": 1.0,
     "bytes": 1340276,
-    "tokens": 198,
+    "tokens": 4,
     "patterns": [
-     {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 166,
-      "examples": [
-       "packages/bloom-filter/bloom_filter.plum:249: out += \"{w:x}\".pad_start(8, \"0\")",
-       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")",
-       "packages/fuzzy/fuzzy.plum:210: branch to_str() -> str => \"{self.text} ({self.score:.3})\""
-      ]
-     },
-     {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 28,
-      "examples": [
-       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
-      ]
-     },
      {
       "ref_kind": "DOT",
       "ref": "plain",
@@ -1101,33 +1034,10 @@
     ]
    },
    "B": {
-    "agreement": 0.99936,
+    "agreement": 1.0,
     "bytes": 217211,
-    "tokens": 81,
-    "patterns": [
-     {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 62,
-      "examples": [
-       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
-       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
-       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
-      ]
-     },
-     {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 19,
-      "examples": [
-       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
-      ]
-     }
-    ],
+    "tokens": 0,
+    "patterns": [],
     "plumlang": "0f2e0ac368be",
     "files": 358
    }
@@ -1137,32 +1047,10 @@
    "date": "2026-12-13T15:14:36+05:30",
    "subject": "step after a range, and throw used as a value (plumlang 2.4) (#6)",
    "A": {
-    "agreement": 0.9997,
+    "agreement": 1.0,
     "bytes": 1340276,
-    "tokens": 198,
+    "tokens": 4,
     "patterns": [
-     {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 166,
-      "examples": [
-       "packages/bloom-filter/bloom_filter.plum:249: out += \"{w:x}\".pad_start(8, \"0\")",
-       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")",
-       "packages/fuzzy/fuzzy.plum:210: branch to_str() -> str => \"{self.text} ({self.score:.3})\""
-      ]
-     },
-     {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 28,
-      "examples": [
-       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
-      ]
-     },
      {
       "ref_kind": "DOT",
       "ref": "plain",
@@ -1177,32 +1065,10 @@
     ]
    },
    "B": {
-    "agreement": 0.99937,
+    "agreement": 0.99998,
     "bytes": 231853,
-    "tokens": 86,
+    "tokens": 4,
     "patterns": [
-     {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 63,
-      "examples": [
-       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
-       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
-       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
-      ]
-     },
-     {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 19,
-      "examples": [
-       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
-      ]
-     },
      {
       "ref_kind": "DOT",
       "ref": "plain",
@@ -1224,76 +1090,41 @@
    "date": "2026-12-13T17:03:36+05:30",
    "subject": "Tuples (plumlang 2.4) (#7)",
    "A": {
-    "agreement": 0.9997,
+    "agreement": 1.0,
     "bytes": 1340276,
-    "tokens": 194,
-    "patterns": [
-     {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 166,
-      "examples": [
-       "packages/bloom-filter/bloom_filter.plum:249: out += \"{w:x}\".pad_start(8, \"0\")",
-       "packages/events/events_test.plum:46: log.add(\"{p.get(\"id\").int() ?? 0}: {total:.2}\")",
-       "packages/fuzzy/fuzzy.plum:210: branch to_str() -> str => \"{self.text} ({self.score:.3})\""
-      ]
-     },
-     {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 28,
-      "examples": [
-       "plumlang/src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "plumlang/tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
-      ]
-     }
-    ]
+    "tokens": 0,
+    "patterns": []
    },
    "B": {
-    "agreement": 0.99931,
+    "agreement": 1.0,
     "bytes": 533687,
-    "tokens": 178,
-    "patterns": [
-     {
-      "ref_kind": "FORMAT",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 150,
-      "examples": [
-       "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
-       "bench/net/idle.plum:39: drop(\"{count} connections open and idle after {time.clock() - start:.2} s\")",
-       "bench/net/idle.plum:45: drop(\"a new connection while they idle: {(time.clock() - t0) * 1000:.1} ms\")"
-      ]
-     },
-     {
-      "ref_kind": "FORMAT_HEAD",
-      "ref": "string",
-      "got": "plain",
-      "tokens": 28,
-      "examples": [
-       "src/stdlib/plum/datetime.plum:103: branch _pad(n: int, width: int) -> str => \"{n:0>{width}}\"",
-       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-       "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\""
-      ]
-     }
-    ],
+    "tokens": 0,
+    "patterns": [],
+    "plumlang": "9a690f3d54d6",
+    "files": 562
+   }
+  },
+  {
+   "commit": "eab05a38580570a8e570b79af77e16d453b09fc5",
+   "date": "2027-01-01T15:15:47+05:30",
+   "subject": "An unclosed string ends with its line, as in the lexer (#9)",
+   "A": {
+    "agreement": 1.0,
+    "bytes": 1340276,
+    "tokens": 0,
+    "patterns": []
+   },
+   "B": {
+    "agreement": 1.0,
+    "bytes": 533687,
+    "tokens": 0,
+    "patterns": [],
     "plumlang": "9a690f3d54d6",
     "files": 562
    }
   }
  ],
  "lifetimes_B": {
-  "FORMAT string->plain": {
-   "first": "6785c406",
-   "first_date": "2026-11-24",
-   "example": "bench/dispatch.plum:37: drop(\"{tally.count} {tally.total:.1}\")",
-   "max_tokens": 150,
-   "last": "f36916c7",
-   "fixed_by": null
-  },
   "BLOCK_COMMENT comment->string": {
    "first": "6785c406",
    "first_date": "2026-11-24",
@@ -1330,7 +1161,7 @@
    "first": "6785c406",
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/block_comments.plum:9: plant a = #[ in the middle ]# 1",
-   "max_tokens": 14,
+   "max_tokens": 32,
    "last": "967261ef",
    "fixed_by": "6177bdeb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
   },
@@ -1346,9 +1177,9 @@
    "first": "6785c406",
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/block_comments.plum:9: plant a = #[ in the middle ]# 1",
-   "max_tokens": 4,
-   "last": "6785c406",
-   "fixed_by": "967261ef 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
+   "max_tokens": 5,
+   "last": "967261ef",
+   "fixed_by": "6177bdeb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
   },
   "BLOCK_COMMENT comment->keyword": {
    "first": "6785c406",
@@ -1402,7 +1233,7 @@
    "first": "6785c406",
    "first_date": "2026-11-24",
    "example": "tests/lang/lexer/block_comments.plum:12: plant c = 3 + #[",
-   "max_tokens": 2,
+   "max_tokens": 4,
    "last": "967261ef",
    "fixed_by": "6177bdeb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
   },
@@ -1413,14 +1244,6 @@
    "max_tokens": 1,
    "last": "6785c406",
    "fixed_by": "967261ef 2026-11-24 Block comments #[ ... ]# and doc comments ## (plumlang#161) "
-  },
-  "FORMAT_HEAD string->plain": {
-   "first": "967261ef",
-   "first_date": "2026-11-24",
-   "example": "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-   "max_tokens": 28,
-   "last": "f36916c7",
-   "fixed_by": null
   },
   "STRING string->plain": {
    "first": "967261ef",
@@ -1446,11 +1269,11 @@
    "last": "967261ef",
    "fixed_by": "6177bdeb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
   },
-  "INT number->plain": {
+  "STAR plain->string": {
    "first": "967261ef",
    "first_date": "2026-11-24",
    "example": "tests/highlight/sample.plum:40: plant sized = \"{name:<{width}}|{ratio:>{width}.{count + 2}f}|{LIMIT:{width * 2}}\"",
-   "max_tokens": 5,
+   "max_tokens": 2,
    "last": "967261ef",
    "fixed_by": "6177bdeb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
   },
@@ -1462,7 +1285,7 @@
    "last": "967261ef",
    "fixed_by": "6177bdeb 2026-12-13 Raw strings, one-line match arms and nested format widths (p"
   },
-  "FLOAT number->plain": {
+  "FLOAT number->string": {
    "first": "967261ef",
    "first_date": "2026-11-24",
    "example": "tests/lang/strings/error_format_type.plum:4: drop(\"{1.5:.{2.0}}\")",

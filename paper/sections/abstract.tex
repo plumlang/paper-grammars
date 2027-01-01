@@ -1,0 +1,16 @@
+A programming language is highlighted by many grammars written in different formalisms (TextMate
+regular expressions, Tree-sitter parsers and queries, highlight.js modes, Pygments lexers, Emacs
+font-lock rules), each a partial, hand-written re-implementation of the language's lexical syntax.
+Their tests are snapshots and keyword lists that catch only what their authors thought of. We test
+them differentially instead: the compiler's own lexer is the oracle, every highlighter's output is
+mapped to six coarse classes per byte, and every disagreement is reduced to a small program. We
+apply this to the nine highlighters of \plum, a statically typed language whose grammars are all
+maintained alongside its compiler, on a corpus of \CorpusFiles{} files (\CorpusLines{} lines).
+Today's grammars agree with the lexer almost perfectly, so we replay the history of every grammar
+against the language as it was when each version shipped, mutate files to imitate half-typed code,
+and minimise the disagreements to dated fault classes. The replay recovers faults that lived for
+up to 19 days; a missing closing quote damages a median of 84 tokens over 12 lines in one
+highlighter and stays on its line in the others; parser-based highlighters lose colour after
+constructs they do not know; and copies of a grammar drift silently. The harness found seven
+faults in released or submitted highlighters that their own tests missed; four are fixed and
+three are in open pull requests.
